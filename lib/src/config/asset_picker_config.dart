@@ -42,12 +42,14 @@ final class AssetPickerConfig {
     this.imageEncode = const ImageEncodeSettings(),
     this.videoEncode = const VideoEncodeSettings(),
     this.thumbSize = const ThumbSize.square(200),
-  })  : assert(minSelection >= 1, 'minSelection must be at least 1.'),
-        assert(maxSelection >= minSelection,
-            'maxSelection must be >= minSelection.'),
-        assert(gridColumns >= 1, 'gridColumns must be at least 1.'),
-        assert(cellAspectRatio > 0, 'cellAspectRatio must be positive.'),
-        assert(gridSpacing >= 0, 'gridSpacing cannot be negative.');
+  }) : assert(minSelection >= 1, 'minSelection must be at least 1.'),
+       assert(
+         maxSelection >= minSelection,
+         'maxSelection must be >= minSelection.',
+       ),
+       assert(gridColumns >= 1, 'gridColumns must be at least 1.'),
+       assert(cellAspectRatio > 0, 'cellAspectRatio must be positive.'),
+       assert(gridSpacing >= 0, 'gridSpacing cannot be negative.');
 
   /// Which kinds the grid offers. Must not be empty; a const constructor
   /// cannot assert on a collection's length, so an empty set simply yields

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:kutu_asset_picker/src/constants/asset_picker_sizes.dart';
 import 'package:kutu_asset_picker/src/crop/crop_math.dart';
@@ -10,6 +10,7 @@ import 'package:kutu_asset_picker/src/crop/widgets/crop_dimming_mask.dart';
 import 'package:kutu_asset_picker/src/crop/widgets/crop_thirds_overlay.dart';
 import 'package:kutu_asset_picker/src/providers/injection_providers.dart';
 import 'package:kutu_asset_picker/src/source/picker_asset.dart';
+
 import 'crop_media_surface.dart';
 
 /// The framing area: the viewport with its chrome on top, and — in a session
@@ -44,7 +45,8 @@ class CropStage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final config = ref.watch(assetPickerConfigProvider);
-    final aspect = ref.watch(
+    final aspect =
+        ref.watch(
           cropStatesProvider.select((states) => states[asset.id]?.aspect),
         ) ??
         config.effectiveInitialAspect;

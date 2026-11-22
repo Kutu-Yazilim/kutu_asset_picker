@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
@@ -6,11 +6,13 @@ import 'package:kutu_asset_picker/src/picker/asset_picker_page.dart';
 import 'package:kutu_asset_picker/src/picker/asset_picker_sheet.dart';
 
 import '../support/pump_picker.dart';
+
 import 'package:kutu_asset_picker/src/source/fake_asset_source.dart';
 
 void main() {
-  testWidgets('the page surface hosts the grid step in a scaffold',
-      (WidgetTester tester) async {
+  testWidgets('the page surface hosts the grid step in a scaffold', (
+    WidgetTester tester,
+  ) async {
     final FakeAssetSource source = fakeSourceWith(testAssets(4));
     addTearDown(source.dispose);
 
@@ -26,8 +28,9 @@ void main() {
     expect(find.byType(AssetPickerSheet), findsNothing);
   });
 
-  testWidgets('the sheet surface hosts the grid step in a draggable sheet',
-      (WidgetTester tester) async {
+  testWidgets('the sheet surface hosts the grid step in a draggable sheet', (
+    WidgetTester tester,
+  ) async {
     final FakeAssetSource source = fakeSourceWith(testAssets(4));
     addTearDown(source.dispose);
 
@@ -45,8 +48,9 @@ void main() {
     expect(find.byType(AssetPickerPage), findsNothing);
   });
 
-  testWidgets('the view mounts the grid step and nothing else',
-      (WidgetTester tester) async {
+  testWidgets('the view mounts the grid step and nothing else', (
+    WidgetTester tester,
+  ) async {
     final FakeAssetSource source = fakeSourceWith(testAssets(4));
     addTearDown(source.dispose);
 
@@ -83,8 +87,9 @@ void main() {
     expect(cancelled, 1);
   });
 
-  testWidgets('THE VIEW BRINGS NO ProviderScope OF ITS OWN',
-      (WidgetTester tester) async {
+  testWidgets('THE VIEW BRINGS NO ProviderScope OF ITS OWN', (
+    WidgetTester tester,
+  ) async {
     // Contract §9: the host owns the scope. A view that created one would
     // shadow the consumer's overrides and quietly run on a different config
     // than the one they configured.
@@ -102,8 +107,9 @@ void main() {
     expect(find.byType(ProviderScope), findsNothing);
   });
 
-  testWidgets('NEXT ADVANCES TO THE CROP STEP INSTEAD OF COMPLETING',
-      (WidgetTester tester) async {
+  testWidgets('NEXT ADVANCES TO THE CROP STEP INSTEAD OF COMPLETING', (
+    WidgetTester tester,
+  ) async {
     final FakeAssetSource source = fakeSourceWith(testAssets(4));
     addTearDown(source.dispose);
 
@@ -132,8 +138,9 @@ void main() {
     expect(find.byType(PickerGridStep), findsNothing);
   });
 
-  testWidgets('THE CROP STEP EDITS THE SELECTION IN SELECTION ORDER',
-      (WidgetTester tester) async {
+  testWidgets('THE CROP STEP EDITS THE SELECTION IN SELECTION ORDER', (
+    WidgetTester tester,
+  ) async {
     final FakeAssetSource source = fakeSourceWith(testAssets(4));
     addTearDown(source.dispose);
 

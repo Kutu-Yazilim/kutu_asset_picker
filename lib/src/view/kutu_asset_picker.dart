@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kutu_asset_picker/src/camera/picker_camera_delegate.dart';
 import 'package:kutu_asset_picker/src/config/asset_picker_config.dart';
 import 'package:kutu_asset_picker/src/config/picker_enums.dart';

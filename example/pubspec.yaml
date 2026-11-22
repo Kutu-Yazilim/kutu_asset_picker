@@ -4,12 +4,13 @@ publish_to: none
 version: 0.1.0
 
 environment:
-  sdk: ^3.5.0
+  sdk: ^3.13.0
 
 dependencies:
   flutter:
     sdk: flutter
   flutter_riverpod: ^3.3.2
+  material_ui: ^1.11.1
   kutu_asset_picker:
     path: ../
 

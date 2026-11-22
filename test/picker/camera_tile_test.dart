@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
@@ -26,8 +26,9 @@ CapturedMedia _shot() =>
     CapturedMedia(file: File('/tmp/shot.jpg'), kind: PickerMediaType.image);
 
 void main() {
-  testWidgets('the tile is labelled through the text delegate',
-      (WidgetTester tester) async {
+  testWidgets('the tile is labelled through the text delegate', (
+    WidgetTester tester,
+  ) async {
     final source = fakeSourceWith(testAssets(1));
     addTearDown(source.dispose);
 
@@ -41,8 +42,9 @@ void main() {
     expect(find.text(en.pickerCameraTile), findsOneWidget);
   });
 
-  testWidgets('tapping asks the delegate for the configured media kinds',
-      (WidgetTester tester) async {
+  testWidgets('tapping asks the delegate for the configured media kinds', (
+    WidgetTester tester,
+  ) async {
     final source = fakeSourceWith(testAssets(1));
     addTearDown(source.dispose);
     final _RecordingCamera camera = _RecordingCamera(null);
@@ -63,8 +65,9 @@ void main() {
     expect(camera.calls.single, <PickerMediaType>{PickerMediaType.image});
   });
 
-  testWidgets('a capture lands at the head of the grid and is selected',
-      (WidgetTester tester) async {
+  testWidgets('a capture lands at the head of the grid and is selected', (
+    WidgetTester tester,
+  ) async {
     final source = fakeSourceWith(testAssets(2));
     addTearDown(source.dispose);
     // The delegate only hands back a file; the library asset the grid shows
@@ -81,9 +84,15 @@ void main() {
     );
 
     // Page the album first, so there is a list to prepend to.
-    container.read(currentAlbumProvider.notifier).select(
+    container
+        .read(currentAlbumProvider.notifier)
+        .select(
           const PickerAlbum(
-              id: 'all', name: 'Recent', assetCount: 2, isAll: true),
+            id: 'all',
+            name: 'Recent',
+            assetCount: 2,
+            isAll: true,
+          ),
         );
     await container.read(assetPageProvider.future);
 
@@ -94,8 +103,9 @@ void main() {
     expect(container.read(selectionProvider), <String>['fresh']);
   });
 
-  testWidgets('a cancelled capture changes nothing',
-      (WidgetTester tester) async {
+  testWidgets('a cancelled capture changes nothing', (
+    WidgetTester tester,
+  ) async {
     final source = fakeSourceWith(testAssets(2));
     addTearDown(source.dispose);
 
@@ -112,8 +122,9 @@ void main() {
     expect(container.read(selectionProvider), isEmpty);
   });
 
-  testWidgets('a capture past the cap is not force-selected',
-      (WidgetTester tester) async {
+  testWidgets('a capture past the cap is not force-selected', (
+    WidgetTester tester,
+  ) async {
     final source = fakeSourceWith(testAssets(2));
     addTearDown(source.dispose);
 
@@ -134,8 +145,9 @@ void main() {
     expect(container.read(selectionProvider), <String>['a0']);
   });
 
-  testWidgets('a refused save is named in the cell, not swallowed',
-      (WidgetTester tester) async {
+  testWidgets('a refused save is named in the cell, not swallowed', (
+    WidgetTester tester,
+  ) async {
     final source = fakeSourceWith(testAssets(2))..saveThrows = true;
     addTearDown(source.dispose);
 

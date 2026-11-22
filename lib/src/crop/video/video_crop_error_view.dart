@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'video_crop_constants.dart';
@@ -25,13 +25,14 @@ class VideoCropErrorView extends ConsumerWidget {
       child: Padding(
         padding: const EdgeInsets.all(VideoCropConstants.barPadding),
         child: switch (error) {
-          VideoRejectedException(:final rejection) =>
-            VideoRejectionMessage(rejection: rejection),
+          VideoRejectedException(:final rejection) => VideoRejectionMessage(
+            rejection: rejection,
+          ),
           _ => Text(
-              context.pickerText.pickerDownloadFailed,
-              textAlign: TextAlign.center,
-              style: theme.labelStyle.copyWith(color: theme.onSurfaceMuted),
-            ),
+            context.pickerText.pickerDownloadFailed,
+            textAlign: TextAlign.center,
+            style: theme.labelStyle.copyWith(color: theme.onSurfaceMuted),
+          ),
         },
       ),
     );

@@ -40,12 +40,12 @@ void main() {
   late FakeMediaTransform transform;
 
   CropState stateWith({DurationRange? trim, Duration? coverAt}) => CropState(
-        aspect: CropAspect.square,
-        scale: scaleToCover(videoDisplaySize(sourceInfo), window) * 1.4,
-        offset: const Offset(-12, 8),
-        trim: trim,
-        coverAt: coverAt,
-      );
+    aspect: CropAspect.square,
+    scale: scaleToCover(videoDisplaySize(sourceInfo), window) * 1.4,
+    offset: const Offset(-12, 8),
+    trim: trim,
+    coverAt: coverAt,
+  );
 
   setUp(() {
     tempDir = Directory.systemTemp.createTempSync('kutu_video_export');
@@ -68,22 +68,23 @@ void main() {
     AssetPickerConfig config = const AssetPickerConfig(),
     void Function(double)? onProgress,
     TransformCancelToken? cancelToken,
-  }) =>
-      VideoExportStep(transform: transform).export(
-        asset: asset,
-        source: source,
-        info: sourceInfo,
-        state: state,
-        window: window,
-        config: config,
-        onProgress: onProgress,
-        cancelToken: cancelToken,
-      );
+  }) => VideoExportStep(transform: transform).export(
+    asset: asset,
+    source: source,
+    info: sourceInfo,
+    state: state,
+    window: window,
+    config: config,
+    onProgress: onProgress,
+    cancelToken: cancelToken,
+  );
 
   test('crops with exactly the rect the preview showed', () async {
     final state = stateWith(
       trim: const DurationRange(
-          start: Duration(seconds: 2), end: Duration(seconds: 8)),
+        start: Duration(seconds: 2),
+        end: Duration(seconds: 8),
+      ),
     );
 
     await run(state: state);
@@ -94,19 +95,23 @@ void main() {
     );
   });
 
-  test('trims to the kept range, and reports it relative to the source',
-      () async {
-    const trim =
-        DurationRange(start: Duration(seconds: 2), end: Duration(seconds: 8));
+  test(
+    'trims to the kept range, and reports it relative to the source',
+    () async {
+      const trim = DurationRange(
+        start: Duration(seconds: 2),
+        end: Duration(seconds: 8),
+      );
 
-    final picked = await run(state: stateWith(trim: trim));
+      final picked = await run(state: stateWith(trim: trim));
 
-    expect(transform.videoExports.single.trim.start, trim.start);
-    expect(transform.videoExports.single.trim.end, trim.end);
-    expect(picked.trimmed.start, trim.start);
-    expect(picked.trimmed.end, trim.end);
-    expect(picked.duration, const Duration(seconds: 6));
-  });
+      expect(transform.videoExports.single.trim.start, trim.start);
+      expect(transform.videoExports.single.trim.end, trim.end);
+      expect(picked.trimmed.start, trim.start);
+      expect(picked.trimmed.end, trim.end);
+      expect(picked.duration, const Duration(seconds: 6));
+    },
+  );
 
   test('a null trim means the whole clip', () async {
     final picked = await run(state: stateWith());
@@ -131,44 +136,54 @@ void main() {
   });
 
   test('with enableCoverFrame, the poster is the chosen instant', () async {
-    const trim =
-        DurationRange(start: Duration(seconds: 2), end: Duration(seconds: 8));
+    const trim = DurationRange(
+      start: Duration(seconds: 2),
+      end: Duration(seconds: 8),
+    );
 
     final picked = await run(
       state: stateWith(trim: trim, coverAt: const Duration(seconds: 5)),
     );
 
     // Relative to the exported file, which starts at the in point.
-    expect(
-        transform.frameExtractions.single.times, const [Duration(seconds: 3)]);
+    expect(transform.frameExtractions.single.times, const [
+      Duration(seconds: 3),
+    ]);
     expect(transform.frameExtractions.single.srcPath, picked.file.path);
     expect(picked.coverFrame.existsSync(), isTrue);
   });
 
-  test('without enableCoverFrame, the poster is the first trimmed frame',
-      () async {
-    const trim =
-        DurationRange(start: Duration(seconds: 2), end: Duration(seconds: 8));
+  test(
+    'without enableCoverFrame, the poster is the first trimmed frame',
+    () async {
+      const trim = DurationRange(
+        start: Duration(seconds: 2),
+        end: Duration(seconds: 8),
+      );
 
-    final picked = await run(
-      state: stateWith(trim: trim, coverAt: const Duration(seconds: 5)),
-      config: const AssetPickerConfig(enableCoverFrame: false),
-    );
+      final picked = await run(
+        state: stateWith(trim: trim, coverAt: const Duration(seconds: 5)),
+        config: const AssetPickerConfig(enableCoverFrame: false),
+      );
 
-    expect(transform.frameExtractions.single.times, const [Duration.zero]);
-    expect(picked.coverFrame.existsSync(), isTrue);
-  });
+      expect(transform.frameExtractions.single.times, const [Duration.zero]);
+      expect(picked.coverFrame.existsSync(), isTrue);
+    },
+  );
 
   test('a cover instant outside the range is pulled back inside', () async {
-    const trim =
-        DurationRange(start: Duration(seconds: 2), end: Duration(seconds: 8));
+    const trim = DurationRange(
+      start: Duration(seconds: 2),
+      end: Duration(seconds: 8),
+    );
 
     await run(
       state: stateWith(trim: trim, coverAt: const Duration(seconds: 25)),
     );
 
-    expect(
-        transform.frameExtractions.single.times, const [Duration(seconds: 6)]);
+    expect(transform.frameExtractions.single.times, const [
+      Duration(seconds: 6),
+    ]);
   });
 
   test('the poster is extracted at the exported resolution', () async {
@@ -209,8 +224,11 @@ void main() {
     await expectLater(
       run(state: stateWith(), cancelToken: token),
       throwsA(
-        isA<TransformException>()
-            .having((e) => e.failure, 'failure', TransformFailure.cancelled),
+        isA<TransformException>().having(
+          (e) => e.failure,
+          'failure',
+          TransformFailure.cancelled,
+        ),
       ),
     );
     expect(transform.frameExtractions, isEmpty);
@@ -232,25 +250,27 @@ void main() {
   });
 
   group('the single retry (spec §4.5)', () {
-    test('a first failure is retried once and the retry is what ships',
-        () async {
-      var attempts = 0;
-      transform.onExportVideo = (report) async {
-        attempts += 1;
-        if (attempts == 1) {
-          throw const TransformException(
-            TransformFailure.encoderFailed,
-            'AVAssetExportSession failed on a freshly-downloaded asset',
-          );
-        }
-      };
+    test(
+      'a first failure is retried once and the retry is what ships',
+      () async {
+        var attempts = 0;
+        transform.onExportVideo = (report) async {
+          attempts += 1;
+          if (attempts == 1) {
+            throw const TransformException(
+              TransformFailure.encoderFailed,
+              'AVAssetExportSession failed on a freshly-downloaded asset',
+            );
+          }
+        };
 
-      final picked = await run(state: stateWith());
+        final picked = await run(state: stateWith());
 
-      expect(attempts, 2);
-      expect(transform.videoExports, hasLength(2));
-      expect(picked.coverFrame.existsSync(), isTrue);
-    });
+        expect(attempts, 2);
+        expect(transform.videoExports, hasLength(2));
+        expect(picked.coverFrame.existsSync(), isTrue);
+      },
+    );
 
     test('a second failure is what the caller sees', () async {
       var attempts = 0;
@@ -287,8 +307,11 @@ void main() {
       await expectLater(
         run(state: stateWith(), cancelToken: token),
         throwsA(
-          isA<TransformException>()
-              .having((e) => e.failure, 'failure', TransformFailure.cancelled),
+          isA<TransformException>().having(
+            (e) => e.failure,
+            'failure',
+            TransformFailure.cancelled,
+          ),
         ),
       );
       // Retrying a cancel would ignore the author pressing Cancel and start the

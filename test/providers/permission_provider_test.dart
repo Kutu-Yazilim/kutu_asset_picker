@@ -33,13 +33,15 @@ void main() {
 
     await container.read(assetPickerPermissionProvider.future);
 
-    expect(source.permissionRequests.single,
-        <PickerMediaType>{PickerMediaType.video});
+    expect(source.permissionRequests.single, <PickerMediaType>{
+      PickerMediaType.video,
+    });
   });
 
   test('surfaces limited as limited, not as an error', () async {
-    final FakeAssetSource source =
-        FakeAssetSource(permission: PickerPermission.limited);
+    final FakeAssetSource source = FakeAssetSource(
+      permission: PickerPermission.limited,
+    );
     addTearDown(source.dispose);
     final ProviderContainer container = _container(source);
 
@@ -50,8 +52,9 @@ void main() {
   });
 
   test('surfaces denied as denied', () async {
-    final FakeAssetSource source =
-        FakeAssetSource(permission: PickerPermission.denied);
+    final FakeAssetSource source = FakeAssetSource(
+      permission: PickerPermission.denied,
+    );
     addTearDown(source.dispose);
     final ProviderContainer container = _container(source);
 
@@ -62,8 +65,9 @@ void main() {
   });
 
   test('openSettings opens the OS screen and then re-checks', () async {
-    final FakeAssetSource source =
-        FakeAssetSource(permission: PickerPermission.denied);
+    final FakeAssetSource source = FakeAssetSource(
+      permission: PickerPermission.denied,
+    );
     addTearDown(source.dispose);
 
     int opened = 0;
@@ -78,8 +82,10 @@ void main() {
       ],
     );
 
-    expect(await container.read(assetPickerPermissionProvider.future),
-        PickerPermission.denied);
+    expect(
+      await container.read(assetPickerPermissionProvider.future),
+      PickerPermission.denied,
+    );
 
     await container.read(permissionActionsProvider.notifier).openSettings();
     await container.pump();
@@ -88,14 +94,17 @@ void main() {
     // The re-check must be a fresh request, not a replay of the cached answer:
     // returning from Settings is the ONLY moment a denied user can become a
     // granted one without the app restarting.
-    expect(await container.read(assetPickerPermissionProvider.future),
-        PickerPermission.full);
+    expect(
+      await container.read(assetPickerPermissionProvider.future),
+      PickerPermission.full,
+    );
     expect(source.permissionRequests, hasLength(2));
   });
 
   test('recheck re-requests without touching settings', () async {
-    final FakeAssetSource source =
-        FakeAssetSource(permission: PickerPermission.denied);
+    final FakeAssetSource source = FakeAssetSource(
+      permission: PickerPermission.denied,
+    );
     addTearDown(source.dispose);
     final ProviderContainer container = _container(source);
 
@@ -105,8 +114,10 @@ void main() {
     container.read(permissionActionsProvider.notifier).recheck();
     await container.pump();
 
-    expect(await container.read(assetPickerPermissionProvider.future),
-        PickerPermission.limited);
+    expect(
+      await container.read(assetPickerPermissionProvider.future),
+      PickerPermission.limited,
+    );
     expect(source.permissionRequests, hasLength(2));
   });
 }

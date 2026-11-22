@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/src/config/asset_picker_config.dart';
@@ -15,12 +15,12 @@ import 'package:kutu_asset_picker/src/source/picker_media_type.dart';
 import 'package:kutu_asset_picker/src/text/asset_picker_text_en.dart';
 
 PickerAsset asset(String id) => PickerAsset(
-      id: id,
-      type: PickerMediaType.image,
-      width: 1000,
-      height: 1000,
-      createdAt: DateTime.utc(2026, 8, 4),
-    );
+  id: id,
+  type: PickerMediaType.image,
+  width: 1000,
+  height: 1000,
+  createdAt: DateTime.utc(2026, 8, 4),
+);
 
 class _FixedAssetPage extends AssetPage {
   _FixedAssetPage(this.assets);
@@ -64,7 +64,8 @@ Future<ProviderContainer> pumpRow(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
-          home: Scaffold(body: CropAspectChipRow(assetId: ids.first))),
+        home: Scaffold(body: CropAspectChipRow(assetId: ids.first)),
+      ),
     ),
   );
   await tester.pump();
@@ -82,7 +83,7 @@ void main() {
         aspects: [
           CropAspect.square,
           CropAspect.portrait45,
-          CropAspect.story916
+          CropAspect.story916,
         ],
       ),
     );
@@ -121,14 +122,16 @@ void main() {
     await tester.tap(find.text('4:5'));
     await tester.pump();
 
-    final chips =
-        tester.widgetList<CropAspectChip>(find.byType(CropAspectChip));
-    expect(
-      chips.where((chip) => chip.isSelected).map((chip) => chip.aspect),
-      [CropAspect.portrait45],
+    final chips = tester.widgetList<CropAspectChip>(
+      find.byType(CropAspectChip),
     );
+    expect(chips.where((chip) => chip.isSelected).map((chip) => chip.aspect), [
+      CropAspect.portrait45,
+    ]);
     expect(
-        container.read(cropStatesProvider)['a']!.aspect, CropAspect.portrait45);
+      container.read(cropStatesProvider)['a']!.aspect,
+      CropAspect.portrait45,
+    );
   });
 
   group('Apply to all', () {

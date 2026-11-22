@@ -31,7 +31,7 @@ final class CropState {
   /// a provider during layout, which is illegal in Riverpod and would need a
   /// post-frame callback to work around.
   const CropState.unsized(CropAspect aspect)
-      : this(aspect: aspect, scale: 0, offset: Offset.zero);
+    : this(aspect: aspect, scale: 0, offset: Offset.zero);
 
   /// The aspect.
   final CropAspect aspect;
@@ -59,14 +59,13 @@ final class CropState {
     Offset? offset,
     DurationRange? trim,
     Duration? coverAt,
-  }) =>
-      CropState(
-        aspect: aspect ?? this.aspect,
-        scale: scale ?? this.scale,
-        offset: offset ?? this.offset,
-        trim: trim ?? this.trim,
-        coverAt: coverAt ?? this.coverAt,
-      );
+  }) => CropState(
+    aspect: aspect ?? this.aspect,
+    scale: scale ?? this.scale,
+    offset: offset ?? this.offset,
+    trim: trim ?? this.trim,
+    coverAt: coverAt ?? this.coverAt,
+  );
 
   @override
   bool operator ==(Object other) =>

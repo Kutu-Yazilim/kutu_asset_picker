@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/picker_enums.dart';
@@ -31,11 +31,10 @@ class PickerGridStep extends ConsumerWidget {
   final VoidCallback onCancel;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) =>
-      switch (ref.watch(assetPickerConfigProvider).pickerSurface) {
-        PickerSurface.page =>
-          AssetPickerPage(onNext: onNext, onCancel: onCancel),
-        PickerSurface.sheet =>
-          AssetPickerSheet(onNext: onNext, onCancel: onCancel),
-      };
+  Widget build(BuildContext context, WidgetRef ref) => switch (ref
+      .watch(assetPickerConfigProvider)
+      .pickerSurface) {
+    PickerSurface.page => AssetPickerPage(onNext: onNext, onCancel: onCancel),
+    PickerSurface.sheet => AssetPickerSheet(onNext: onNext, onCancel: onCancel),
+  };
 }

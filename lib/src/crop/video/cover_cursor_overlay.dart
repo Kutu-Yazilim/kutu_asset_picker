@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'trim_math.dart';
@@ -43,8 +43,9 @@ class CoverCursorOverlay extends ConsumerWidget {
     final theme = context.pickerTheme;
     final trimState = ref.watch(videoTrimControllerProvider(assetId, total));
     final playback = ref.watch(videoPlaybackControllerProvider(assetId, total));
-    final mask =
-        theme.cropMask.withValues(alpha: VideoCropConstants.maskOpacity);
+    final mask = theme.cropMask.withValues(
+      alpha: VideoCropConstants.maskOpacity,
+    );
     final startX = fractionOfTime(trimState.trim.start, total) * trackWidth;
     final endX = fractionOfTime(trimState.trim.end, total) * trackWidth;
     final cursorAt = playback.isPlaying

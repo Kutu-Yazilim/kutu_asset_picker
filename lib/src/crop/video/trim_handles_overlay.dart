@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'trim_handle.dart';
@@ -53,8 +53,9 @@ class TrimHandlesOverlay extends ConsumerWidget {
     final trim = ref.watch(videoTrimControllerProvider(assetId, total)).trim;
     final startX = fractionOfTime(trim.start, total) * trackWidth;
     final endX = fractionOfTime(trim.end, total) * trackWidth;
-    final mask =
-        theme.cropMask.withValues(alpha: VideoCropConstants.maskOpacity);
+    final mask = theme.cropMask.withValues(
+      alpha: VideoCropConstants.maskOpacity,
+    );
     return Stack(
       children: [
         Positioned(

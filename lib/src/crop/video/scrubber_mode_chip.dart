@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'scrubber_mode.dart';
@@ -44,8 +44,9 @@ class ScrubberModeChip extends ConsumerWidget {
           child: Text(
             label,
             style: theme.labelStyle.copyWith(
-              color:
-                  selected ? theme.chipSelectedText : theme.chipUnselectedText,
+              color: selected
+                  ? theme.chipSelectedText
+                  : theme.chipUnselectedText,
             ),
           ),
         ),

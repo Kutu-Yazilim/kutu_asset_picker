@@ -35,8 +35,10 @@ void main() {
     test('defaults match the contract', () {
       const AssetPickerConfig config = AssetPickerConfig();
 
-      expect(config.mediaTypes,
-          <PickerMediaType>{PickerMediaType.image, PickerMediaType.video});
+      expect(config.mediaTypes, <PickerMediaType>{
+        PickerMediaType.image,
+        PickerMediaType.video,
+      });
       expect(config.minSelection, 1);
       expect(config.maxSelection, 10);
       expect(config.aspects, <CropAspect>[
@@ -63,13 +65,15 @@ void main() {
       expect(config.thumbSize.height, 200);
     });
 
-    test('effectiveInitialAspect falls back to the first configured aspect',
-        () {
-      const AssetPickerConfig config = AssetPickerConfig(
-        aspects: <CropAspect>[CropAspect.story916, CropAspect.square],
-      );
-      expect(config.effectiveInitialAspect, CropAspect.story916);
-    });
+    test(
+      'effectiveInitialAspect falls back to the first configured aspect',
+      () {
+        const AssetPickerConfig config = AssetPickerConfig(
+          aspects: <CropAspect>[CropAspect.story916, CropAspect.square],
+        );
+        expect(config.effectiveInitialAspect, CropAspect.story916);
+      },
+    );
 
     test('effectiveInitialAspect honours an explicit initialAspect', () {
       const AssetPickerConfig config = AssetPickerConfig(
@@ -103,8 +107,9 @@ void main() {
       // A const constructor cannot assert on a collection's length, so an
       // empty aspect list surfaces at first use rather than at construction.
       expect(
-        () => const AssetPickerConfig(aspects: <CropAspect>[])
-            .effectiveInitialAspect,
+        () =>
+            const AssetPickerConfig(aspects: <CropAspect>[])
+                .effectiveInitialAspect,
         throwsA(isA<StateError>()),
       );
     });
@@ -196,8 +201,9 @@ void main() {
     test('a single-entry aspects list is the forced-ratio mode', () {
       // The chip row still renders the one chip, so the author can see what
       // shape they are composing for.
-      const AssetPickerConfig config =
-          AssetPickerConfig(aspects: <CropAspect>[CropAspect.square]);
+      const AssetPickerConfig config = AssetPickerConfig(
+        aspects: <CropAspect>[CropAspect.square],
+      );
 
       expect(config.aspects, hasLength(1));
       expect(config.effectiveInitialAspect, CropAspect.square);
@@ -245,8 +251,10 @@ void main() {
       // enableCrop: false skips the crop step but still routes the source
       // through the transform seam (spec §7.5); keepOriginals populates
       // PickedAsset.originalFile.
-      const AssetPickerConfig config =
-          AssetPickerConfig(enableCrop: false, keepOriginals: true);
+      const AssetPickerConfig config = AssetPickerConfig(
+        enableCrop: false,
+        keepOriginals: true,
+      );
 
       expect(config.enableCrop, isFalse);
       expect(config.keepOriginals, isTrue);

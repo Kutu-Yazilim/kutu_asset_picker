@@ -21,7 +21,9 @@ void main() {
     test('is offset by the range start', () {
       final times = filmstripTimes(
         const DurationRange(
-            start: Duration(seconds: 10), end: Duration(seconds: 12)),
+          start: Duration(seconds: 10),
+          end: Duration(seconds: 12),
+        ),
         2,
       );
 
@@ -31,15 +33,17 @@ void main() {
       ]);
     });
 
-    test('never samples the exact final instant, which decoders often refuse',
-        () {
-      final times = filmstripTimes(
-        const DurationRange(start: Duration.zero, end: Duration(seconds: 3)),
-        3,
-      );
+    test(
+      'never samples the exact final instant, which decoders often refuse',
+      () {
+        final times = filmstripTimes(
+          const DurationRange(start: Duration.zero, end: Duration(seconds: 3)),
+          3,
+        );
 
-      expect(times.last, lessThan(const Duration(seconds: 3)));
-    });
+        expect(times.last, lessThan(const Duration(seconds: 3)));
+      },
+    );
 
     test('returns nothing for a non-positive count', () {
       expect(
@@ -58,19 +62,23 @@ void main() {
       );
     });
 
-    test('a zero-length range still yields count entries, all at the start',
-        () {
-      final times = filmstripTimes(
-        const DurationRange(
-            start: Duration(seconds: 5), end: Duration(seconds: 5)),
-        3,
-      );
+    test(
+      'a zero-length range still yields count entries, all at the start',
+      () {
+        final times = filmstripTimes(
+          const DurationRange(
+            start: Duration(seconds: 5),
+            end: Duration(seconds: 5),
+          ),
+          3,
+        );
 
-      expect(times, const [
-        Duration(seconds: 5),
-        Duration(seconds: 5),
-        Duration(seconds: 5),
-      ]);
-    });
+        expect(times, const [
+          Duration(seconds: 5),
+          Duration(seconds: 5),
+          Duration(seconds: 5),
+        ]);
+      },
+    );
   });
 }

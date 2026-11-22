@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kutu_media_transform/kutu_media_transform.dart';
 
 import '../config/picker_tuning.dart';
@@ -18,7 +18,8 @@ import '../config/picker_tuning.dart';
 /// [PickerGridTuning.imageCacheCeilingBytes].
 int pickerImageCacheBytes(ThumbSize size) {
   final ImageCache cache = PaintingBinding.instance.imageCache;
-  final int derived = cache.maximumSize *
+  final int derived =
+      cache.maximumSize *
       size.width *
       size.height *
       PickerGridTuning.bytesPerPixel;

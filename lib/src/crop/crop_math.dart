@@ -26,8 +26,10 @@ const Size kCanonicalCropArea = Size(1000, 1000);
 /// rather than as an error.
 double scaleToCover(Size image, Size window) {
   if (!(image.width > 0) || !(image.height > 0)) return 1;
-  final scale =
-      math.max(window.width / image.width, window.height / image.height);
+  final scale = math.max(
+    window.width / image.width,
+    window.height / image.height,
+  );
   return scale.isFinite && scale > 0 ? scale : 1;
 }
 

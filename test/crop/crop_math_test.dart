@@ -87,7 +87,9 @@ void main() {
       expect(scaleToCover(const Size(1000, 1000), Size.zero), 1);
       expect(scaleToCover(const Size(-10, 100), const Size(300, 300)), 1);
       expect(
-          scaleToCover(const Size(double.nan, 100), const Size(300, 300)), 1);
+        scaleToCover(const Size(double.nan, 100), const Size(300, 300)),
+        1,
+      );
     });
   });
 
@@ -296,41 +298,38 @@ void main() {
       expectWindowFullyCovered(next, image, window);
     });
 
-    test(
-      'rule 3: zoomed in at 1:1, switching to 16:9 never reveals a gap',
-      () {
-        // Zoom to 2x cover and pan hard into the bottom-right corner.
-        final squareWindow = cropWindowSize(CropAspect.square, available);
-        const zoomed = CropState(
-          aspect: CropAspect.square,
-          scale: 0.6,
-          offset: Offset(150, 150),
-        );
-        expectWindowFullyCovered(zoomed, image, squareWindow);
+    test('rule 3: zoomed in at 1:1, switching to 16:9 never reveals a gap', () {
+      // Zoom to 2x cover and pan hard into the bottom-right corner.
+      final squareWindow = cropWindowSize(CropAspect.square, available);
+      const zoomed = CropState(
+        aspect: CropAspect.square,
+        scale: 0.6,
+        offset: Offset(150, 150),
+      );
+      expectWindowFullyCovered(zoomed, image, squareWindow);
 
-        final wideWindow = cropWindowSize(CropAspect.landscape169, available);
-        final next = reclampForAspect(
-          zoomed,
-          image,
-          wideWindow,
-          CropAspect.landscape169,
-        );
+      final wideWindow = cropWindowSize(CropAspect.landscape169, available);
+      final next = reclampForAspect(
+        zoomed,
+        image,
+        wideWindow,
+        CropAspect.landscape169,
+      );
 
-        expect(next.aspect, CropAspect.landscape169);
-        // minScale for the wider, shorter window is lower, so the zoom is kept.
-        expect(next.scale, closeTo(0.6, 1e-12));
-        // The horizontal pan was already at its limit and stays there; the
-        // vertical limit grew, so 150 is still legal.
-        expect(next.offset, const Offset(150, 150));
-        expectWindowFullyCovered(next, image, wideWindow);
+      expect(next.aspect, CropAspect.landscape169);
+      // minScale for the wider, shorter window is lower, so the zoom is kept.
+      expect(next.scale, closeTo(0.6, 1e-12));
+      // The horizontal pan was already at its limit and stays there; the
+      // vertical limit grew, so 150 is still legal.
+      expect(next.offset, const Offset(150, 150));
+      expectWindowFullyCovered(next, image, wideWindow);
 
-        final rect = toCropRect(next, image, wideWindow);
-        expect(rect.left, closeTo(0, 1e-12));
-        expect(rect.right, closeTo(0.5, 1e-12));
-        expect(rect.top, closeTo(0.109375, 1e-12));
-        expect(rect.bottom, closeTo(0.390625, 1e-12));
-      },
-    );
+      final rect = toCropRect(next, image, wideWindow);
+      expect(rect.left, closeTo(0, 1e-12));
+      expect(rect.right, closeTo(0.5, 1e-12));
+      expect(rect.top, closeTo(0.109375, 1e-12));
+      expect(rect.bottom, closeTo(0.390625, 1e-12));
+    });
 
     test('rule 3: a taller window raises the scale before re-clamping', () {
       final wideWindow = cropWindowSize(CropAspect.landscape169, available);
@@ -476,8 +475,11 @@ void main() {
         offset: Offset(150, 150),
       );
 
-      final rescaled =
-          rescaleCropState(state, from: smallWindow, to: bigWindow);
+      final rescaled = rescaleCropState(
+        state,
+        from: smallWindow,
+        to: bigWindow,
+      );
 
       expect(rescaled.scale, closeTo(2, 1e-12));
       expect(rescaled.offset, const Offset(500, 500));

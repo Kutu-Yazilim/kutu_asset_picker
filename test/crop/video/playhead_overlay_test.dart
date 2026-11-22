@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 import 'package:kutu_asset_picker/src/crop/video/playhead_overlay.dart';
@@ -20,22 +20,22 @@ void main() {
   late FakePlaybackTarget target;
 
   Future<dynamic> pumpPlayhead(WidgetTester tester) => pumpPickerWidget(
-        tester,
-        const SizedBox(
-          width: trackWidth,
-          height: VideoCropConstants.filmstripHeight,
-          child: PlayheadOverlay(
-            assetId: assetId,
-            total: total,
-            trackWidth: trackWidth,
-          ),
-        ),
-        config: const AssetPickerConfig(),
-        overrides: [
-          videoSeekTargetProvider(assetId).overrideWithValue(FakeSeekTarget()),
-          videoPlaybackTargetProvider(assetId).overrideWithValue(target),
-        ],
-      );
+    tester,
+    const SizedBox(
+      width: trackWidth,
+      height: VideoCropConstants.filmstripHeight,
+      child: PlayheadOverlay(
+        assetId: assetId,
+        total: total,
+        trackWidth: trackWidth,
+      ),
+    ),
+    config: const AssetPickerConfig(),
+    overrides: [
+      videoSeekTargetProvider(assetId).overrideWithValue(FakeSeekTarget()),
+      videoPlaybackTargetProvider(assetId).overrideWithValue(target),
+    ],
+  );
 
   setUp(() => target = FakePlaybackTarget());
 
@@ -45,8 +45,9 @@ void main() {
     expect(find.byKey(PlayheadOverlay.playheadKey), findsNothing);
   });
 
-  testWidgets('marks the playhead at its fraction of the track',
-      (tester) async {
+  testWidgets('marks the playhead at its fraction of the track', (
+    tester,
+  ) async {
     final container = await pumpPlayhead(tester);
     container.read(provider.notifier).play();
     await tester.pump();

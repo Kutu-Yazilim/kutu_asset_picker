@@ -51,15 +51,15 @@ final class PickerCommitProvider
   /// "one slow asset never blocks the rest of a multi-select" is unreachable
   /// serially.
   PickerCommitProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'pickerCommitProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'pickerCommitProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$pickerCommitHash();
@@ -98,11 +98,14 @@ abstract class _$PickerCommit extends $Notifier<PickerCommitState> {
   @override
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<PickerCommitState, PickerCommitState>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<PickerCommitState, PickerCommitState>,
-        PickerCommitState,
-        Object?,
-        Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<PickerCommitState, PickerCommitState>,
+              PickerCommitState,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }

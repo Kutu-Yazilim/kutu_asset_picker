@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'trim_math.dart';
@@ -38,15 +38,18 @@ class PlayheadOverlay extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final playhead = ref.watch(
-      videoPlaybackControllerProvider(assetId, total)
-          .select((state) => state.playhead),
+      videoPlaybackControllerProvider(
+        assetId,
+        total,
+      ).select((state) => state.playhead),
     );
     return IgnorePointer(
       child: Stack(
         children: [
           if (playhead != null)
             Positioned(
-              left: fractionOfTime(playhead, total) * trackWidth -
+              left:
+                  fractionOfTime(playhead, total) * trackWidth -
                   VideoCropConstants.playheadWidth / 2,
               top: 0,
               bottom: 0,

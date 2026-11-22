@@ -35,8 +35,10 @@ class SelectionAttempt extends _$SelectionAttempt {
       ref.read(selectionProvider.notifier).toggleAsset(asset);
       return;
     }
-    final rejection =
-        videoSelectionRejection(asset, ref.read(assetPickerConfigProvider));
+    final rejection = videoSelectionRejection(
+      asset,
+      ref.read(assetPickerConfigProvider),
+    );
     state = rejection;
     if (rejection != null) return;
     // toggleAsset, not toggle(id): the registry behind selectedAssets is what

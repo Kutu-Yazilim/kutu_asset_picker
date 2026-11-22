@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 import 'package:kutu_asset_picker/src/picker/slow_motion_flatten.dart';
@@ -70,8 +70,9 @@ void main() {
     expect(find.byType(TextButton), findsNothing);
   });
 
-  testWidgets('a running pass shows batch progress and a cancel',
-      (tester) async {
+  testWidgets('a running pass shows batch progress and a cancel', (
+    tester,
+  ) async {
     final gate = Completer<void>();
     final container = await pumpPickerWidget(
       tester,
@@ -100,8 +101,9 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('the cancel stops the pass and the bar goes away',
-      (tester) async {
+  testWidgets('the cancel stops the pass and the bar goes away', (
+    tester,
+  ) async {
     final gate = Completer<void>();
     final container = await pumpPickerWidget(
       tester,

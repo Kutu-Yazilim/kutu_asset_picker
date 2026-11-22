@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:kutu_asset_picker/src/constants/asset_picker_quality.dart';
 import 'package:kutu_asset_picker/src/constants/asset_picker_sizes.dart';
@@ -23,8 +23,9 @@ class CropAssetRailTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = context.pickerTheme;
-    final isFocused =
-        ref.watch(focusedAssetProvider.select((id) => id == asset.id));
+    final isFocused = ref.watch(
+      focusedAssetProvider.select((id) => id == asset.id),
+    );
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AssetPickerSpacing.xs),
       child: GestureDetector(
@@ -51,9 +52,11 @@ class CropAssetRailTile extends ConsumerWidget {
             ),
             fit: BoxFit.cover,
             gaplessPlayback: true,
-            errorBuilder:
-                (BuildContext context, Object error, StackTrace? stack) =>
-                    const ThumbnailFallback(),
+            errorBuilder: (
+              BuildContext context,
+              Object error,
+              StackTrace? stack,
+            ) => const ThumbnailFallback(),
           ),
         ),
       ),

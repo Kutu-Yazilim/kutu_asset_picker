@@ -11,9 +11,11 @@ import 'package:kutu_asset_picker/src/source/asset_source.dart';
 import 'package:kutu_asset_picker/src/source/picker_asset.dart';
 import 'package:kutu_asset_picker/src/source/picker_media_type.dart';
 import 'package:kutu_media_transform/kutu_media_transform.dart';
+
 import '../crop/video/video_display_size.dart';
 import 'video_export_step.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 
 /// Runs the export batch.
 ///
@@ -156,8 +158,9 @@ final class ExportQueue {
       height: size.height,
       // With no crop the shape is whatever the source was; this path promises
       // no shape, so consumers fit rather than crop.
-      aspectRatio:
-          config.enableCrop ? state.aspect.ratio : asset.width / asset.height,
+      aspectRatio: config.enableCrop
+          ? state.aspect.ratio
+          : asset.width / asset.height,
       originalFile: config.keepOriginals ? src : null,
     );
   }
@@ -181,8 +184,12 @@ final class ExportQueue {
     final info = await transform.probeVideo(src.path);
     final displaySize = videoDisplaySize(info);
     final window = cropWindowSize(state.aspect, kCanonicalCropArea);
-    final normalized =
-        reclampForAspect(state, displaySize, window, state.aspect);
+    final normalized = reclampForAspect(
+      state,
+      displaySize,
+      window,
+      state.aspect,
+    );
 
     return VideoExportStep(transform: transform).export(
       asset: asset,

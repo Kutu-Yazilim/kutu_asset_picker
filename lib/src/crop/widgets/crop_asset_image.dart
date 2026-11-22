@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:kutu_asset_picker/src/constants/asset_picker_quality.dart';
 import 'package:kutu_asset_picker/src/crop/preview_thumb_size.dart';
@@ -27,17 +27,17 @@ class CropAssetImage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Image(
-        image: PickerAssetImageProvider(
-          asset,
-          source: ref.watch(assetSourceProvider),
-          size: previewThumbSize(asset),
-          quality: AssetPickerQuality.preview,
-        ),
-        fit: BoxFit.fill,
-        gaplessPlayback: true,
-        // The same degrade-not-crash rule as the grid thumbnail: an undecodable
-        // preview still leaves the crop step usable.
-        errorBuilder: (BuildContext context, Object error, StackTrace? stack) =>
-            const ThumbnailFallback(),
-      );
+    image: PickerAssetImageProvider(
+      asset,
+      source: ref.watch(assetSourceProvider),
+      size: previewThumbSize(asset),
+      quality: AssetPickerQuality.preview,
+    ),
+    fit: BoxFit.fill,
+    gaplessPlayback: true,
+    // The same degrade-not-crash rule as the grid thumbnail: an undecodable
+    // preview still leaves the crop step usable.
+    errorBuilder: (BuildContext context, Object error, StackTrace? stack) =>
+        const ThumbnailFallback(),
+  );
 }

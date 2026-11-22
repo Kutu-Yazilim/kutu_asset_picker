@@ -47,8 +47,7 @@ class StubAssetSource implements AssetSource {
     String id,
     ThumbSize size, {
     int quality = 85,
-  }) async =>
-      thumbnailBytes;
+  }) async => thumbnailBytes;
 
   @override
   Future<void> prefetch(
@@ -67,16 +66,14 @@ class StubAssetSource implements AssetSource {
   Future<List<PickerAlbum>> albums(
     Set<PickerMediaType> kinds, {
     Duration? maxVideoDuration,
-  }) async =>
-      const [];
+  }) async => const [];
 
   @override
   Future<List<PickerAsset>> assets({
     required PickerAlbum album,
     required int offset,
     required int count,
-  }) async =>
-      const [];
+  }) async => const [];
 
   @override
   Future<void> manageLimitedSelection(Set<PickerMediaType> kinds) async {}
@@ -88,6 +85,5 @@ class StubAssetSource implements AssetSource {
   @override
   Future<PickerPermission> requestPermission(
     Set<PickerMediaType> kinds,
-  ) async =>
-      PickerPermission.full;
+  ) async => PickerPermission.full;
 }

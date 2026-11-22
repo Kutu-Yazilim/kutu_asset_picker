@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -14,20 +14,20 @@ PickerAsset testAsset(
   int width = 1000,
   int height = 1000,
   bool isLivePhoto = false,
-}) =>
-    PickerAsset(
-      id: id,
-      type: type,
-      width: width,
-      height: height,
-      createdAt: DateTime.utc(2026, 8, 4),
-      duration: duration,
-      isLivePhoto: isLivePhoto,
-    );
+}) => PickerAsset(
+  id: id,
+  type: type,
+  width: width,
+  height: height,
+  createdAt: DateTime.utc(2026, 8, 4),
+  duration: duration,
+  isLivePhoto: isLivePhoto,
+);
 
 /// `count` images named `a0`, `a1`, …
-List<PickerAsset> testAssets(int count, {String prefix = 'a'}) =>
-    <PickerAsset>[for (int i = 0; i < count; i += 1) testAsset('$prefix$i')];
+List<PickerAsset> testAssets(int count, {String prefix = 'a'}) => <PickerAsset>[
+  for (int i = 0; i < count; i += 1) testAsset('$prefix$i'),
+];
 
 /// The copy under test. Widget tests assert against this, never a literal —
 /// the same discipline `apps/mobile` gets from `l10nOf(tester)`.
@@ -40,19 +40,18 @@ FakeAssetSource fakeSourceWith(
   PickerPermission permission = PickerPermission.full,
   String albumId = 'all',
   String albumName = 'Recent',
-}) =>
-    FakeAssetSource(
-      permission: permission,
-      albumList: <PickerAlbum>[
-        PickerAlbum(
-          id: albumId,
-          name: albumName,
-          assetCount: assets.length,
-          isAll: true,
-        ),
-      ],
-      assetsByAlbum: <String, List<PickerAsset>>{albumId: assets},
-    );
+}) => FakeAssetSource(
+  permission: permission,
+  albumList: <PickerAlbum>[
+    PickerAlbum(
+      id: albumId,
+      name: albumName,
+      assetCount: assets.length,
+      isAll: true,
+    ),
+  ],
+  assetsByAlbum: <String, List<PickerAsset>>{albumId: assets},
+);
 
 /// Pumps [child] inside a scope wired exactly the way the picker wires itself.
 ///

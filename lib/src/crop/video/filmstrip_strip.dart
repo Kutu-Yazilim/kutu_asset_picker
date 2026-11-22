@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kutu_media_transform/kutu_media_transform.dart';
 
@@ -35,7 +35,7 @@ class FilmstripStrip extends ConsumerWidget {
       borderRadius: BorderRadius.circular(theme.chipRadius),
       child: frames.when(
         loading: () => ColoredBox(color: theme.cropMask),
-        error: (_, __) => ColoredBox(color: theme.cropMask),
+        error: (_, _) => ColoredBox(color: theme.cropMask),
         data: (bytes) => Row(
           children: [
             for (final frame in bytes)

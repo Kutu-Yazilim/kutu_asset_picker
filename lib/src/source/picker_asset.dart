@@ -62,15 +62,8 @@ final class PickerAsset {
           other.isLivePhoto == isLivePhoto;
 
   @override
-  int get hashCode => Object.hash(
-        id,
-        type,
-        width,
-        height,
-        createdAt,
-        duration,
-        isLivePhoto,
-      );
+  int get hashCode =>
+      Object.hash(id, type, width, height, createdAt, duration, isLivePhoto);
 
   @override
   String toString() => 'PickerAsset(id: $id, type: $type, ${width}x$height)';

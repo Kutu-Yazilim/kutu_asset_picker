@@ -24,10 +24,16 @@ void main() {
       //
       // If you are reading this because the test just went red: you changed
       // `hasAccess` to `isAuth`. Change it back.
-      expect(PermissionState.limited.isAuth, isFalse,
-          reason: 'photo_manager contract this test depends on');
-      expect(PermissionState.limited.hasAccess, isTrue,
-          reason: 'photo_manager contract this test depends on');
+      expect(
+        PermissionState.limited.isAuth,
+        isFalse,
+        reason: 'photo_manager contract this test depends on',
+      );
+      expect(
+        PermissionState.limited.hasAccess,
+        isTrue,
+        reason: 'photo_manager contract this test depends on',
+      );
 
       expect(
         pickerPermissionFrom(PermissionState.limited),
@@ -57,8 +63,10 @@ void main() {
       // Exactly one state maps to limited.
       expect(
         PermissionState.values
-            .where((PermissionState s) =>
-                pickerPermissionFrom(s) == PickerPermission.limited)
+            .where(
+              (PermissionState s) =>
+                  pickerPermissionFrom(s) == PickerPermission.limited,
+            )
             .length,
         1,
       );

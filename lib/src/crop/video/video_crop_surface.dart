@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'video_crop_error_view.dart';
@@ -12,8 +12,11 @@ import 'video_preview_source.dart';
 /// widget only renders its three outcomes (Flutter rule 9).
 class VideoCropSurface extends ConsumerWidget {
   /// Creates a [VideoCropSurface].
-  const VideoCropSurface(
-      {super.key, required this.assetId, required this.window});
+  const VideoCropSurface({
+    super.key,
+    required this.assetId,
+    required this.window,
+  });
 
   /// The asset id.
   final String assetId;
@@ -22,14 +25,15 @@ class VideoCropSurface extends ConsumerWidget {
   final Size window;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) =>
-      ref.watch(videoPreviewSourceProvider(assetId)).when(
-            loading: VideoCropLoading.new,
-            error: (error, _) => VideoCropErrorView(error: error),
-            data: (preview) => VideoCropViewport(
-              assetId: assetId,
-              preview: preview,
-              window: window,
-            ),
-          );
+  Widget build(BuildContext context, WidgetRef ref) => ref
+      .watch(videoPreviewSourceProvider(assetId))
+      .when(
+        loading: VideoCropLoading.new,
+        error: (error, _) => VideoCropErrorView(error: error),
+        data: (preview) => VideoCropViewport(
+          assetId: assetId,
+          preview: preview,
+          window: window,
+        ),
+      );
 }

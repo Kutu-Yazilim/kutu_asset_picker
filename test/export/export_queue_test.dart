@@ -27,13 +27,13 @@ PickerAsset image(String id, {int width = 1000, int height = 1000}) =>
     );
 
 PickerAsset video(String id) => PickerAsset(
-      id: id,
-      type: PickerMediaType.video,
-      width: 1920,
-      height: 1080,
-      createdAt: DateTime.utc(2026, 8, 4),
-      duration: const Duration(seconds: 12),
-    );
+  id: id,
+  type: PickerMediaType.video,
+  width: 1920,
+  height: 1080,
+  createdAt: DateTime.utc(2026, 8, 4),
+  duration: const Duration(seconds: 12),
+);
 
 File sourceFile(String id, {int bytes = 64}) {
   final file = File('${workDir.path}/$id.src')
@@ -47,7 +47,8 @@ File outputFile(String srcPath) {
     ..writeAsBytesSync(List<int>.filled(128, 9));
 }
 
-CropState Function(String) constantState(CropState state) => (_) => state;
+CropState Function(String) constantState(CropState state) =>
+    (_) => state;
 
 void main() {
   setUp(() => workDir = Directory.systemTemp.createTempSync('export_queue'));
@@ -69,11 +70,10 @@ void main() {
     );
     final transform = RecordingMediaTransform(outputFor: outputFile);
 
-    await ExportQueue(transform: transform, source: source).run(
-      assets,
-      constantState(centred),
-      const AssetPickerConfig(),
-    );
+    await ExportQueue(
+      transform: transform,
+      source: source,
+    ).run(assets, constantState(centred), const AssetPickerConfig());
 
     expect(transform.maxConcurrent, 1);
     expect(transform.calls.where((c) => c == 'exportImage'), hasLength(6));
@@ -99,28 +99,32 @@ void main() {
     expect(seen, [(0, 3), (1, 3), (2, 3), (3, 3)]);
   });
 
-  test('a per-asset failure surfaces per asset and never fails the batch',
-      () async {
-    final assets = [image('a'), image('b'), image('c')];
-    final files = {for (final asset in assets) asset.id: sourceFile(asset.id)};
-    final source = StubAssetSource(files: files);
-    final transform = RecordingMediaTransform(
-      outputFor: outputFile,
-      failFor: {files['b']!.path: TransformFailure.encoderFailed},
-    );
-    final queue = ExportQueue(transform: transform, source: source);
+  test(
+    'a per-asset failure surfaces per asset and never fails the batch',
+    () async {
+      final assets = [image('a'), image('b'), image('c')];
+      final files = {
+        for (final asset in assets) asset.id: sourceFile(asset.id),
+      };
+      final source = StubAssetSource(files: files);
+      final transform = RecordingMediaTransform(
+        outputFor: outputFile,
+        failFor: {files['b']!.path: TransformFailure.encoderFailed},
+      );
+      final queue = ExportQueue(transform: transform, source: source);
 
-    final picked = await queue.run(
-      assets,
-      constantState(centred),
-      const AssetPickerConfig(),
-    );
+      final picked = await queue.run(
+        assets,
+        constantState(centred),
+        const AssetPickerConfig(),
+      );
 
-    expect(picked.map((p) => p.id), ['a', 'c']);
-    expect(queue.failures, hasLength(1));
-    expect(queue.failures.single.assetId, 'b');
-    expect(queue.failures.single.failure, TransformFailure.encoderFailed);
-  });
+      expect(picked.map((p) => p.id), ['a', 'c']);
+      expect(queue.failures, hasLength(1));
+      expect(queue.failures.single.assetId, 'b');
+      expect(queue.failures.single.failure, TransformFailure.encoderFailed);
+    },
+  );
 
   test('an unavailable source file is a sourceUnreadable failure', () async {
     // The grid looks complete over files that live only in iCloud; the failure
@@ -179,11 +183,10 @@ void main() {
       offset: Offset.zero,
     );
 
-    await ExportQueue(transform: transform, source: source).run(
-      [asset],
-      constantState(state),
-      const AssetPickerConfig(),
-    );
+    await ExportQueue(
+      transform: transform,
+      source: source,
+    ).run([asset], constantState(state), const AssetPickerConfig());
 
     final expected = toCropRect(
       reclampForAspect(
@@ -219,61 +222,67 @@ void main() {
     expect(transform.crops.single.right, closeTo(0.75, 1e-12));
   });
 
-  test('enableCrop false exports the whole frame through the transform',
-      () async {
-    // The source is returned through the transcoded path, never originFile:
-    // Flutter cannot render HEIC and originFile on HEIC fails outright on
-    // Android 10 (spec §7.5).
-    final asset = image('a', width: 2000, height: 1000);
-    final source = StubAssetSource(files: {'a': sourceFile('a')});
-    final transform = RecordingMediaTransform(outputFor: outputFile);
+  test(
+    'enableCrop false exports the whole frame through the transform',
+    () async {
+      // The source is returned through the transcoded path, never originFile:
+      // Flutter cannot render HEIC and originFile on HEIC fails outright on
+      // Android 10 (spec §7.5).
+      final asset = image('a', width: 2000, height: 1000);
+      final source = StubAssetSource(files: {'a': sourceFile('a')});
+      final transform = RecordingMediaTransform(outputFor: outputFile);
 
-    final picked = await ExportQueue(transform: transform, source: source).run(
-      [asset],
-      constantState(const CropState.unsized(CropAspect.square)),
-      const AssetPickerConfig(enableCrop: false),
-    );
+      final picked = await ExportQueue(transform: transform, source: source)
+          .run(
+            [asset],
+            constantState(const CropState.unsized(CropAspect.square)),
+            const AssetPickerConfig(enableCrop: false),
+          );
 
-    expect(transform.calls, contains('exportImage'));
-    expect(transform.crops.single.isFull, isTrue);
-    expect(picked.single.mimeType, 'image/jpeg');
-    // With no crop the shape is whatever the source was, not a chip's ratio.
-    expect(picked.single.aspectRatio, closeTo(2, 1e-12));
-  });
+      expect(transform.calls, contains('exportImage'));
+      expect(transform.crops.single.isFull, isTrue);
+      expect(picked.single.mimeType, 'image/jpeg');
+      // With no crop the shape is whatever the source was, not a chip's ratio.
+      expect(picked.single.aspectRatio, closeTo(2, 1e-12));
+    },
+  );
 
-  test('a PickedImage carries the exported file and its predicted size',
-      () async {
-    final asset = image('a', width: 2000, height: 1000);
-    final src = sourceFile('a');
-    final source = StubAssetSource(files: {'a': src});
+  test(
+    'a PickedImage carries the exported file and its predicted size',
+    () async {
+      final asset = image('a', width: 2000, height: 1000);
+      final src = sourceFile('a');
+      final source = StubAssetSource(files: {'a': src});
 
-    final picked = await ExportQueue(
-      transform: RecordingMediaTransform(outputFor: outputFile),
-      source: source,
-    ).run([asset], constantState(centred), const AssetPickerConfig());
+      final picked = await ExportQueue(
+        transform: RecordingMediaTransform(outputFor: outputFile),
+        source: source,
+      ).run([asset], constantState(centred), const AssetPickerConfig());
 
-    final result = picked.single;
-    expect(result, isA<PickedImage>());
-    expect(result.file.existsSync(), isTrue);
-    expect(result.sizeBytes, result.file.lengthSync());
-    expect(result.width, 1000);
-    expect(result.height, 1000);
-    expect(result.aspectRatio, closeTo(1, 1e-12));
-    expect(result.originalFile, isNull);
-  });
+      final result = picked.single;
+      expect(result, isA<PickedImage>());
+      expect(result.file.existsSync(), isTrue);
+      expect(result.sizeBytes, result.file.lengthSync());
+      expect(result.width, 1000);
+      expect(result.height, 1000);
+      expect(result.aspectRatio, closeTo(1, 1e-12));
+      expect(result.originalFile, isNull);
+    },
+  );
 
   test('keepOriginals hands back the source file too', () async {
     final src = sourceFile('a');
     final source = StubAssetSource(files: {'a': src});
 
-    final picked = await ExportQueue(
-      transform: RecordingMediaTransform(outputFor: outputFile),
-      source: source,
-    ).run(
-      [image('a')],
-      constantState(centred),
-      const AssetPickerConfig(keepOriginals: true),
-    );
+    final picked =
+        await ExportQueue(
+          transform: RecordingMediaTransform(outputFor: outputFile),
+          source: source,
+        ).run(
+          [image('a')],
+          constantState(centred),
+          const AssetPickerConfig(keepOriginals: true),
+        );
 
     expect(picked.single.originalFile?.path, src.path);
   });
@@ -290,7 +299,9 @@ void main() {
           scale: 1,
           offset: Offset.zero,
           trim: DurationRange(
-              start: Duration(seconds: 1), end: Duration(seconds: 5)),
+            start: Duration(seconds: 1),
+            end: Duration(seconds: 5),
+          ),
         ),
       ),
       const AssetPickerConfig(),
@@ -298,7 +309,9 @@ void main() {
 
     final result = picked.single as PickedVideo;
     expect(
-        transform.calls, containsAllInOrder(['exportVideo', 'extractFrames']));
+      transform.calls,
+      containsAllInOrder(['exportVideo', 'extractFrames']),
+    );
     expect(result.duration, const Duration(seconds: 4));
     expect(result.trimmed.start, const Duration(seconds: 1));
     // Non-nullable by contract: a consumer always has a poster to render.
@@ -317,7 +330,9 @@ void main() {
     // The PROBED duration (RecordingMediaTransform answers 10 s), not the
     // gallery's 12 s metadata: the file is the source of truth for the export.
     expect(
-        (picked.single as PickedVideo).duration, const Duration(seconds: 10));
+      (picked.single as PickedVideo).duration,
+      const Duration(seconds: 10),
+    );
   });
 
   test('failures from a previous run do not leak into the next', () async {

@@ -8,14 +8,14 @@ import 'package:kutu_media_transform/kutu_media_transform.dart';
 late Directory exportDir;
 
 PickedImage picked(File file) => PickedImage(
-      id: file.path,
-      file: file,
-      mimeType: 'image/jpeg',
-      sizeBytes: file.lengthSync(),
-      width: 100,
-      height: 100,
-      aspectRatio: 1,
-    );
+  id: file.path,
+  file: file,
+  mimeType: 'image/jpeg',
+  sizeBytes: file.lengthSync(),
+  width: 100,
+  height: 100,
+  aspectRatio: 1,
+);
 
 File write(String name) =>
     File('${exportDir.path}/$name')..writeAsBytesSync(List<int>.filled(8, 1));

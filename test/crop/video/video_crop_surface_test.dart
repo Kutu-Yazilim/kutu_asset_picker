@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 import 'package:kutu_asset_picker/src/crop/video/video_crop_error_view.dart';
@@ -50,8 +50,9 @@ void main() {
     return source;
   }
 
-  testWidgets('shows the loading state before the source resolves',
-      (tester) async {
+  testWidgets('shows the loading state before the source resolves', (
+    tester,
+  ) async {
     await pumpPickerWidget(
       tester,
       const VideoCropSurface(assetId: assetId, window: window),
@@ -64,8 +65,9 @@ void main() {
     expect(find.byType(VideoCropLoading), findsOneWidget);
   });
 
-  testWidgets('shows the rejection message when the clip is too long',
-      (tester) async {
+  testWidgets('shows the rejection message when the clip is too long', (
+    tester,
+  ) async {
     await pumpPickerWidget(
       tester,
       const VideoCropSurface(assetId: assetId, window: window),
@@ -79,41 +81,44 @@ void main() {
     expect(find.byType(VideoCropErrorView), findsOneWidget);
     expect(
       find.text(
-          const AssetPickerTextEn().videoTooLong(const Duration(seconds: 10))),
+        const AssetPickerTextEn().videoTooLong(const Duration(seconds: 10)),
+      ),
       findsOneWidget,
     );
   });
 
   testWidgets(
-      'the viewport fills its box and frames exactly the window it was handed',
-      (tester) async {
-    await pumpPickerWidget(
-      tester,
-      VideoCropViewport(
-        assetId: assetId,
-        preview: (file: clip, info: info, sizeBytes: 2048),
-        window: window,
-      ),
-      config: const AssetPickerConfig(),
-      surfaceSize: surface,
-      overrides: [
-        videoSeekTargetProvider(assetId).overrideWithValue(FakeSeekTarget()),
-      ],
-    );
+    'the viewport fills its box and frames exactly the window it was handed',
+    (tester) async {
+      await pumpPickerWidget(
+        tester,
+        VideoCropViewport(
+          assetId: assetId,
+          preview: (file: clip, info: info, sizeBytes: 2048),
+          window: window,
+        ),
+        config: const AssetPickerConfig(),
+        surfaceSize: surface,
+        overrides: [
+          videoSeekTargetProvider(assetId).overrideWithValue(FakeSeekTarget()),
+        ],
+      );
 
-    // The same shape as the photo branch: stage-sized, so the footage shows
-    // through the mask beyond the window, with the window CropStage laid out
-    // centred inside it (spec §2.7).
-    expect(tester.getSize(find.byType(VideoCropViewport)), surface);
-    expect(tester.getSize(find.byType(CropViewport)), surface);
-    expect(
-      tester.widget<CropViewport>(find.byType(CropViewport)).window,
-      window,
-    );
-  });
+      // The same shape as the photo branch: stage-sized, so the footage shows
+      // through the mask beyond the window, with the window CropStage laid out
+      // centred inside it (spec §2.7).
+      expect(tester.getSize(find.byType(VideoCropViewport)), surface);
+      expect(tester.getSize(find.byType(CropViewport)), surface);
+      expect(
+        tester.widget<CropViewport>(find.byType(CropViewport)).window,
+        window,
+      );
+    },
+  );
 
-  testWidgets('carries no controls — the bar lives in the stage\'s own band',
-      (tester) async {
+  testWidgets('carries no controls — the bar lives in the stage\'s own band', (
+    tester,
+  ) async {
     // The bar used to be `Positioned` over the footage here, which is how it
     // ended up covering the bottom of the crop window. `CropStage` now reserves
     // a band below the window for it, so the viewport is footage and nothing
@@ -135,8 +140,9 @@ void main() {
     expect(find.byType(VideoControlBar), findsNothing);
   });
 
-  testWidgets('gives crop_math the ROTATED display size, not the coded one',
-      (tester) async {
+  testWidgets('gives crop_math the ROTATED display size, not the coded one', (
+    tester,
+  ) async {
     await pumpPickerWidget(
       tester,
       VideoCropViewport(

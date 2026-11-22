@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/picker_tuning.dart';
@@ -22,8 +22,9 @@ class SlowMotionProgressBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final running =
-        ref.watch(slowMotionFlattenProvider.select((state) => state.running));
+    final running = ref.watch(
+      slowMotionFlattenProvider.select((state) => state.running),
+    );
     if (!running) {
       return const SizedBox.shrink();
     }

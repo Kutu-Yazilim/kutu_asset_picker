@@ -1,8 +1,7 @@
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 import 'package:kutu_asset_picker/src/picker/duration_format.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A consumer overriding exactly one string — the whole point of a concrete
 /// base class instead of package-scoped gen-l10n (design §8.2).
@@ -15,42 +14,42 @@ final class _OneStringOverride extends AssetPickerTextEn {
 
 /// Contract §8's full surface: 28 getters and 7 methods.
 List<String> allStrings(AssetPickerText text) => <String>[
-      text.pickerTitle,
-      text.pickerNext,
-      text.pickerCancel,
-      text.pickerDone,
-      text.pickerAlbumAll,
-      text.pickerAlbumSwitch,
-      text.pickerCameraTile,
-      text.pickerRemove,
-      text.pickerPermissionDeniedTitle,
-      text.pickerPermissionDeniedBody,
-      text.pickerOpenSettings,
-      text.pickerLimitedBanner,
-      text.pickerManageSelection,
-      text.pickerEmptyLimited,
-      text.pickerEmptyLibrary,
-      text.pickerDownloadingFromCloud,
-      text.pickerDownloadFailed,
-      text.pickerRetry,
-      text.cropTitle,
-      text.cropApplyToAll,
-      text.cropReorderHint,
-      text.cropTrim,
-      text.cropCoverFrame,
-      text.cropPlay,
-      text.cropPause,
-      text.cropKeptRange,
-      text.exportFailed,
-      text.exportCancel,
-      text.selectedCount(3),
-      text.limitReached(10),
-      text.aspectLabel(CropAspectLabel.square),
-      text.durationRange(Duration.zero, const Duration(seconds: 42)),
-      text.exportProgress(2, 5),
-      text.videoTooLong(const Duration(seconds: 60)),
-      text.fileTooLarge(15 * 1024 * 1024),
-    ];
+  text.pickerTitle,
+  text.pickerNext,
+  text.pickerCancel,
+  text.pickerDone,
+  text.pickerAlbumAll,
+  text.pickerAlbumSwitch,
+  text.pickerCameraTile,
+  text.pickerRemove,
+  text.pickerPermissionDeniedTitle,
+  text.pickerPermissionDeniedBody,
+  text.pickerOpenSettings,
+  text.pickerLimitedBanner,
+  text.pickerManageSelection,
+  text.pickerEmptyLimited,
+  text.pickerEmptyLibrary,
+  text.pickerDownloadingFromCloud,
+  text.pickerDownloadFailed,
+  text.pickerRetry,
+  text.cropTitle,
+  text.cropApplyToAll,
+  text.cropReorderHint,
+  text.cropTrim,
+  text.cropCoverFrame,
+  text.cropPlay,
+  text.cropPause,
+  text.cropKeptRange,
+  text.exportFailed,
+  text.exportCancel,
+  text.selectedCount(3),
+  text.limitReached(10),
+  text.aspectLabel(CropAspectLabel.square),
+  text.durationRange(Duration.zero, const Duration(seconds: 42)),
+  text.exportProgress(2, 5),
+  text.videoTooLong(const Duration(seconds: 60)),
+  text.fileTooLarge(15 * 1024 * 1024),
+];
 
 void main() {
   test('the default delegate is English, not the author\'s language', () {
@@ -95,10 +94,14 @@ void main() {
   test('videoTooLong and fileTooLarge render human units', () {
     const AssetPickerText text = AssetPickerTextEn();
 
-    expect(text.videoTooLong(const Duration(seconds: 60)),
-        'Videos must be 60 seconds or shorter');
     expect(
-        text.fileTooLarge(15 * 1024 * 1024), 'Files must be 15 MB or smaller');
+      text.videoTooLong(const Duration(seconds: 60)),
+      'Videos must be 60 seconds or shorter',
+    );
+    expect(
+      text.fileTooLarge(15 * 1024 * 1024),
+      'Files must be 15 MB or smaller',
+    );
   });
 
   test('overriding a single string is extends plus one getter', () {
@@ -221,9 +224,13 @@ void main() {
         );
 
         expect(
-            label, contains(formatPickerDuration(const Duration(seconds: 5))));
+          label,
+          contains(formatPickerDuration(const Duration(seconds: 5))),
+        );
         expect(
-            label, contains(formatPickerDuration(const Duration(seconds: 65))));
+          label,
+          contains(formatPickerDuration(const Duration(seconds: 65))),
+        );
         expect(label, contains('0:05'));
         expect(label, contains('1:05'));
       }

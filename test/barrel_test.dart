@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 // another package's `src/`, or two exports collide on a top-level name, this
 // file fails to compile — which is the whole point of the test.
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   test('the public surface is reachable through one import', () {

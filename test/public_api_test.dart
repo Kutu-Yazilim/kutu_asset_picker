@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
@@ -26,8 +26,12 @@ void main() {
   });
 
   test('the source seam and its value types are exported', () {
-    const PickerAlbum album =
-        PickerAlbum(id: 'all', name: 'Recent', assetCount: 1, isAll: true);
+    const PickerAlbum album = PickerAlbum(
+      id: 'all',
+      name: 'Recent',
+      assetCount: 1,
+      isAll: true,
+    );
     final PickerAsset asset = PickerAsset(
       id: 'a0',
       type: PickerMediaType.image,
@@ -78,8 +82,9 @@ void main() {
     expect(container.read(pickerLibraryEmptyProvider), isFalse);
   });
 
-  testWidgets('THE EMBEDDABLE WIDGET MOUNTS WITH NO src/ IMPORT ANYWHERE',
-      (WidgetTester tester) async {
+  testWidgets('THE EMBEDDABLE WIDGET MOUNTS WITH NO src/ IMPORT ANYWHERE', (
+    WidgetTester tester,
+  ) async {
     // The one thing every other test in this package deliberately does not
     // prove, because they all reach into src/ to get at internals.
     final FakeAssetSource source = FakeAssetSource(
@@ -93,8 +98,9 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: <Override>[
-          assetPickerConfigProvider
-              .overrideWithValue(const AssetPickerConfig()),
+          assetPickerConfigProvider.overrideWithValue(
+            const AssetPickerConfig(),
+          ),
           assetSourceProvider.overrideWithValue(source),
         ],
         child: MaterialApp(

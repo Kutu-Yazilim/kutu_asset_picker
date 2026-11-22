@@ -26,21 +26,27 @@ void main() {
       // box's ratio differs from the asset's — which would silently letterbox
       // or crop the very frame the author is composing.
       expect(
-        previewThumbSize(asset('a', width: 4000, height: 3000),
-            maxLongEdge: 1440),
+        previewThumbSize(
+          asset('a', width: 4000, height: 3000),
+          maxLongEdge: 1440,
+        ),
         const ThumbSize(1440, 1080),
       );
       expect(
-        previewThumbSize(asset('b', width: 3000, height: 4000),
-            maxLongEdge: 1440),
+        previewThumbSize(
+          asset('b', width: 3000, height: 4000),
+          maxLongEdge: 1440,
+        ),
         const ThumbSize(1080, 1440),
       );
     });
 
     test('does not upscale a source that is already small', () {
       expect(
-        previewThumbSize(asset('c', width: 600, height: 400),
-            maxLongEdge: 1440),
+        previewThumbSize(
+          asset('c', width: 600, height: 400),
+          maxLongEdge: 1440,
+        ),
         const ThumbSize(600, 400),
       );
     });
@@ -53,8 +59,10 @@ void main() {
     });
 
     test('never returns a zero edge', () {
-      final size = previewThumbSize(asset('e', width: 10000, height: 3),
-          maxLongEdge: 100);
+      final size = previewThumbSize(
+        asset('e', width: 10000, height: 3),
+        maxLongEdge: 100,
+      );
 
       expect(size.width, 100);
       expect(size.height, greaterThanOrEqualTo(1));

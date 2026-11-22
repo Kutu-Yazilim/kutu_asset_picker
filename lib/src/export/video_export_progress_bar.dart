@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'video_export_fraction.dart';
@@ -11,7 +11,7 @@ class VideoExportProgressBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => LinearProgressIndicator(
-        value: ref.watch(videoExportFractionProvider),
-        color: context.pickerTheme.progressIndicator,
-      );
+    value: ref.watch(videoExportFractionProvider),
+    color: context.pickerTheme.progressIndicator,
+  );
 }

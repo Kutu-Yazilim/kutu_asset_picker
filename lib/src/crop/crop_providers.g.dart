@@ -35,10 +35,14 @@ final selectedAssetsProvider = SelectedAssetsProvider._();
 /// `keepAlive` because the grid unmounts when the crop step opens; without it
 /// nothing would watch this at that moment and it would be disposed mid-flow.
 
-final class SelectedAssetsProvider extends $FunctionalProvider<
-    List<PickerAsset>,
-    List<PickerAsset>,
-    List<PickerAsset>> with $Provider<List<PickerAsset>> {
+final class SelectedAssetsProvider
+    extends
+        $FunctionalProvider<
+          List<PickerAsset>,
+          List<PickerAsset>,
+          List<PickerAsset>
+        >
+    with $Provider<List<PickerAsset>> {
   /// The selected assets as value objects, in selection order.
   ///
   /// A one-line projection of slice 3's `Selection.selectedAssets`, and
@@ -51,15 +55,15 @@ final class SelectedAssetsProvider extends $FunctionalProvider<
   /// `keepAlive` because the grid unmounts when the crop step opens; without it
   /// nothing would watch this at that moment and it would be disposed mid-flow.
   SelectedAssetsProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'selectedAssetsProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'selectedAssetsProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$selectedAssetsHash();
@@ -67,8 +71,8 @@ final class SelectedAssetsProvider extends $FunctionalProvider<
   @$internal
   @override
   $ProviderElement<List<PickerAsset>> $createElement(
-          $ProviderPointer pointer) =>
-      $ProviderElement(pointer);
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   List<PickerAsset> create(Ref ref) {
@@ -102,15 +106,15 @@ final class CropStatesProvider
   /// and back and the framing is where you left it — which is free, because the
   /// state lives in this map and not in the viewport widget.
   CropStatesProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'cropStatesProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'cropStatesProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$cropStatesHash();
@@ -141,11 +145,14 @@ abstract class _$CropStates extends $Notifier<Map<String, CropState>> {
   WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<Map<String, CropState>, Map<String, CropState>>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<Map<String, CropState>, Map<String, CropState>>,
-        Map<String, CropState>,
-        Object?,
-        Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<Map<String, CropState>, Map<String, CropState>>,
+              Map<String, CropState>,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }
@@ -175,15 +182,15 @@ final class FocusedAssetProvider
   /// inside `build` would re-run and reset the focus every time the grid paged in
   /// more assets. `resolveFocusedAsset` supplies the fallback instead.
   FocusedAssetProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'focusedAssetProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'focusedAssetProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$focusedAssetHash();
@@ -216,8 +223,14 @@ abstract class _$FocusedAsset extends $Notifier<String?> {
   @override
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<String?, String?>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<String?, String?>, String?, Object?, Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<String?, String?>,
+              String?,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }
@@ -244,15 +257,15 @@ final class CropInteractionProvider
   /// inside the viewport because the overlay that fades is the viewport's
   /// sibling, not its child.
   CropInteractionProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'cropInteractionProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'cropInteractionProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$cropInteractionHash();
@@ -284,8 +297,14 @@ abstract class _$CropInteraction extends $Notifier<bool> {
   @override
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<bool, bool>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<bool, bool>, bool, Object?, Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<bool, bool>,
+              bool,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }

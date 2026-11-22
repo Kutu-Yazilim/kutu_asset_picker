@@ -4,21 +4,30 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 import 'package:kutu_asset_picker/testing.dart';
 
-const PickerAlbum _recent =
-    PickerAlbum(id: 'all', name: 'Recent', assetCount: 200, isAll: true);
-const PickerAlbum _camera =
-    PickerAlbum(id: 'cam', name: 'Camera', assetCount: 1, isAll: false);
+const PickerAlbum _recent = PickerAlbum(
+  id: 'all',
+  name: 'Recent',
+  assetCount: 200,
+  isAll: true,
+);
+const PickerAlbum _camera = PickerAlbum(
+  id: 'cam',
+  name: 'Camera',
+  assetCount: 1,
+  isAll: false,
+);
 
 PickerAsset _image(String id) => PickerAsset(
-      id: id,
-      type: PickerMediaType.image,
-      width: 100,
-      height: 100,
-      createdAt: DateTime.utc(2026, 8, 4),
-    );
+  id: id,
+  type: PickerMediaType.image,
+  width: 100,
+  height: 100,
+  createdAt: DateTime.utc(2026, 8, 4),
+);
 
-List<PickerAsset> _images(int count, {String prefix = 'a'}) =>
-    <PickerAsset>[for (int i = 0; i < count; i += 1) _image('$prefix$i')];
+List<PickerAsset> _images(int count, {String prefix = 'a'}) => <PickerAsset>[
+  for (int i = 0; i < count; i += 1) _image('$prefix$i'),
+];
 
 ProviderContainer _container(FakeAssetSource source) {
   final ProviderContainer container = ProviderContainer(
@@ -32,15 +41,17 @@ ProviderContainer _container(FakeAssetSource source) {
 }
 
 void main() {
-  test('with no album selected the page is empty and no query is issued',
-      () async {
-    final FakeAssetSource source = FakeAssetSource();
-    addTearDown(source.dispose);
-    final ProviderContainer container = _container(source);
+  test(
+    'with no album selected the page is empty and no query is issued',
+    () async {
+      final FakeAssetSource source = FakeAssetSource();
+      addTearDown(source.dispose);
+      final ProviderContainer container = _container(source);
 
-    expect(await container.read(assetPageProvider.future), isEmpty);
-    expect(source.assetQueries, isEmpty);
-  });
+      expect(await container.read(assetPageProvider.future), isEmpty);
+      expect(source.assetQueries, isEmpty);
+    },
+  );
 
   test('loads the first page for the current album', () async {
     final FakeAssetSource source = FakeAssetSource(
@@ -51,8 +62,9 @@ void main() {
     final ProviderContainer container = _container(source);
 
     container.read(currentAlbumProvider.notifier).select(_recent);
-    final List<PickerAsset> page =
-        await container.read(assetPageProvider.future);
+    final List<PickerAsset> page = await container.read(
+      assetPageProvider.future,
+    );
 
     expect(page, hasLength(PickerGridTuning.pageSize));
     expect(source.assetQueries.single.offset, 0);
@@ -71,8 +83,10 @@ void main() {
     await container.read(assetPageProvider.future);
     await container.read(assetPageProvider.notifier).loadMore();
 
-    expect(container.read(assetPageProvider).requireValue,
-        hasLength(PickerGridTuning.pageSize * 2));
+    expect(
+      container.read(assetPageProvider).requireValue,
+      hasLength(PickerGridTuning.pageSize * 2),
+    );
     expect(source.assetQueries.last.offset, PickerGridTuning.pageSize);
   });
 
@@ -91,9 +105,13 @@ void main() {
     await container.read(assetPageProvider.notifier).loadMore();
     await container.read(assetPageProvider.notifier).loadMore();
 
-    expect(source.assetQueries, hasLength(1),
-        reason: 'a short page means the end; further scrolling must not '
-            'hammer the platform');
+    expect(
+      source.assetQueries,
+      hasLength(1),
+      reason:
+          'a short page means the end; further scrolling must not '
+          'hammer the platform',
+    );
   });
 
   test('changing the album restarts paging from zero', () async {
@@ -112,12 +130,16 @@ void main() {
     await container.read(assetPageProvider.notifier).loadMore();
 
     container.read(currentAlbumProvider.notifier).select(_camera);
-    final List<PickerAsset> page =
-        await container.read(assetPageProvider.future);
+    final List<PickerAsset> page = await container.read(
+      assetPageProvider.future,
+    );
 
     expect(page.map((PickerAsset a) => a.id), <String>['c0', 'c1', 'c2']);
-    expect(source.assetQueries.last.offset, 0,
-        reason: 'a new album starts at offset 0, not at the old cursor');
+    expect(
+      source.assetQueries.last.offset,
+      0,
+      reason: 'a new album starts at offset 0, not at the old cursor',
+    );
   });
 
   test('a library change re-pages without a manual refresh', () async {
@@ -157,36 +179,39 @@ void main() {
     container.read(assetPageProvider.notifier).prepend(_image('fresh'));
     container.read(assetPageProvider.notifier).prepend(_image('fresh'));
 
-    final List<PickerAsset> page =
-        container.read(assetPageProvider).requireValue;
+    final List<PickerAsset> page = container
+        .read(assetPageProvider)
+        .requireValue;
     expect(page.first.id, 'fresh');
     expect(page.where((PickerAsset a) => a.id == 'fresh'), hasLength(1));
   });
 
-  test('refreshAfterLimitedChange restarts paging even for an identical album',
-      () async {
-    // The album value is unchanged, so `ref.watch` alone would not re-run the
-    // build. The explicit invalidate in AssetPickerAlbums is what saves this.
-    final FakeAssetSource source = FakeAssetSource(
-      permission: PickerPermission.limited,
-      albumList: const <PickerAlbum>[_camera],
-      assetsByAlbum: <String, List<PickerAsset>>{'cam': _images(1)},
-    );
-    addTearDown(source.dispose);
-    final ProviderContainer container = _container(source);
+  test(
+    'refreshAfterLimitedChange restarts paging even for an identical album',
+    () async {
+      // The album value is unchanged, so `ref.watch` alone would not re-run the
+      // build. The explicit invalidate in AssetPickerAlbums is what saves this.
+      final FakeAssetSource source = FakeAssetSource(
+        permission: PickerPermission.limited,
+        albumList: const <PickerAlbum>[_camera],
+        assetsByAlbum: <String, List<PickerAsset>>{'cam': _images(1)},
+      );
+      addTearDown(source.dispose);
+      final ProviderContainer container = _container(source);
 
-    await container.read(assetPickerAlbumsProvider.future);
-    await container.pump();
-    await container.read(assetPageProvider.future);
-    final int before = source.assetQueries.length;
+      await container.read(assetPickerAlbumsProvider.future);
+      await container.pump();
+      await container.read(assetPageProvider.future);
+      final int before = source.assetQueries.length;
 
-    source.assetsByAlbum['cam'] = _images(2);
-    await container
-        .read(assetPickerAlbumsProvider.notifier)
-        .refreshAfterLimitedChange();
-    await container.read(assetPageProvider.future);
+      source.assetsByAlbum['cam'] = _images(2);
+      await container
+          .read(assetPickerAlbumsProvider.notifier)
+          .refreshAfterLimitedChange();
+      await container.read(assetPageProvider.future);
 
-    expect(source.assetQueries.length, greaterThan(before));
-    expect(container.read(assetPageProvider).requireValue, hasLength(2));
-  });
+      expect(source.assetQueries.length, greaterThan(before));
+      expect(container.read(assetPageProvider).requireValue, hasLength(2));
+    },
+  );
 }

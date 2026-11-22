@@ -7,32 +7,36 @@ import 'package:kutu_asset_picker/testing.dart';
 import 'package:kutu_media_transform/kutu_media_transform.dart';
 
 PickerAsset _image(String id) => PickerAsset(
-      id: id,
-      type: PickerMediaType.image,
-      width: 100,
-      height: 100,
-      createdAt: DateTime.utc(2026, 8, 4),
-    );
+  id: id,
+  type: PickerMediaType.image,
+  width: 100,
+  height: 100,
+  createdAt: DateTime.utc(2026, 8, 4),
+);
 
 void main() {
   test('FakeAssetSource satisfies the AssetSource interface', () {
     expect(FakeAssetSource(), isA<AssetSource>());
   });
 
-  test('records permission requests and returns the configured state',
-      () async {
-    final FakeAssetSource source =
-        FakeAssetSource(permission: PickerPermission.limited);
-    addTearDown(source.dispose);
+  test(
+    'records permission requests and returns the configured state',
+    () async {
+      final FakeAssetSource source = FakeAssetSource(
+        permission: PickerPermission.limited,
+      );
+      addTearDown(source.dispose);
 
-    final PickerPermission result = await source
-        .requestPermission(<PickerMediaType>{PickerMediaType.image});
+      final PickerPermission result = await source.requestPermission(
+        <PickerMediaType>{PickerMediaType.image},
+      );
 
-    expect(result, PickerPermission.limited);
-    expect(source.permissionRequests, <Set<PickerMediaType>>[
-      <PickerMediaType>{PickerMediaType.image},
-    ]);
-  });
+      expect(result, PickerPermission.limited);
+      expect(source.permissionRequests, <Set<PickerMediaType>>[
+        <PickerMediaType>{PickerMediaType.image},
+      ]);
+    },
+  );
 
   test('pages assets by offset and count, clamping at the end', () async {
     const PickerAlbum album = PickerAlbum(
@@ -55,12 +59,21 @@ void main() {
     );
     addTearDown(source.dispose);
 
-    final List<PickerAsset> first =
-        await source.assets(album: album, offset: 0, count: 2);
-    final List<PickerAsset> tail =
-        await source.assets(album: album, offset: 4, count: 10);
-    final List<PickerAsset> past =
-        await source.assets(album: album, offset: 99, count: 10);
+    final List<PickerAsset> first = await source.assets(
+      album: album,
+      offset: 0,
+      count: 2,
+    );
+    final List<PickerAsset> tail = await source.assets(
+      album: album,
+      offset: 4,
+      count: 10,
+    );
+    final List<PickerAsset> past = await source.assets(
+      album: album,
+      offset: 99,
+      count: 10,
+    );
 
     expect(first.map((PickerAsset a) => a.id), <String>['a0', 'a1']);
     expect(tail.map((PickerAsset a) => a.id), <String>['a4']);
@@ -74,13 +87,14 @@ void main() {
     final FakeAssetSource source = FakeAssetSource();
     addTearDown(source.dispose);
 
-    await source.albums(
-      <PickerMediaType>{PickerMediaType.video},
-      maxVideoDuration: const Duration(seconds: 60),
-    );
+    await source.albums(<PickerMediaType>{
+      PickerMediaType.video,
+    }, maxVideoDuration: const Duration(seconds: 60));
 
-    expect(source.albumQueries.single.maxVideoDuration,
-        const Duration(seconds: 60));
+    expect(
+      source.albumQueries.single.maxVideoDuration,
+      const Duration(seconds: 60),
+    );
   });
 
   test('file() can be held open and completed by the test', () async {
@@ -125,8 +139,9 @@ void main() {
     addTearDown(source.dispose);
 
     final Future<void> seen = source.changes.first;
-    await source
-        .manageLimitedSelection(<PickerMediaType>{PickerMediaType.image});
+    await source.manageLimitedSelection(<PickerMediaType>{
+      PickerMediaType.image,
+    });
     source.emitChange();
     await seen;
 
@@ -137,8 +152,10 @@ void main() {
     final FakeAssetSource source = FakeAssetSource();
     addTearDown(source.dispose);
 
-    final Uint8List? bytes =
-        await source.thumbnail('a0', const ThumbSize.square(200));
+    final Uint8List? bytes = await source.thumbnail(
+      'a0',
+      const ThumbSize.square(200),
+    );
 
     expect(bytes, isNotNull);
     expect(bytes, same(source.thumbnailBytes));

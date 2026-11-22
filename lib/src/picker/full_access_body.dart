@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/library_empty_provider.dart';
@@ -19,6 +19,6 @@ class FullAccessBody extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) =>
       ref.watch(pickerLibraryEmptyProvider)
-          ? const EmptyLibraryView()
-          : AssetGrid(scrollController: scrollController);
+      ? const EmptyLibraryView()
+      : AssetGrid(scrollController: scrollController);
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/albums_provider.dart';
@@ -19,8 +19,9 @@ class AlbumListSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ResolvedAssetPickerTheme theme = context.pickerTheme;
-    final AsyncValue<List<PickerAlbum>> albums =
-        ref.watch(assetPickerAlbumsProvider);
+    final AsyncValue<List<PickerAlbum>> albums = ref.watch(
+      assetPickerAlbumsProvider,
+    );
     final PickerAlbum? current = ref.watch(currentAlbumProvider);
 
     // A Material, not a ColoredBox: ListTile paints its selection and ink on

@@ -39,14 +39,15 @@ final class FakePlaybackTarget implements PlaybackTarget {
   int positionReads = 0;
 
   /// The recorded calls, without their positions.
-  List<PlaybackCall> get sequence =>
-      <PlaybackCall>[for (final record in calls) record.call];
+  List<PlaybackCall> get sequence => <PlaybackCall>[
+    for (final record in calls) record.call,
+  ];
 
   /// Every seek position, in order.
   List<Duration?> get seeks => <Duration?>[
-        for (final record in calls)
-          if (record.call == PlaybackCall.seek) record.at,
-      ];
+    for (final record in calls)
+      if (record.call == PlaybackCall.seek) record.at,
+  ];
 
   @override
   Future<void> play() async {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 import 'package:kutu_asset_picker/src/crop/video/filmstrip_frame_tile.dart';
@@ -92,11 +92,9 @@ void main() {
 
   testWidgets('shows one tile per extracted frame', (tester) async {
     await pumpStrip(
-        tester,
-        FakeMediaTransform(
-          videoInfo: info,
-          frameBytes: onePixelPng,
-        ));
+      tester,
+      FakeMediaTransform(videoInfo: info, frameBytes: onePixelPng),
+    );
     await tester.pump();
 
     expect(
@@ -105,8 +103,9 @@ void main() {
     );
   });
 
-  testWidgets('asks for frames across the whole clip, not the trim range',
-      (tester) async {
+  testWidgets('asks for frames across the whole clip, not the trim range', (
+    tester,
+  ) async {
     final transform = FakeMediaTransform(
       videoInfo: info,
       frameBytes: onePixelPng,
@@ -114,20 +113,23 @@ void main() {
     await pumpStrip(tester, transform);
     await tester.pump();
 
-    expect(transform.frameExtractions.single.times.first,
-        lessThan(const Duration(seconds: 1)));
-    expect(transform.frameExtractions.single.times.last,
-        greaterThan(const Duration(seconds: 11)));
+    expect(
+      transform.frameExtractions.single.times.first,
+      lessThan(const Duration(seconds: 1)),
+    );
+    expect(
+      transform.frameExtractions.single.times.last,
+      greaterThan(const Duration(seconds: 11)),
+    );
   });
 
-  testWidgets('shows a masked placeholder while frames are still extracting',
-      (tester) async {
+  testWidgets('shows a masked placeholder while frames are still extracting', (
+    tester,
+  ) async {
     await pumpStrip(
-        tester,
-        FakeMediaTransform(
-          videoInfo: info,
-          frameBytes: onePixelPng,
-        ));
+      tester,
+      FakeMediaTransform(videoInfo: info, frameBytes: onePixelPng),
+    );
 
     expect(find.byType(FilmstripFrameTile), findsNothing);
     expect(find.byType(ColoredBox), findsWidgets);
@@ -135,11 +137,9 @@ void main() {
 
   testWidgets('the tiles share the width equally', (tester) async {
     await pumpStrip(
-        tester,
-        FakeMediaTransform(
-          videoInfo: info,
-          frameBytes: onePixelPng,
-        ));
+      tester,
+      FakeMediaTransform(videoInfo: info, frameBytes: onePixelPng),
+    );
     await tester.pump();
 
     final sizes = tester
@@ -151,10 +151,7 @@ void main() {
   });
 }
 
-Future<void> pumpStrip(
-  WidgetTester tester,
-  FakeMediaTransform transform,
-) =>
+Future<void> pumpStrip(WidgetTester tester, FakeMediaTransform transform) =>
     pumpPickerWidget(
       tester,
       const SizedBox(

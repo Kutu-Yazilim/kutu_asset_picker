@@ -48,8 +48,9 @@ void main() {
     expect(container.read(scrubberModeControllerProvider), ScrubberMode.trim);
   });
 
-  testWidgets('renders nothing when the config leaves only one mode',
-      (tester) async {
+  testWidgets('renders nothing when the config leaves only one mode', (
+    tester,
+  ) async {
     await pumpPickerWidget(
       tester,
       const ScrubberModeToggle(),

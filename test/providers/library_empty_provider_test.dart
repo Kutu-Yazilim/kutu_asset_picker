@@ -4,16 +4,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 import 'package:kutu_asset_picker/testing.dart';
 
-const PickerAlbum _recent =
-    PickerAlbum(id: 'all', name: 'Recent', assetCount: 3, isAll: true);
+const PickerAlbum _recent = PickerAlbum(
+  id: 'all',
+  name: 'Recent',
+  assetCount: 3,
+  isAll: true,
+);
 
 PickerAsset _image(String id) => PickerAsset(
-      id: id,
-      type: PickerMediaType.image,
-      width: 100,
-      height: 100,
-      createdAt: DateTime.utc(2026, 8, 4),
-    );
+  id: id,
+  type: PickerMediaType.image,
+  width: 100,
+  height: 100,
+  createdAt: DateTime.utc(2026, 8, 4),
+);
 
 ProviderContainer _container(FakeAssetSource source) {
   final ProviderContainer container = ProviderContainer(

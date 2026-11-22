@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kutu_asset_picker/src/config/picker_enums.dart';
 import 'package:kutu_asset_picker/src/constants/asset_picker_sizes.dart';
 import 'package:kutu_asset_picker/src/crop/crop_window_geometry.dart';
@@ -14,11 +14,7 @@ import 'package:kutu_asset_picker/src/theme/asset_picker_theme_scope.dart';
 /// to know what to dim.
 class CropDimmingMask extends StatelessWidget {
   /// Creates a [CropDimmingMask].
-  const CropDimmingMask({
-    required this.window,
-    required this.shape,
-    super.key,
-  });
+  const CropDimmingMask({required this.window, required this.shape, super.key});
 
   /// The window.
   final Size window;
@@ -28,13 +24,13 @@ class CropDimmingMask extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => CustomPaint(
-        painter: _CropMaskPainter(
-          window: window,
-          shape: shape,
-          mask: context.pickerTheme.cropMask,
-          border: context.pickerTheme.cropWindowBorder,
-        ),
-      );
+    painter: _CropMaskPainter(
+      window: window,
+      shape: shape,
+      mask: context.pickerTheme.cropMask,
+      border: context.pickerTheme.cropWindowBorder,
+    ),
+  );
 }
 
 class _CropMaskPainter extends CustomPainter {

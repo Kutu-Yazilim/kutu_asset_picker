@@ -96,7 +96,7 @@ class VideoPlaybackController extends _$VideoPlaybackController {
     _target = ref.watch(videoPlaybackTargetProvider(assetId));
     ref.listen(
       videoTrimControllerProvider(assetId, total),
-      (_, __) => _pauseForScrub(),
+      (_, _) => _pauseForScrub(),
     );
     ref.onDispose(_release);
     return VideoPlayback(isReady: _target.isReady, isPlaying: false);

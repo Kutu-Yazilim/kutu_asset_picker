@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../theme/asset_picker_theme_scope.dart';
 
 /// The crop area while a video is being materialised.
@@ -12,8 +13,8 @@ class VideoCropLoading extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Center(
-        child: CircularProgressIndicator(
-          color: context.pickerTheme.progressIndicator,
-        ),
-      );
+    child: CircularProgressIndicator(
+      color: context.pickerTheme.progressIndicator,
+    ),
+  );
 }

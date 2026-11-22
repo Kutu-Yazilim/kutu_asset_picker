@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -61,9 +61,9 @@ class CropViewport extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final stored =
         ref.watch(cropStatesProvider.select((states) => states[assetId])) ??
-            CropState.unsized(
-              ref.watch(assetPickerConfigProvider).effectiveInitialAspect,
-            );
+        CropState.unsized(
+          ref.watch(assetPickerConfigProvider).effectiveInitialAspect,
+        );
 
     // Stored state is in the canonical frame; gestures happen in layout pixels.
     // This widget is the only place that converts, in both directions.
@@ -84,32 +84,31 @@ class CropViewport extends HookConsumerWidget {
     final controller = useAnimationController();
 
     // Reused by three callbacks, so Flutter rule 1 is satisfied.
-    void commit(CropState next) => ref.read(cropStatesProvider.notifier).update(
+    void commit(CropState next) => ref
+        .read(cropStatesProvider.notifier)
+        .update(
           assetId,
           rescaleCropState(next, from: window, to: canonicalWindow),
         );
 
-    useEffect(
-      () {
-        void onTick() {
-          final base = flingBase.value;
-          commit(
-            base.copyWith(
-              offset: clampOffset(
-                Offset.lerp(flingFrom.value, flingTo.value, controller.value)!,
-                base.scale,
-                imageSize,
-                window,
-              ),
+    useEffect(() {
+      void onTick() {
+        final base = flingBase.value;
+        commit(
+          base.copyWith(
+            offset: clampOffset(
+              Offset.lerp(flingFrom.value, flingTo.value, controller.value)!,
+              base.scale,
+              imageSize,
+              window,
             ),
-          );
-        }
+          ),
+        );
+      }
 
-        controller.addListener(onTick);
-        return () => controller.removeListener(onTick);
-      },
-      [controller, assetId, window, imageSize],
-    );
+      controller.addListener(onTick);
+      return () => controller.removeListener(onTick);
+    }, [controller, assetId, window, imageSize]);
 
     return LayoutBuilder(
       builder: (context, constraints) {

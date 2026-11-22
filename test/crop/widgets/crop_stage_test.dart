@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 import 'package:kutu_asset_picker/src/constants/asset_picker_sizes.dart';
@@ -33,21 +33,21 @@ const info = VideoInfo(
 );
 
 PickerAsset photo() => PickerAsset(
-      id: photoId,
-      type: PickerMediaType.image,
-      width: 1000,
-      height: 500,
-      createdAt: DateTime.utc(2026, 8, 4),
-    );
+  id: photoId,
+  type: PickerMediaType.image,
+  width: 1000,
+  height: 500,
+  createdAt: DateTime.utc(2026, 8, 4),
+);
 
 PickerAsset video() => PickerAsset(
-      id: videoId,
-      type: PickerMediaType.video,
-      width: 1920,
-      height: 1080,
-      createdAt: DateTime.utc(2026, 8, 4),
-      duration: info.duration,
-    );
+  id: videoId,
+  type: PickerMediaType.video,
+  width: 1920,
+  height: 1080,
+  createdAt: DateTime.utc(2026, 8, 4),
+  duration: info.duration,
+);
 
 /// Slice 3's ordered selection, pinned to a fixed list.
 ///
@@ -195,25 +195,27 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('the mask spans the whole stage even when the window is narrower',
-      (tester) async {
-    // 9:16 in a 328×448 stage is height-limited and 252 wide. The mask must
-    // still dim all 328, or the bands beside a narrow window would be the plain
-    // background for a photo and the mask colour for a video.
-    await pumpStage(
-      tester,
-      focused: photo(),
-      selection: [photo()],
-      aspect: CropAspect.story916,
-    );
+  testWidgets(
+    'the mask spans the whole stage even when the window is narrower',
+    (tester) async {
+      // 9:16 in a 328×448 stage is height-limited and 252 wide. The mask must
+      // still dim all 328, or the bands beside a narrow window would be the plain
+      // background for a photo and the mask colour for a video.
+      await pumpStage(
+        tester,
+        focused: photo(),
+        selection: [photo()],
+        aspect: CropAspect.story916,
+      );
 
-    final Size mask = tester.getSize(find.byType(CropDimmingMask));
-    final Size window = tester.getSize(find.byType(CropThirdsOverlay));
-    expect(mask.width, greaterThan(window.width));
-    expect(
-      mask.width,
-      closeTo(surface.width - 2 * AssetPickerSizes.cropStageInset, 1e-6),
-    );
-    await unmount(tester);
-  });
+      final Size mask = tester.getSize(find.byType(CropDimmingMask));
+      final Size window = tester.getSize(find.byType(CropThirdsOverlay));
+      expect(mask.width, greaterThan(window.width));
+      expect(
+        mask.width,
+        closeTo(surface.width - 2 * AssetPickerSizes.cropStageInset, 1e-6),
+      );
+      await unmount(tester);
+    },
+  );
 }

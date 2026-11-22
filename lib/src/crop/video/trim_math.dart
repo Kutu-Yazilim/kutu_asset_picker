@@ -85,19 +85,19 @@ Duration clampCoverAt(Duration proposed, DurationRange trim) =>
 /// very first poll.
 Duration resumePoint(Duration? playhead, DurationRange trim) =>
     playhead != null && playhead >= trim.start && playhead < trim.end
-        ? playhead
-        : trim.start;
+    ? playhead
+    : trim.start;
 
 /// Time at fraction.
 Duration timeAtFraction(double fraction, Duration total) => Duration(
-      microseconds: (total.inMicroseconds * fraction.clamp(0.0, 1.0)).round(),
-    );
+  microseconds: (total.inMicroseconds * fraction.clamp(0.0, 1.0)).round(),
+);
 
 /// Fraction of time.
 double fractionOfTime(Duration time, Duration total) =>
     total.inMicroseconds == 0
-        ? 0
-        : (time.inMicroseconds / total.inMicroseconds).clamp(0.0, 1.0);
+    ? 0
+    : (time.inMicroseconds / total.inMicroseconds).clamp(0.0, 1.0);
 
 /// Horizontal drag distance as a fraction of the scrubber's width.
 ///

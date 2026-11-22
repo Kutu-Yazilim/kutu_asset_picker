@@ -49,8 +49,9 @@ void main() {
 
   test('nudging the in point moves it by that fraction of the clip', () {
     final container = containerWith(const AssetPickerConfig());
-    final notifier =
-        container.read(videoTrimControllerProvider(assetId, total).notifier);
+    final notifier = container.read(
+      videoTrimControllerProvider(assetId, total).notifier,
+    );
 
     notifier.nudgeStart(0.25);
 
@@ -62,8 +63,9 @@ void main() {
 
   test('nudging the out point left shortens the range', () {
     final container = containerWith(const AssetPickerConfig());
-    final notifier =
-        container.read(videoTrimControllerProvider(assetId, total).notifier);
+    final notifier = container.read(
+      videoTrimControllerProvider(assetId, total).notifier,
+    );
 
     notifier.nudgeEnd(-0.5);
 
@@ -77,13 +79,15 @@ void main() {
     final container = containerWith(
       const AssetPickerConfig(maxVideoDuration: Duration(seconds: 10)),
     );
-    final notifier =
-        container.read(videoTrimControllerProvider(assetId, total).notifier);
+    final notifier = container.read(
+      videoTrimControllerProvider(assetId, total).notifier,
+    );
 
     notifier.nudgeEnd(0.5);
 
-    final trim =
-        container.read(videoTrimControllerProvider(assetId, total)).trim;
+    final trim = container
+        .read(videoTrimControllerProvider(assetId, total))
+        .trim;
     expect(trim.duration, const Duration(seconds: 10));
     expect(trim.end, const Duration(seconds: 30));
     expect(trim.start, const Duration(seconds: 20));
@@ -109,14 +113,15 @@ void main() {
 
   test('a carried range stops at the clip edge and keeps its length', () {
     final container = containerWith(const AssetPickerConfig());
-    final notifier = container
-        .read(videoTrimControllerProvider(assetId, total).notifier)
-      ..nudgeEnd(-0.5);
+    final notifier = container.read(
+      videoTrimControllerProvider(assetId, total).notifier,
+    )..nudgeEnd(-0.5);
 
     notifier.nudgeRange(0.9);
 
-    final trim =
-        container.read(videoTrimControllerProvider(assetId, total)).trim;
+    final trim = container
+        .read(videoTrimControllerProvider(assetId, total))
+        .trim;
     expect(trim.end, total);
     expect(trim.start, const Duration(seconds: 20));
   });
@@ -137,9 +142,9 @@ void main() {
 
   test('the cover frame is pulled back inside a shrinking range', () {
     final container = containerWith(const AssetPickerConfig());
-    final notifier = container
-        .read(videoTrimControllerProvider(assetId, total).notifier)
-      ..setCover(const Duration(seconds: 30));
+    final notifier = container.read(
+      videoTrimControllerProvider(assetId, total).notifier,
+    )..setCover(const Duration(seconds: 30));
     expect(
       container.read(videoTrimControllerProvider(assetId, total)).coverAt,
       const Duration(seconds: 30),
@@ -155,9 +160,9 @@ void main() {
 
   test('nudging the cover moves it and keeps it inside the range', () {
     final container = containerWith(const AssetPickerConfig());
-    final notifier = container
-        .read(videoTrimControllerProvider(assetId, total).notifier)
-      ..nudgeCover(0.1);
+    final notifier = container.read(
+      videoTrimControllerProvider(assetId, total).notifier,
+    )..nudgeCover(0.1);
     expect(
       container.read(videoTrimControllerProvider(assetId, total)).coverAt,
       const Duration(seconds: 4),
@@ -213,17 +218,18 @@ void main() {
     fakeAsync((async) {
       final container = ProviderContainer(
         overrides: [
-          assetPickerConfigProvider
-              .overrideWithValue(const AssetPickerConfig()),
+          assetPickerConfigProvider.overrideWithValue(
+            const AssetPickerConfig(),
+          ),
           videoSeekTargetProvider(assetId).overrideWithValue(
             FakeSeekTarget(latency: const Duration(milliseconds: 200)),
           ),
         ],
       );
       addTearDown(container.dispose);
-      final notifier = container
-          .read(videoTrimControllerProvider(assetId, total).notifier)
-        ..nudgeStart(0.1);
+      final notifier = container.read(
+        videoTrimControllerProvider(assetId, total).notifier,
+      )..nudgeStart(0.1);
       async.elapse(const Duration(milliseconds: 20));
       notifier
         ..nudgeStart(0.1)

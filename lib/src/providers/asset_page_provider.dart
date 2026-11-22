@@ -31,8 +31,9 @@ class AssetPage extends _$AssetPage {
 
     // A library change — a new capture, a changed limited selection, a
     // deletion — re-pages without the user pulling to refresh (design §5).
-    final StreamSubscription<void> sub =
-        source.changes.listen((void _) => ref.invalidateSelf());
+    final StreamSubscription<void> sub = source.changes.listen(
+      (void _) => ref.invalidateSelf(),
+    );
     ref.onDispose(sub.cancel);
 
     _offset = 0;
@@ -69,7 +70,9 @@ class AssetPage extends _$AssetPage {
 
     _loading = true;
     try {
-      final List<PickerAsset> next = await ref.read(assetSourceProvider).assets(
+      final List<PickerAsset> next = await ref
+          .read(assetSourceProvider)
+          .assets(
             album: album,
             offset: _offset,
             count: PickerGridTuning.pageSize,
@@ -92,11 +95,13 @@ class AssetPage extends _$AssetPage {
       return;
     }
     try {
-      await ref.read(assetSourceProvider).prefetch(
-        <String>[for (final PickerAsset asset in page) asset.id],
-        ref.read(assetPickerConfigProvider).thumbSize,
-        quality: PickerGridTuning.thumbnailQuality,
-      );
+      await ref
+          .read(assetSourceProvider)
+          .prefetch(
+            <String>[for (final PickerAsset asset in page) asset.id],
+            ref.read(assetPickerConfigProvider).thumbSize,
+            quality: PickerGridTuning.thumbnailQuality,
+          );
     } on Object {
       // Best-effort (design §4.4).
     }

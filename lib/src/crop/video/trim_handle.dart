@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'trim_math.dart';
@@ -48,8 +48,9 @@ class TrimHandle extends ConsumerWidget {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onHorizontalDragUpdate: (details) {
-        final controller =
-            ref.read(videoTrimControllerProvider(assetId, total).notifier);
+        final controller = ref.read(
+          videoTrimControllerProvider(assetId, total).notifier,
+        );
         final delta = fractionOfDx(details.delta.dx, trackWidth);
         switch (side) {
           case TrimHandleSide.start:
@@ -75,8 +76,9 @@ class TrimHandle extends ConsumerWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: theme.onSurfaceMuted,
-                  borderRadius:
-                      BorderRadius.circular(VideoCropConstants.handleGripWidth),
+                  borderRadius: BorderRadius.circular(
+                    VideoCropConstants.handleGripWidth,
+                  ),
                 ),
               ),
             ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 import 'package:kutu_asset_picker/src/crop/video/trim_handle.dart';
@@ -9,6 +9,7 @@ import 'package:kutu_asset_picker/src/crop/video/video_trim_controller.dart';
 
 import '../../support/fake_seek_target.dart';
 import '../../support/picker_test_harness.dart';
+
 import 'package:kutu_media_transform/kutu_media_transform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,23 +22,22 @@ void main() {
   Future<ProviderContainer> pumpOverlay(
     WidgetTester tester, {
     AssetPickerConfig config = const AssetPickerConfig(),
-  }) =>
-      pumpPickerWidget(
-        tester,
-        const SizedBox(
-          width: trackWidth,
-          height: VideoCropConstants.filmstripHeight,
-          child: TrimHandlesOverlay(
-            assetId: assetId,
-            total: total,
-            trackWidth: trackWidth,
-          ),
-        ),
-        config: config,
-        overrides: [
-          videoSeekTargetProvider(assetId).overrideWithValue(FakeSeekTarget()),
-        ],
-      );
+  }) => pumpPickerWidget(
+    tester,
+    const SizedBox(
+      width: trackWidth,
+      height: VideoCropConstants.filmstripHeight,
+      child: TrimHandlesOverlay(
+        assetId: assetId,
+        total: total,
+        trackWidth: trackWidth,
+      ),
+    ),
+    config: config,
+    overrides: [
+      videoSeekTargetProvider(assetId).overrideWithValue(FakeSeekTarget()),
+    ],
+  );
 
   testWidgets('shows exactly two handles', (tester) async {
     await pumpOverlay(tester);
@@ -61,14 +61,16 @@ void main() {
     );
     await tester.pump();
 
-    final trim =
-        container.read(videoTrimControllerProvider(assetId, total)).trim;
+    final trim = container
+        .read(videoTrimControllerProvider(assetId, total))
+        .trim;
     expect(trim.start, const Duration(seconds: 10));
     expect(trim.end, const Duration(seconds: 30));
   });
 
-  testWidgets('the zone carries a semantics label, as delegate copy',
-      (tester) async {
+  testWidgets('the zone carries a semantics label, as delegate copy', (
+    tester,
+  ) async {
     // A screen reader user cannot see the frame bars that say "grab me";
     // the label is how the zone announces itself.
     await pumpOverlay(tester);
@@ -84,8 +86,9 @@ void main() {
     );
   });
 
-  testWidgets('the zone sits between the handles and never over them',
-      (tester) async {
+  testWidgets('the zone sits between the handles and never over them', (
+    tester,
+  ) async {
     final container = await pumpOverlay(tester);
     container
         .read(videoTrimControllerProvider(assetId, total).notifier)
@@ -93,18 +96,23 @@ void main() {
     await tester.pump();
 
     final Rect zone = tester.getRect(find.byKey(TrimHandlesOverlay.rangeKey));
-    final Rect startHandle = tester.getRect(find.byWidgetPredicate(
-      (w) => w is TrimHandle && w.side == TrimHandleSide.start,
-    ));
-    final Rect endHandle = tester.getRect(find.byWidgetPredicate(
-      (w) => w is TrimHandle && w.side == TrimHandleSide.end,
-    ));
+    final Rect startHandle = tester.getRect(
+      find.byWidgetPredicate(
+        (w) => w is TrimHandle && w.side == TrimHandleSide.start,
+      ),
+    );
+    final Rect endHandle = tester.getRect(
+      find.byWidgetPredicate(
+        (w) => w is TrimHandle && w.side == TrimHandleSide.end,
+      ),
+    );
     expect(zone.left, greaterThanOrEqualTo(startHandle.right));
     expect(zone.right, lessThanOrEqualTo(endHandle.left));
   });
 
-  testWidgets('dragging the in handle right moves the in point',
-      (tester) async {
+  testWidgets('dragging the in handle right moves the in point', (
+    tester,
+  ) async {
     final container = await pumpOverlay(tester);
 
     await tester.drag(
@@ -121,8 +129,9 @@ void main() {
     );
   });
 
-  testWidgets('dragging the out handle left moves the out point',
-      (tester) async {
+  testWidgets('dragging the out handle left moves the out point', (
+    tester,
+  ) async {
     final container = await pumpOverlay(tester);
 
     await tester.drag(
@@ -139,8 +148,9 @@ void main() {
     );
   });
 
-  testWidgets('the handles honour the duration cap while dragging',
-      (tester) async {
+  testWidgets('the handles honour the duration cap while dragging', (
+    tester,
+  ) async {
     final container = await pumpOverlay(
       tester,
       config: const AssetPickerConfig(maxVideoDuration: Duration(seconds: 10)),
@@ -170,18 +180,16 @@ void main() {
     );
     await tester.pump();
 
-    expect(
-      find.byKey(TrimHandlesOverlay.leadingMaskKey),
-      findsOneWidget,
-    );
+    expect(find.byKey(TrimHandlesOverlay.leadingMaskKey), findsOneWidget);
     expect(
       tester.getSize(find.byKey(TrimHandlesOverlay.leadingMaskKey)).width,
       closeTo(trackWidth / 4, 0.5),
     );
   });
 
-  testWidgets('the in handle cannot be dragged past the out handle',
-      (tester) async {
+  testWidgets('the in handle cannot be dragged past the out handle', (
+    tester,
+  ) async {
     final container = await pumpOverlay(tester);
 
     await tester.drag(
@@ -192,10 +200,13 @@ void main() {
     );
     await tester.pump();
 
-    final DurationRange trim =
-        container.read(videoTrimControllerProvider(assetId, total)).trim;
-    expect(trim.duration,
-        greaterThanOrEqualTo(VideoCropConstants.minTrimDuration));
+    final DurationRange trim = container
+        .read(videoTrimControllerProvider(assetId, total))
+        .trim;
+    expect(
+      trim.duration,
+      greaterThanOrEqualTo(VideoCropConstants.minTrimDuration),
+    );
     expect(trim.start, lessThan(trim.end));
   });
 }

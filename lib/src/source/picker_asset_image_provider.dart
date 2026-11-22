@@ -54,36 +54,37 @@ final class PickerAssetImageProvider extends ImageProvider<PickerAssetKey> {
   ImageStreamCompleter loadImage(
     PickerAssetKey key,
     ImageDecoderCallback decode,
-  ) =>
-      MultiFrameImageStreamCompleter(
-        codec: _loadBytes(key, decode),
-        scale: 1,
-        debugLabel: 'PickerAssetImageProvider(${key.assetId})',
-        informationCollector: () => <DiagnosticsNode>[
-          DiagnosticsProperty<PickerAssetKey>('Thumbnail key', key),
-        ],
-      );
+  ) => MultiFrameImageStreamCompleter(
+    codec: _loadBytes(key, decode),
+    scale: 1,
+    debugLabel: 'PickerAssetImageProvider(${key.assetId})',
+    informationCollector: () => <DiagnosticsNode>[
+      DiagnosticsProperty<PickerAssetKey>('Thumbnail key', key),
+    ],
+  );
 
   Future<ui.Codec> _loadBytes(
     PickerAssetKey key,
     ImageDecoderCallback decode,
   ) async {
     try {
-      final Uint8List? bytes =
-          await source.thumbnail(key.assetId, key.size, quality: key.quality);
+      final Uint8List? bytes = await source.thumbnail(
+        key.assetId,
+        key.size,
+        quality: key.quality,
+      );
       if (bytes == null || bytes.isEmpty) {
         throw StateError('No thumbnail bytes for asset ${key.assetId}.');
       }
-      final ui.ImmutableBuffer buffer =
-          await ui.ImmutableBuffer.fromUint8List(bytes);
+      final ui.ImmutableBuffer buffer = await ui.ImmutableBuffer.fromUint8List(
+        bytes,
+      );
       return await decode(buffer);
     } catch (_) {
       // Evict on the next microtask, not synchronously: the cache is still
       // registering this key while `loadImage` runs, and leaving a failed key
       // behind means the tile can never recover on a later rebuild.
-      scheduleMicrotask(
-        () => PaintingBinding.instance.imageCache.evict(key),
-      );
+      scheduleMicrotask(() => PaintingBinding.instance.imageCache.evict(key));
       rethrow;
     }
   }

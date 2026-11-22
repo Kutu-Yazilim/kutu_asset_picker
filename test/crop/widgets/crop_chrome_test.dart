@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/src/config/asset_picker_config.dart';
@@ -24,13 +24,15 @@ void main() {
       );
     });
 
-    test('a window larger than the stage still centres rather than clipping',
-        () {
-      expect(
-        cropWindowRect(const Size(100, 100), const Size(200, 200)),
-        const Rect.fromLTRB(-50, -50, 150, 150),
-      );
-    });
+    test(
+      'a window larger than the stage still centres rather than clipping',
+      () {
+        expect(
+          cropWindowRect(const Size(100, 100), const Size(200, 200)),
+          const Rect.fromLTRB(-50, -50, 150, 150),
+        );
+      },
+    );
   });
 
   group('cropWindowPath', () {

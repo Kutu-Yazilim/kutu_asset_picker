@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers/injection_providers.dart';
@@ -50,8 +50,9 @@ class VideoControlBar extends ConsumerWidget {
     final theme = context.pickerTheme;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: theme.surface
-            .withValues(alpha: VideoCropConstants.barSurfaceOpacity),
+        color: theme.surface.withValues(
+          alpha: VideoCropConstants.barSurfaceOpacity,
+        ),
         borderRadius: BorderRadius.circular(theme.chipRadius),
       ),
       child: Padding(

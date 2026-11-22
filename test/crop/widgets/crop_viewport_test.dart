@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/src/config/asset_picker_config.dart';
@@ -84,8 +84,7 @@ void main() {
   });
 
   group('CropViewport', () {
-    testWidgets(
-        'FILLS THE STAGE IT IS GIVEN, SO THE MEDIA SHOWS THROUGH THE MASK '
+    testWidgets('FILLS THE STAGE IT IS GIVEN, SO THE MEDIA SHOWS THROUGH THE MASK '
         'BEYOND THE WINDOW', (tester) async {
       // The viewport used to be a window-sized box with its own `ClipRect`, so
       // everything outside the window was cut away and the mask dimmed nothing
@@ -105,8 +104,9 @@ void main() {
       );
     });
 
-    testWidgets('a drag that starts on the dimmed part of the image still pans',
-        (tester) async {
+    testWidgets('a drag that starts on the dimmed part of the image still pans', (
+      tester,
+    ) async {
       final container = await pumpViewport(tester);
       // 10px in from the stage's left edge: outside the 300px window centred
       // in the 400px stage, on footage the author can see and expects to grab.
@@ -126,8 +126,9 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('a pinch is anchored under the fingers, in window coordinates',
-        (tester) async {
+    testWidgets('a pinch is anchored under the fingers, in window coordinates', (
+      tester,
+    ) async {
       // The viewport is stage-sized, so a gesture's local focal point arrives
       // in stage coordinates and must be rebased onto the window before it
       // meets `focalAnchoredOffset`. Pinching about the window centre cannot
@@ -184,8 +185,9 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('a pan is clamped so no edge enters the window',
-        (tester) async {
+    testWidgets('a pan is clamped so no edge enters the window', (
+      tester,
+    ) async {
       final container = await pumpViewport(tester);
       final gesture = await tester.startGesture(
         tester.getCenter(find.byType(CropViewport)),
@@ -221,8 +223,9 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('zoom is clamped between cover and the ceiling',
-        (tester) async {
+    testWidgets('zoom is clamped between cover and the ceiling', (
+      tester,
+    ) async {
       final container = await pumpViewport(tester);
       final centre = tester.getCenter(find.byType(CropViewport));
       final left = await tester.startGesture(centre - const Offset(4, 0));
@@ -242,8 +245,9 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('pinching out never goes below the cover scale',
-        (tester) async {
+    testWidgets('pinching out never goes below the cover scale', (
+      tester,
+    ) async {
       final container = await pumpViewport(tester);
       final centre = tester.getCenter(find.byType(CropViewport));
       final left = await tester.startGesture(centre - const Offset(100, 0));
@@ -301,11 +305,7 @@ void main() {
     testWidgets('a fling stays inside the clamp', (tester) async {
       final container = await pumpViewport(tester);
 
-      await tester.fling(
-        find.byType(CropViewport),
-        const Offset(200, 0),
-        3000,
-      );
+      await tester.fling(find.byType(CropViewport), const Offset(200, 0), 3000);
       await tester.pumpAndSettle();
 
       final state = layoutState(container);

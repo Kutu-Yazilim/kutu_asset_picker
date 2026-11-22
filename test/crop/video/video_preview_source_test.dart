@@ -118,8 +118,9 @@ void main() {
 
     final container = ProviderContainer(
       overrides: [
-        assetPickerConfigProvider
-            .overrideWithValue(const AssetPickerConfig(maxVideoBytes: 1024)),
+        assetPickerConfigProvider.overrideWithValue(
+          const AssetPickerConfig(maxVideoBytes: 1024),
+        ),
         assetSourceProvider.overrideWithValue(source),
         mediaTransformProvider.overrideWithValue(transform),
       ],
@@ -182,7 +183,7 @@ void main() {
 /// Reads the preview source while holding a listener on it: the provider is
 /// auto-dispose, and Riverpod 3 tears an unlistened provider down mid-load.
 Future<VideoPreviewSource> _load(ProviderContainer container, String id) {
-  final sub = container.listen(videoPreviewSourceProvider(id), (_, __) {});
+  final sub = container.listen(videoPreviewSourceProvider(id), (_, _) {});
   addTearDown(sub.close);
   return container.read(videoPreviewSourceProvider(id).future);
 }

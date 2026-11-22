@@ -103,7 +103,7 @@ final class VideoExportStep {
     void Function(double progress)? onProgress,
     TransformCancelToken? cancelToken,
   }) async {
-    for (var attempt = 1;; attempt++) {
+    for (var attempt = 1; ; attempt++) {
       try {
         return await transform.exportVideo(
           srcPath,
@@ -141,11 +141,9 @@ final class VideoExportStep {
     final coverAt = config.enableCoverFrame
         ? clampCoverAt(state.coverAt ?? trim.start, trim) - trim.start
         : Duration.zero;
-    final frames = await transform.extractFrames(
-      exported.path,
-      [coverAt],
-      ThumbSize(exportedInfo.displayWidth, exportedInfo.displayHeight),
-    );
+    final frames = await transform.extractFrames(exported.path, [
+      coverAt,
+    ], ThumbSize(exportedInfo.displayWidth, exportedInfo.displayHeight));
     final file = File(
       p.join(
         exported.parent.path,

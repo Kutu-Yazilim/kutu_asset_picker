@@ -21,7 +21,6 @@ enum ScrubberMode {
 // keepAlive (contract §9): the mode the author chose must not reset when
 // the bar fades out and back during a drag.
 @Riverpod(keepAlive: true)
-
 /// Scrubber mode controller.
 class ScrubberModeController extends _$ScrubberModeController {
   @override

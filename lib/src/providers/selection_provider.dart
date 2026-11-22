@@ -80,9 +80,9 @@ class Selection extends _$Selection {
 
   /// The selected assets, in selection order.
   List<PickerAsset> get selectedAssets => <PickerAsset>[
-        for (final String id in state)
-          if (_known[id] case final PickerAsset asset) asset,
-      ];
+    for (final String id in state)
+      if (_known[id] case final PickerAsset asset) asset,
+  ];
 }
 
 /// This asset's 1-based position in the selection, or 0 when unselected.

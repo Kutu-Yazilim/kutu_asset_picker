@@ -13,24 +13,24 @@ void main() {
   /// What the *gallery* says, which for a slow-motion clip is the played-back
   /// duration the user saw.
   PickerAsset clip(Duration? galleryDuration) => PickerAsset(
-        id: 'slow-1',
-        type: PickerMediaType.video,
-        width: 1080,
-        height: 1920,
-        createdAt: DateTime(2026, 8, 4),
-        duration: galleryDuration,
-      );
+    id: 'slow-1',
+    type: PickerMediaType.video,
+    width: 1080,
+    height: 1920,
+    createdAt: DateTime(2026, 8, 4),
+    duration: galleryDuration,
+  );
 
   /// What the *file* says, which for an un-flattened slow-motion clip is a
   /// fraction of it.
   VideoInfo fileInfo(Duration duration) => VideoInfo(
-        duration: duration,
-        codedWidth: 1920,
-        codedHeight: 1080,
-        rotationDegrees: 90,
-        isHdr: false,
-        hasAudio: true,
-      );
+    duration: duration,
+    codedWidth: 1920,
+    codedHeight: 1080,
+    rotationDegrees: 90,
+    isHdr: false,
+    hasAudio: true,
+  );
 
   FakeMediaTransform fakeWith(Duration fileDuration) {
     final fake = FakeMediaTransform(videoInfo: fileInfo(fileDuration));
@@ -50,39 +50,52 @@ void main() {
     PickerAsset asset, {
     void Function(double)? onProgress,
     TransformCancelToken? cancelToken,
-  }) =>
-      SlowMotionFlattenStep(transform: transform).flatten(
-        asset: asset,
-        source: source,
-        settings: const VideoEncodeSettings(),
-        onProgress: onProgress,
-        cancelToken: cancelToken,
+  }) => SlowMotionFlattenStep(transform: transform).flatten(
+    asset: asset,
+    source: source,
+    settings: const VideoEncodeSettings(),
+    onProgress: onProgress,
+    cancelToken: cancelToken,
+  );
+
+  test(
+    'a file whose timeline already matches the gallery is left alone',
+    () async {
+      final transform = fakeWith(const Duration(seconds: 12));
+
+      expect(
+        await flatten(transform, clip(const Duration(seconds: 12))),
+        isNull,
+      );
+      expect(transform.videoExports, isEmpty);
+      expect(transform.probedPaths, [source.path]);
+    },
+  );
+
+  test(
+    'a skew inside the tolerance is metadata noise, not slow motion',
+    () async {
+      // 200 ms < SlowMotionFlattener.durationTolerance. Container durations and
+      // gallery metadata disagree by a few frames constantly.
+      final transform = fakeWith(
+        const Duration(seconds: 12, milliseconds: 200),
       );
 
-  test('a file whose timeline already matches the gallery is left alone',
-      () async {
-    final transform = fakeWith(const Duration(seconds: 12));
-
-    expect(await flatten(transform, clip(const Duration(seconds: 12))), isNull);
-    expect(transform.videoExports, isEmpty);
-    expect(transform.probedPaths, [source.path]);
-  });
-
-  test('a skew inside the tolerance is metadata noise, not slow motion',
-      () async {
-    // 200 ms < SlowMotionFlattener.durationTolerance. Container durations and
-    // gallery metadata disagree by a few frames constantly.
-    final transform = fakeWith(const Duration(seconds: 12, milliseconds: 200));
-
-    expect(await flatten(transform, clip(const Duration(seconds: 12))), isNull);
-    expect(transform.videoExports, isEmpty);
-  });
+      expect(
+        await flatten(transform, clip(const Duration(seconds: 12))),
+        isNull,
+      );
+      expect(transform.videoExports, isEmpty);
+    },
+  );
 
   test('a 4x skew is rewritten, whole and uncropped', () async {
     final transform = fakeWith(const Duration(seconds: 3));
 
-    final flattened =
-        await flatten(transform, clip(const Duration(seconds: 12)));
+    final flattened = await flatten(
+      transform,
+      clip(const Duration(seconds: 12)),
+    );
 
     expect(flattened, isNotNull);
     expect(flattened!.path, isNot(source.path));
@@ -133,17 +146,26 @@ void main() {
     expect(seen, [0, 0.5, 1]);
   });
 
-  test('a cancelled flatten throws instead of returning the raw file',
-      () async {
-    final transform = fakeWith(const Duration(seconds: 3));
-    final token = TransformCancelToken()..cancel();
+  test(
+    'a cancelled flatten throws instead of returning the raw file',
+    () async {
+      final transform = fakeWith(const Duration(seconds: 3));
+      final token = TransformCancelToken()..cancel();
 
-    await expectLater(
-      flatten(transform, clip(const Duration(seconds: 12)), cancelToken: token),
-      throwsA(
-        isA<TransformException>()
-            .having((e) => e.failure, 'failure', TransformFailure.cancelled),
-      ),
-    );
-  });
+      await expectLater(
+        flatten(
+          transform,
+          clip(const Duration(seconds: 12)),
+          cancelToken: token,
+        ),
+        throwsA(
+          isA<TransformException>().having(
+            (e) => e.failure,
+            'failure',
+            TransformFailure.cancelled,
+          ),
+        ),
+      );
+    },
+  );
 }

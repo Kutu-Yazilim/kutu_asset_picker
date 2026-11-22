@@ -31,11 +31,11 @@ final class SlowMotionFlattenState {
 
   /// Creates a [SlowMotionFlattenState] via `idle`.
   const SlowMotionFlattenState.idle()
-      : running = false,
-        done = 0,
-        total = 0,
-        fraction = 0,
-        files = const <String, File>{};
+    : running = false,
+      done = 0,
+      total = 0,
+      fraction = 0,
+      files = const <String, File>{};
 
   /// The running.
   final bool running;
@@ -61,14 +61,13 @@ final class SlowMotionFlattenState {
     int? total,
     double? fraction,
     Map<String, File>? files,
-  }) =>
-      SlowMotionFlattenState(
-        running: running ?? this.running,
-        done: done ?? this.done,
-        total: total ?? this.total,
-        fraction: fraction ?? this.fraction,
-        files: files ?? this.files,
-      );
+  }) => SlowMotionFlattenState(
+    running: running ?? this.running,
+    done: done ?? this.done,
+    total: total ?? this.total,
+    fraction: fraction ?? this.fraction,
+    files: files ?? this.files,
+  );
 }
 
 /// Flattens every selected slow-motion clip before the selection leaves the
@@ -182,8 +181,8 @@ class SlowMotionFlatten extends _$SlowMotionFlatten {
 /// 12-second timeline ends up applied to a 3-second file.
 @Riverpod(keepAlive: true)
 AssetSource flattenedAssetSource(Ref ref) => FlattenedAssetSource(
-      delegate: ref.watch(assetSourceProvider),
-      flattened: ref.watch(
-        slowMotionFlattenProvider.select((state) => state.files),
-      ),
-    );
+  delegate: ref.watch(assetSourceProvider),
+  flattened: ref.watch(
+    slowMotionFlattenProvider.select((state) => state.files),
+  ),
+);

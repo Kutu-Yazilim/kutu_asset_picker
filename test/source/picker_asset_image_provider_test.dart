@@ -15,12 +15,12 @@ final Uint8List _onePixelPng = base64Decode(
 );
 
 PickerAsset _asset(String id) => PickerAsset(
-      id: id,
-      type: PickerMediaType.image,
-      width: 100,
-      height: 100,
-      createdAt: DateTime.utc(2026, 8, 4),
-    );
+  id: id,
+  type: PickerMediaType.image,
+  width: 100,
+  height: 100,
+  createdAt: DateTime.utc(2026, 8, 4),
+);
 
 void main() {
   group('PickerAssetKey', () {
@@ -72,25 +72,47 @@ void main() {
 
       expect(
         base,
-        isNot(equals(const PickerAssetKey(
-            assetId: 'a2', size: ThumbSize.square(200), quality: 85))),
+        isNot(
+          equals(
+            const PickerAssetKey(
+              assetId: 'a2',
+              size: ThumbSize.square(200),
+              quality: 85,
+            ),
+          ),
+        ),
       );
       expect(
         base,
-        isNot(equals(const PickerAssetKey(
-            assetId: 'a1', size: ThumbSize.square(320), quality: 85))),
+        isNot(
+          equals(
+            const PickerAssetKey(
+              assetId: 'a1',
+              size: ThumbSize.square(320),
+              quality: 85,
+            ),
+          ),
+        ),
       );
       expect(
         base,
-        isNot(equals(const PickerAssetKey(
-            assetId: 'a1', size: ThumbSize.square(200), quality: 95))),
+        isNot(
+          equals(
+            const PickerAssetKey(
+              assetId: 'a1',
+              size: ThumbSize.square(200),
+              quality: 95,
+            ),
+          ),
+        ),
       );
     });
   });
 
   group('PickerAssetImageProvider', () {
-    testWidgets('obtainKey carries asset id, size and quality',
-        (WidgetTester tester) async {
+    testWidgets('obtainKey carries asset id, size and quality', (
+      WidgetTester tester,
+    ) async {
       final FakeAssetSource source = FakeAssetSource();
       addTearDown(source.dispose);
 
@@ -101,16 +123,18 @@ void main() {
         quality: 85,
       );
 
-      final PickerAssetKey key =
-          await provider.obtainKey(ImageConfiguration.empty);
+      final PickerAssetKey key = await provider.obtainKey(
+        ImageConfiguration.empty,
+      );
 
       expect(key.assetId, 'a1');
       expect(key.size.width, 200);
       expect(key.quality, 85);
     });
 
-    testWidgets('resolves real bytes into a real image',
-        (WidgetTester tester) async {
+    testWidgets('resolves real bytes into a real image', (
+      WidgetTester tester,
+    ) async {
       final FakeAssetSource source = FakeAssetSource();
       addTearDown(source.dispose);
       source.thumbnailBytes = _onePixelPng;
@@ -125,9 +149,12 @@ void main() {
       // test's fake async zone, so it only finishes inside runAsync.
       await tester.runAsync(() async {
         final Completer<ui.Image> completer = Completer<ui.Image>();
-        provider.resolve(ImageConfiguration.empty).addListener(
+        provider
+            .resolve(ImageConfiguration.empty)
+            .addListener(
               ImageStreamListener(
-                  (ImageInfo info, bool _) => completer.complete(info.image)),
+                (ImageInfo info, bool _) => completer.complete(info.image),
+              ),
             );
 
         final ui.Image image = await completer.future;
@@ -136,8 +163,9 @@ void main() {
       });
     });
 
-    testWidgets('an empty thumbnail response surfaces as an image error',
-        (WidgetTester tester) async {
+    testWidgets('an empty thumbnail response surfaces as an image error', (
+      WidgetTester tester,
+    ) async {
       final FakeAssetSource source = FakeAssetSource();
       addTearDown(source.dispose);
       source.thumbnailBytes = Uint8List(0);
@@ -149,7 +177,9 @@ void main() {
       );
 
       Object? captured;
-      provider.resolve(ImageConfiguration.empty).addListener(
+      provider
+          .resolve(ImageConfiguration.empty)
+          .addListener(
             ImageStreamListener(
               (ImageInfo info, bool _) {},
               onError: (Object error, StackTrace? _) => captured = error,
@@ -172,8 +202,9 @@ void main() {
       );
     });
 
-    testWidgets('two providers for the same asset and size are equal',
-        (WidgetTester tester) async {
+    testWidgets('two providers for the same asset and size are equal', (
+      WidgetTester tester,
+    ) async {
       final FakeAssetSource source = FakeAssetSource();
       addTearDown(source.dispose);
 

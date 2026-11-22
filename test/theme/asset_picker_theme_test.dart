@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 import 'package:kutu_asset_picker/src/theme/asset_picker_media_colors.dart';
@@ -29,16 +29,19 @@ const Color kCropOverride = Color(0xFF445566);
 const Color kSeed = Color(0xFF2E7D32);
 
 void main() {
-  testWidgets('with nothing configured it falls back to the ColorScheme',
-      (WidgetTester tester) async {
+  testWidgets('with nothing configured it falls back to the ColorScheme', (
+    WidgetTester tester,
+  ) async {
     // The adoption-critical property (design §8.1): a consumer who configures
     // nothing still gets something that looks native, not a wall of black.
     final ThemeData theme = ThemeData(
       colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF3355FF)),
     );
 
-    final ResolvedAssetPickerTheme resolved =
-        await _resolve(tester, theme: theme);
+    final ResolvedAssetPickerTheme resolved = await _resolve(
+      tester,
+      theme: theme,
+    );
 
     expect(resolved.background, theme.colorScheme.surface);
     expect(resolved.onSurface, theme.colorScheme.onSurface);
@@ -48,8 +51,9 @@ void main() {
     expect(resolved.cellRadius, PickerChromeSizes.cellRadius);
   });
 
-  testWidgets('an app-level ThemeExtension wins over the ColorScheme',
-      (WidgetTester tester) async {
+  testWidgets('an app-level ThemeExtension wins over the ColorScheme', (
+    WidgetTester tester,
+  ) async {
     const Color brand = Color(0xFF00A86B);
     final ThemeData theme = ThemeData(
       colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF3355FF)),
@@ -58,8 +62,10 @@ void main() {
       ],
     );
 
-    final ResolvedAssetPickerTheme resolved =
-        await _resolve(tester, theme: theme);
+    final ResolvedAssetPickerTheme resolved = await _resolve(
+      tester,
+      theme: theme,
+    );
 
     expect(resolved.selectionBadgeFill, brand);
     expect(resolved.cellRadius, 12);
@@ -67,8 +73,9 @@ void main() {
     expect(resolved.danger, theme.colorScheme.error);
   });
 
-  testWidgets('a widget-argument override wins over both',
-      (WidgetTester tester) async {
+  testWidgets('a widget-argument override wins over both', (
+    WidgetTester tester,
+  ) async {
     const Color extensionColor = Color(0xFF00A86B);
     const Color argumentColor = Color(0xFFFF6F00);
     final ThemeData theme = ThemeData(
@@ -86,8 +93,9 @@ void main() {
     expect(resolved.selectionBadgeFill, argumentColor);
   });
 
-  testWidgets('an override with a null field falls through, not to null',
-      (WidgetTester tester) async {
+  testWidgets('an override with a null field falls through, not to null', (
+    WidgetTester tester,
+  ) async {
     const Color extensionColor = Color(0xFF00A86B);
     final ThemeData theme = ThemeData(
       extensions: const <ThemeExtension<dynamic>>[
@@ -198,7 +206,9 @@ void main() {
         MaterialApp(
           theme: ThemeData(
             colorScheme: ColorScheme.fromSeed(
-                seedColor: kSeed, brightness: Brightness.dark),
+              seedColor: kSeed,
+              brightness: Brightness.dark,
+            ),
           ),
           home: Builder(
             builder: (BuildContext context) {
@@ -246,7 +256,9 @@ void main() {
         MaterialApp(
           theme: ThemeData(
             colorScheme: ColorScheme.fromSeed(
-                seedColor: kSeed, brightness: Brightness.dark),
+              seedColor: kSeed,
+              brightness: Brightness.dark,
+            ),
           ),
           home: Builder(
             builder: (BuildContext context) {
@@ -268,8 +280,9 @@ void main() {
       expect(light.cropGridLine, dark.cropGridLine);
     });
 
-    testWidgets('the app ThemeExtension beats the ColorScheme for a crop token',
-        (WidgetTester tester) async {
+    testWidgets('the app ThemeExtension beats the ColorScheme for a crop token', (
+      WidgetTester tester,
+    ) async {
       late ResolvedAssetPickerTheme resolved;
       late ColorScheme scheme;
       await tester.pumpWidget(
@@ -298,8 +311,10 @@ void main() {
       // value the fallback is supposed to produce.
       expect(resolved.chipSelectedFill, scheme.primary);
       expect(resolved.chipUnselectedFill, scheme.surfaceContainerHighest);
-      expect(resolved.cropGridLine,
-          AssetPickerMediaColors.onMedia.withValues(alpha: 0.55));
+      expect(
+        resolved.cropGridLine,
+        AssetPickerMediaColors.onMedia.withValues(alpha: 0.55),
+      );
     });
 
     testWidgets('the widget argument beats the app ThemeExtension', (
@@ -312,7 +327,9 @@ void main() {
             colorSchemeSeed: kSeed,
             extensions: const <ThemeExtension<dynamic>>[
               AssetPickerTheme(
-                  cropMask: kCropAmbient, cropGridLine: kCropAmbient),
+                cropMask: kCropAmbient,
+                cropGridLine: kCropAmbient,
+              ),
             ],
           ),
           home: Builder(
@@ -351,10 +368,12 @@ void main() {
       // A ThemeExtension exists precisely so a light/dark switch cross-fades.
       // A lerp that returned `t < 0.5 ? this : other` would be a hard cut
       // wearing a lerp's clothes.
-      const AssetPickerTheme black =
-          AssetPickerTheme(cropMask: Color(0xFF000000));
-      const AssetPickerTheme white =
-          AssetPickerTheme(cropMask: Color(0xFFFFFFFF));
+      const AssetPickerTheme black = AssetPickerTheme(
+        cropMask: Color(0xFF000000),
+      );
+      const AssetPickerTheme white = AssetPickerTheme(
+        cropMask: Color(0xFFFFFFFF),
+      );
 
       final AssetPickerTheme mid = black.lerp(white, 0.5);
 
@@ -367,10 +386,7 @@ void main() {
       const AssetPickerTheme a = AssetPickerTheme(chipRadius: 0);
       const AssetPickerTheme b = AssetPickerTheme(chipRadius: 20);
 
-      expect(
-        a.lerp(b, 0.5).chipRadius,
-        closeTo(10, 1e-9),
-      );
+      expect(a.lerp(b, 0.5).chipRadius, closeTo(10, 1e-9));
     });
 
     test('lerp endpoints are exact and a foreign extension returns this', () {

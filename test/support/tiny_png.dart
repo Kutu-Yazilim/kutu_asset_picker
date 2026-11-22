@@ -7,5 +7,5 @@ import 'dart:typed_data';
 /// decode; a handful of arbitrary bytes throws inside the codec and the failure
 /// arrives as an unrelated-looking exception from the image cache.
 Uint8List tinyPngBytes() => base64Decode(
-      'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEUlEQVR42mOwqr76H4QZYAwAVgQKJR0BEE8AAAAASUVORK5CYII=',
-    );
+  'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEUlEQVR42mOwqr76H4QZYAwAVgQKJR0BEE8AAAAASUVORK5CYII=',
+);

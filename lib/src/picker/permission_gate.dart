@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/picker_tuning.dart';
@@ -34,7 +34,9 @@ class PermissionGate extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final ResolvedAssetPickerTheme theme = context.pickerTheme;
 
-    return ref.watch(assetPickerPermissionProvider).when(
+    return ref
+        .watch(assetPickerPermissionProvider)
+        .when(
           loading: () => Center(
             child: CircularProgressIndicator(
               color: theme.progressIndicator,
@@ -44,10 +46,12 @@ class PermissionGate extends ConsumerWidget {
           error: (Object error, StackTrace stack) =>
               const PermissionDeniedView(),
           data: (PickerPermission permission) => switch (permission) {
-            PickerPermission.full =>
-              FullAccessBody(scrollController: scrollController),
-            PickerPermission.limited =>
-              LimitedAccessBody(scrollController: scrollController),
+            PickerPermission.full => FullAccessBody(
+              scrollController: scrollController,
+            ),
+            PickerPermission.limited => LimitedAccessBody(
+              scrollController: scrollController,
+            ),
             PickerPermission.denied => const PermissionDeniedView(),
           },
         );

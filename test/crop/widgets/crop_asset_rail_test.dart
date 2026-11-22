@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -133,54 +133,55 @@ void main() {
     expect(container.read(focusedAssetProvider), 'b');
   });
 
+  testWidgets('framing survives leaving an asset and coming back', (
+    tester,
+  ) async {
+    // The one behaviour the whole per-asset design exists for (spec §6.1).
+    final (container, _) = await pumpRail(tester, ids: ['a', 'b']);
+
+    // Frame A: drag it as far right as the clamp allows.
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byType(CropViewport)),
+    );
+    await gesture.moveBy(const Offset(4000, 0));
+    await tester.pump();
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    final framedA = container.read(cropStatesProvider)['a']!;
+    expect(framedA.offset.dx, greaterThan(0));
+
+    // Tab to B, do nothing, tab back to A.
+    await tester.tap(find.byKey(const ValueKey('b')));
+    await tester.pumpAndSettle();
+    expect(container.read(focusedAssetProvider), 'b');
+
+    await tester.tap(find.byKey(const ValueKey('a')));
+    await tester.pumpAndSettle();
+
+    final returnedA = container.read(cropStatesProvider)['a']!;
+    expect(returnedA.scale, closeTo(framedA.scale, 1e-9));
+    expect(returnedA.offset.dx, closeTo(framedA.offset.dx, 1e-9));
+    expect(returnedA.offset.dy, closeTo(framedA.offset.dy, 1e-9));
+    expect(returnedA.aspect, framedA.aspect);
+  });
+
   testWidgets(
-    'framing survives leaving an asset and coming back',
+    'a forward drag reaches Selection.reorder in its raw convention',
     (tester) async {
-      // The one behaviour the whole per-asset design exists for (spec §6.1).
-      final (container, _) = await pumpRail(tester, ids: ['a', 'b']);
+      // onReorderItem reports the ADJUSTED destination (2 for "after c");
+      // Selection.reorder keeps ReorderableListView's raw insertion-point
+      // convention, so the rail hands it 3 and reorder normalises once.
+      final (_, selection) = await pumpRail(tester, ids: ['a', 'b', 'c']);
 
-      // Frame A: drag it as far right as the clamp allows.
-      final gesture = await tester.startGesture(
-        tester.getCenter(find.byType(CropViewport)),
-      );
-      await gesture.moveBy(const Offset(4000, 0));
+      tester
+          .widget<ReorderableListView>(find.byType(ReorderableListView))
+          .onReorderItem!(0, 2);
       await tester.pump();
-      await gesture.up();
-      await tester.pumpAndSettle();
 
-      final framedA = container.read(cropStatesProvider)['a']!;
-      expect(framedA.offset.dx, greaterThan(0));
-
-      // Tab to B, do nothing, tab back to A.
-      await tester.tap(find.byKey(const ValueKey('b')));
-      await tester.pumpAndSettle();
-      expect(container.read(focusedAssetProvider), 'b');
-
-      await tester.tap(find.byKey(const ValueKey('a')));
-      await tester.pumpAndSettle();
-
-      final returnedA = container.read(cropStatesProvider)['a']!;
-      expect(returnedA.scale, closeTo(framedA.scale, 1e-9));
-      expect(returnedA.offset.dx, closeTo(framedA.offset.dx, 1e-9));
-      expect(returnedA.offset.dy, closeTo(framedA.offset.dy, 1e-9));
-      expect(returnedA.aspect, framedA.aspect);
+      expect(selection.reorders.single, (0, 3));
     },
   );
-
-  testWidgets('a forward drag reaches Selection.reorder in its raw convention',
-      (tester) async {
-    // onReorderItem reports the ADJUSTED destination (2 for "after c");
-    // Selection.reorder keeps ReorderableListView's raw insertion-point
-    // convention, so the rail hands it 3 and reorder normalises once.
-    final (_, selection) = await pumpRail(tester, ids: ['a', 'b', 'c']);
-
-    tester
-        .widget<ReorderableListView>(find.byType(ReorderableListView))
-        .onReorderItem!(0, 2);
-    await tester.pump();
-
-    expect(selection.reorders.single, (0, 3));
-  });
 
   testWidgets('an upward reorder passes through unchanged', (tester) async {
     final (_, selection) = await pumpRail(tester, ids: ['a', 'b', 'c']);

@@ -29,8 +29,13 @@ final filmstripFramesProvider = FilmstripFramesFamily._();
 /// strip on a rebuild would be visible; the whole cache dies with the picker's
 /// `ProviderScope`, which is a short-lived scope by construction.
 
-final class FilmstripFramesProvider extends $FunctionalProvider<
-        AsyncValue<List<Uint8List>>, List<Uint8List>, FutureOr<List<Uint8List>>>
+final class FilmstripFramesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Uint8List>>,
+          List<Uint8List>,
+          FutureOr<List<Uint8List>>
+        >
     with $FutureModifier<List<Uint8List>>, $FutureProvider<List<Uint8List>> {
   /// The frames behind the scrubber.
   ///
@@ -40,16 +45,16 @@ final class FilmstripFramesProvider extends $FunctionalProvider<
   /// separate `MediaMetadataRetriever.getFrameAtTime` call and re-running the
   /// strip on a rebuild would be visible; the whole cache dies with the picker's
   /// `ProviderScope`, which is a short-lived scope by construction.
-  FilmstripFramesProvider._(
-      {required FilmstripFramesFamily super.from,
-      required FilmstripRequest super.argument})
-      : super(
-          retry: null,
-          name: r'filmstripFramesProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+  FilmstripFramesProvider._({
+    required FilmstripFramesFamily super.from,
+    required FilmstripRequest super.argument,
+  }) : super(
+         retry: null,
+         name: r'filmstripFramesProvider',
+         isAutoDispose: false,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$filmstripFramesHash();
@@ -64,16 +69,13 @@ final class FilmstripFramesProvider extends $FunctionalProvider<
   @$internal
   @override
   $FutureProviderElement<List<Uint8List>> $createElement(
-          $ProviderPointer pointer) =>
-      $FutureProviderElement(pointer);
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
 
   @override
   FutureOr<List<Uint8List>> create(Ref ref) {
     final argument = this.argument as FilmstripRequest;
-    return filmstripFrames(
-      ref,
-      argument,
-    );
+    return filmstripFrames(ref, argument);
   }
 
   @override
@@ -102,13 +104,13 @@ final class FilmstripFramesFamily extends $Family
     with
         $FunctionalFamilyOverride<FutureOr<List<Uint8List>>, FilmstripRequest> {
   FilmstripFramesFamily._()
-      : super(
-          retry: null,
-          name: r'filmstripFramesProvider',
-          dependencies: null,
-          $allTransitiveDependencies: null,
-          isAutoDispose: false,
-        );
+    : super(
+        retry: null,
+        name: r'filmstripFramesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: false,
+      );
 
   /// The frames behind the scrubber.
   ///
@@ -119,9 +121,7 @@ final class FilmstripFramesFamily extends $Family
   /// strip on a rebuild would be visible; the whole cache dies with the picker's
   /// `ProviderScope`, which is a short-lived scope by construction.
 
-  FilmstripFramesProvider call(
-    FilmstripRequest request,
-  ) =>
+  FilmstripFramesProvider call(FilmstripRequest request) =>
       FilmstripFramesProvider._(argument: request, from: this);
 
   @override

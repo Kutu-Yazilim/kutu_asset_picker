@@ -11,8 +11,16 @@ theming, and no ownership of your `Navigator`.
 
 ```yaml
 dependencies:
-  kutu_asset_picker: ^0.2.0
+  kutu_asset_picker: ^0.3.0
 ```
+
+The picker is built on [`material_ui`](https://pub.dev/packages/material_ui), not the
+deprecated `package:flutter/material.dart`, and needs Flutter 3.47 or later. Your app must
+use `material_ui` as well: its `MaterialApp`, `Theme` and `MaterialLocalizations` are
+different classes from the framework's, so a picker pushed from a `flutter/material.dart`
+app sees neither your theme nor your localizations. On Flutter 3.50 or later,
+`dart fix --apply --code=migrate_design_widgets` does the import migration; on 3.47, add
+`material_ui` to your dependencies and replace the import by hand.
 
 The transform engine is a separate package and comes in transitively; depend on it
 directly only if you want to call
@@ -71,7 +79,7 @@ round — so a `go_router` sub-route or a state-driven flow gets the real thing,
 degraded version. Mount `AssetPickerView` yourself and supply the scoped providers:
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 

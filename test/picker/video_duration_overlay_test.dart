@@ -3,7 +3,8 @@ import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 import 'package:kutu_asset_picker/src/picker/video_duration_overlay.dart';
 
 import '../support/pump_picker.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('a video shows its duration', (WidgetTester tester) async {
@@ -25,8 +26,9 @@ void main() {
     expect(find.text('1:23'), findsOneWidget);
   });
 
-  testWidgets('A NULL-DURATION VIDEO STILL RENDERS, JUST WITHOUT A CHIP',
-      (WidgetTester tester) async {
+  testWidgets('A NULL-DURATION VIDEO STILL RENDERS, JUST WITHOUT A CHIP', (
+    WidgetTester tester,
+  ) async {
     // design §4.5: MediaStore's duration column is genuinely null for some
     // files. The query filter keeps those assets visible with
     // `allowNullable: true`; this widget is the other half — it must handle a

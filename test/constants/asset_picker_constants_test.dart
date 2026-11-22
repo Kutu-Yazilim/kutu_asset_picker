@@ -84,15 +84,17 @@ void main() {
       expect(AssetPickerLimits.maxZoomFactor, 8);
     });
 
-    test('the fling physics match InteractiveViewer, so decel feels native',
-        () {
-      expect(AssetPickerLimits.flingDrag, closeTo(0.0000135, 1e-12));
-      expect(AssetPickerLimits.flingMotionless, 10);
-      expect(
-        AssetPickerLimits.minFlingVelocity,
-        greaterThan(AssetPickerLimits.flingMotionless),
-      );
-    });
+    test(
+      'the fling physics match InteractiveViewer, so decel feels native',
+      () {
+        expect(AssetPickerLimits.flingDrag, closeTo(0.0000135, 1e-12));
+        expect(AssetPickerLimits.flingMotionless, 10);
+        expect(
+          AssetPickerLimits.minFlingVelocity,
+          greaterThan(AssetPickerLimits.flingMotionless),
+        );
+      },
+    );
   });
 
   group('AssetPickerQuality', () {

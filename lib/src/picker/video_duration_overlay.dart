@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../config/picker_tuning.dart';
 import '../source/picker_asset.dart';
@@ -36,8 +36,9 @@ class VideoDurationOverlay extends StatelessWidget {
         color: theme.background.withValues(
           alpha: PickerChromeSizes.durationChipBackgroundOpacity,
         ),
-        borderRadius:
-            BorderRadius.circular(PickerChromeSizes.durationChipRadius),
+        borderRadius: BorderRadius.circular(
+          PickerChromeSizes.durationChipRadius,
+        ),
       ),
       child: Text(
         formatPickerDuration(duration),

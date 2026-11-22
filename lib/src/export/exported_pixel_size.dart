@@ -23,8 +23,11 @@ import 'package:kutu_media_transform/kutu_media_transform.dart';
   required int sourceHeight,
   int? maxLongEdge,
 }) {
-  final (int decodedWidth, int decodedHeight) =
-      decodeTargetSize(sourceWidth, sourceHeight, maxLongEdge);
+  final (int decodedWidth, int decodedHeight) = decodeTargetSize(
+    sourceWidth,
+    sourceHeight,
+    maxLongEdge,
+  );
   final PixelRect rect = crop.roundedToEvenPixels(decodedWidth, decodedHeight);
   return (width: rect.width, height: rect.height);
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kutu_asset_picker/src/camera/picker_camera_delegate.dart';
 import 'package:kutu_asset_picker/src/config/asset_picker_config.dart';
@@ -101,12 +101,12 @@ class _AssetPickerScopeState extends State<AssetPickerScope> {
 
   @override
   Widget build(BuildContext context) => UncontrolledProviderScope(
-        container: _container,
-        child: AssetPickerView(
-          onCompleted: widget.onCompleted,
-          onCancelled: widget.onCancelled,
-          theme: widget.theme,
-          text: widget.text,
-        ),
-      );
+    container: _container,
+    child: AssetPickerView(
+      onCompleted: widget.onCompleted,
+      onCancelled: widget.onCancelled,
+      theme: widget.theme,
+      text: widget.text,
+    ),
+  );
 }

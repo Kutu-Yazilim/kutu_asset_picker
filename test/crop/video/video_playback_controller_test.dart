@@ -34,7 +34,7 @@ void main() {
       ],
     );
     addTearDown(container.dispose);
-    container.listen(provider, (_, __) {});
+    container.listen(provider, (_, _) {});
     return container;
   }
 
@@ -65,25 +65,27 @@ void main() {
     });
   });
 
-  test('play seeks to the in point, starts the player and polls the playhead',
-      () {
-    fakeAsync((async) {
-      final container = containerWith();
+  test(
+    'play seeks to the in point, starts the player and polls the playhead',
+    () {
+      fakeAsync((async) {
+        final container = containerWith();
 
-      container.read(provider.notifier).play();
-      async.flushMicrotasks();
+        container.read(provider.notifier).play();
+        async.flushMicrotasks();
 
-      expect(target.sequence, [PlaybackCall.seek, PlaybackCall.play]);
-      expect(target.seeks, [Duration.zero]);
-      expect(container.read(provider).isPlaying, isTrue);
-      expect(container.read(provider).playhead, Duration.zero);
+        expect(target.sequence, [PlaybackCall.seek, PlaybackCall.play]);
+        expect(target.seeks, [Duration.zero]);
+        expect(container.read(provider).isPlaying, isTrue);
+        expect(container.read(provider).playhead, Duration.zero);
 
-      target.at = const Duration(seconds: 3);
-      async.elapse(tick);
+        target.at = const Duration(seconds: 3);
+        async.elapse(tick);
 
-      expect(container.read(provider).playhead, const Duration(seconds: 3));
-    });
-  });
+        expect(container.read(provider).playhead, const Duration(seconds: 3));
+      });
+    },
+  );
 
   test('loops back to the in point when playback reaches the out point', () {
     fakeAsync((async) {
@@ -181,32 +183,34 @@ void main() {
     });
   });
 
-  test('pausing in trim mode lands the player on the frame the playhead marks',
-      () {
-    fakeAsync((async) {
-      final container = containerWith();
-      final notifier = container.read(provider.notifier)..play();
-      async.flushMicrotasks();
-      target.at = const Duration(seconds: 5);
-      async.elapse(tick);
+  test(
+    'pausing in trim mode lands the player on the frame the playhead marks',
+    () {
+      fakeAsync((async) {
+        final container = containerWith();
+        final notifier = container.read(provider.notifier)..play();
+        async.flushMicrotasks();
+        target.at = const Duration(seconds: 5);
+        async.elapse(tick);
 
-      notifier.pause();
-      async.flushMicrotasks();
+        notifier.pause();
+        async.flushMicrotasks();
 
-      // The poll is up to one interval behind the picture; the seek is what
-      // makes the line on the strip and the frame on screen agree.
-      expect(
-        target.sequence.sublist(target.sequence.length - 2),
-        [PlaybackCall.pause, PlaybackCall.seek],
-      );
-      expect(target.seeks.last, const Duration(seconds: 5));
-      // Trim mode never touches the cover.
-      expect(
-        container.read(videoTrimControllerProvider(assetId, total)).coverAt,
-        Duration.zero,
-      );
-    });
-  });
+        // The poll is up to one interval behind the picture; the seek is what
+        // makes the line on the strip and the frame on screen agree.
+        expect(target.sequence.sublist(target.sequence.length - 2), [
+          PlaybackCall.pause,
+          PlaybackCall.seek,
+        ]);
+        expect(target.seeks.last, const Duration(seconds: 5));
+        // Trim mode never touches the cover.
+        expect(
+          container.read(videoTrimControllerProvider(assetId, total)).coverAt,
+          Duration.zero,
+        );
+      });
+    },
+  );
 
   test('PAUSING IN COVER MODE PICKS THE FRAME UNDER THE PLAYHEAD', () {
     fakeAsync((async) {
@@ -233,28 +237,30 @@ void main() {
     });
   });
 
-  test('play restarts from the in point when the playhead is outside the range',
-      () {
-    fakeAsync((async) {
-      final container = containerWith();
-      final notifier = container.read(provider.notifier)..play();
-      async.flushMicrotasks();
-      target.at = const Duration(seconds: 30);
-      async.elapse(tick);
-      notifier.pause();
-      async.flushMicrotasks();
+  test(
+    'play restarts from the in point when the playhead is outside the range',
+    () {
+      fakeAsync((async) {
+        final container = containerWith();
+        final notifier = container.read(provider.notifier)..play();
+        async.flushMicrotasks();
+        target.at = const Duration(seconds: 30);
+        async.elapse(tick);
+        notifier.pause();
+        async.flushMicrotasks();
 
-      // Now keep 0:00–0:20: the playhead at 0:30 is no longer in the clip.
-      container
-          .read(videoTrimControllerProvider(assetId, total).notifier)
-          .nudgeEnd(-0.5);
-      notifier.play();
-      async.flushMicrotasks();
+        // Now keep 0:00–0:20: the playhead at 0:30 is no longer in the clip.
+        container
+            .read(videoTrimControllerProvider(assetId, total).notifier)
+            .nudgeEnd(-0.5);
+        notifier.play();
+        async.flushMicrotasks();
 
-      expect(target.seeks.last, Duration.zero);
-      expect(container.read(provider).playhead, Duration.zero);
-    });
-  });
+        expect(target.seeks.last, Duration.zero);
+        expect(container.read(provider).playhead, Duration.zero);
+      });
+    },
+  );
 
   test('A SCRUB PAUSES PLAYBACK WITHOUT MOVING THE PLAYHEAD', () {
     fakeAsync((async) {
@@ -276,8 +282,11 @@ void main() {
       // The line stays where playback stopped, as the reference the handle is
       // being dragged towards; the handle's own seek shows its frame.
       expect(container.read(provider).playhead, const Duration(seconds: 7));
-      expect(target.seeks.length, seeksBefore,
-          reason: 'the scrub seeks through the coalescer, not through here');
+      expect(
+        target.seeks.length,
+        seeksBefore,
+        reason: 'the scrub seeks through the coalescer, not through here',
+      );
     });
   });
 
@@ -319,14 +328,15 @@ void main() {
       // decode in the background until the picker closed.
       final container = ProviderContainer(
         overrides: [
-          assetPickerConfigProvider
-              .overrideWithValue(const AssetPickerConfig()),
+          assetPickerConfigProvider.overrideWithValue(
+            const AssetPickerConfig(),
+          ),
           videoSeekTargetProvider(assetId).overrideWithValue(seekTarget),
           videoPlaybackTargetProvider(assetId).overrideWithValue(target),
         ],
       );
       addTearDown(container.dispose);
-      final subscription = container.listen(provider, (_, __) {});
+      final subscription = container.listen(provider, (_, _) {});
       container.read(provider.notifier).play();
       async.flushMicrotasks();
       target.at = const Duration(seconds: 2);

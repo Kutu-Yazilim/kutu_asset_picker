@@ -85,27 +85,26 @@ class RecordingMediaTransform implements MediaTransform {
     String srcPath,
     List<Duration> times,
     ThumbSize size,
-  ) =>
-      _run(
-        'extractFrames',
-        srcPath,
-        () => [
-          for (var i = 0; i < times.length; i += 1)
-            frameBytes ?? Uint8List.fromList(const [1, 2, 3]),
-        ],
-      );
+  ) => _run(
+    'extractFrames',
+    srcPath,
+    () => [
+      for (var i = 0; i < times.length; i += 1)
+        frameBytes ?? Uint8List.fromList(const [1, 2, 3]),
+    ],
+  );
 
   @override
   Future<VideoInfo> probeVideo(String srcPath) => _run(
-        'probeVideo',
-        srcPath,
-        () => const VideoInfo(
-          duration: Duration(seconds: 10),
-          codedWidth: 1920,
-          codedHeight: 1080,
-          rotationDegrees: 0,
-          isHdr: false,
-          hasAudio: true,
-        ),
-      );
+    'probeVideo',
+    srcPath,
+    () => const VideoInfo(
+      duration: Duration(seconds: 10),
+      codedWidth: 1920,
+      codedHeight: 1080,
+      rotationDegrees: 0,
+      isHdr: false,
+      hasAudio: true,
+    ),
+  );
 }

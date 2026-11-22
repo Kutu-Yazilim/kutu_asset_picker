@@ -27,15 +27,15 @@ final class SelectionProvider
   /// A list, not a set: the order is what the carousel and the crop step's asset
   /// rail present, and it is what the consumer receives.
   SelectionProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'selectionProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'selectionProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$selectionHash();
@@ -66,11 +66,14 @@ abstract class _$Selection extends $Notifier<List<String>> {
   @override
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<List<String>, List<String>>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<List<String>, List<String>>,
-        List<String>,
-        Object?,
-        Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<List<String>, List<String>>,
+              List<String>,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }
@@ -112,16 +115,16 @@ final class SelectionIndexProvider extends $FunctionalProvider<int, int, int>
   /// It is deliberately auto-dispose: there is one element per asset id the user
   /// has scrolled past, and keeping those alive would be a real leak. Every other
   /// provider in this package is `keepAlive`.
-  SelectionIndexProvider._(
-      {required SelectionIndexFamily super.from,
-      required String super.argument})
-      : super(
-          retry: null,
-          name: r'selectionIndexProvider',
-          isAutoDispose: true,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+  SelectionIndexProvider._({
+    required SelectionIndexFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'selectionIndexProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$selectionIndexHash();
@@ -141,10 +144,7 @@ final class SelectionIndexProvider extends $FunctionalProvider<int, int, int>
   @override
   int create(Ref ref) {
     final argument = this.argument as String;
-    return selectionIndex(
-      ref,
-      argument,
-    );
+    return selectionIndex(ref, argument);
   }
 
   /// {@macro riverpod.override_with_value}
@@ -182,13 +182,13 @@ String _$selectionIndexHash() => r'8ac6f04c03a0900b1edc3f7fcf5c4a6e27301530';
 final class SelectionIndexFamily extends $Family
     with $FunctionalFamilyOverride<int, String> {
   SelectionIndexFamily._()
-      : super(
-          retry: null,
-          name: r'selectionIndexProvider',
-          dependencies: null,
-          $allTransitiveDependencies: null,
-          isAutoDispose: true,
-        );
+    : super(
+        retry: null,
+        name: r'selectionIndexProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
 
   /// This asset's 1-based position in the selection, or 0 when unselected.
   ///
@@ -201,9 +201,7 @@ final class SelectionIndexFamily extends $Family
   /// has scrolled past, and keeping those alive would be a real leak. Every other
   /// provider in this package is `keepAlive`.
 
-  SelectionIndexProvider call(
-    String assetId,
-  ) =>
+  SelectionIndexProvider call(String assetId) =>
       SelectionIndexProvider._(argument: assetId, from: this);
 
   @override
@@ -226,22 +224,23 @@ final selectionCapReachedProvider = SelectionCapReachedProvider._();
 /// so it costs one grid-wide rebuild per cap crossing rather than one per tap.
 
 final class SelectionCapReachedProvider
-    extends $FunctionalProvider<bool, bool, bool> with $Provider<bool> {
+    extends $FunctionalProvider<bool, bool, bool>
+    with $Provider<bool> {
   /// Whether `maxSelection` has been reached, which dims every unselected cell.
   ///
   /// This is the one dependency every cell deliberately shares: hitting the cap
   /// has to change all of them at once. Its value only changes at the boundary,
   /// so it costs one grid-wide rebuild per cap crossing rather than one per tap.
   SelectionCapReachedProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'selectionCapReachedProvider',
-          isAutoDispose: true,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'selectionCapReachedProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$selectionCapReachedHash();

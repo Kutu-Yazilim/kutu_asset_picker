@@ -30,8 +30,9 @@ String withoutCode(String markdown) => markdown
 
 /// Every Markdown file the package ships, excluding build output.
 Iterable<File> packageMarkdown() sync* {
-  for (final FileSystemEntity entity
-      in Directory('.').listSync(recursive: true, followLinks: false)) {
+  for (final FileSystemEntity entity in Directory(
+    '.',
+  ).listSync(recursive: true, followLinks: false)) {
     if (entity is! File || !entity.path.endsWith('.md')) {
       continue;
     }
@@ -82,8 +83,11 @@ void main() {
 
     test('declares between one and five well-formed topics', () {
       final Object? topics = pubspec['topics'];
-      expect(topics, isA<YamlList>(),
-          reason: 'pubspec.yaml is missing `topics`');
+      expect(
+        topics,
+        isA<YamlList>(),
+        reason: 'pubspec.yaml is missing `topics`',
+      );
       final YamlList list = topics! as YamlList;
       expect(list, isNotEmpty);
       expect(list.length, lessThanOrEqualTo(maxTopics));
@@ -96,8 +100,7 @@ void main() {
       }
     });
 
-    test('is publishable: no publish_to, no overrides, no path dependencies',
-        () {
+    test('is publishable: no publish_to, no overrides, no path dependencies', () {
       expect(
         pubspec['publish_to'],
         isNull,
@@ -124,7 +127,7 @@ void main() {
     });
 
     test('declares the version this slice ships', () {
-      expect(pubspec['version'], '0.2.0');
+      expect(pubspec['version'], '0.3.0');
     });
 
     test('depends on kutu_media_transform as a hosted version', () {
@@ -135,10 +138,13 @@ void main() {
     test('keeps the photo_manager floor at or above the pagination fix', () {
       final YamlMap dependencies = pubspec['dependencies'] as YamlMap;
       final String constraint = dependencies['photo_manager'] as String;
-      final RegExpMatch? match =
-          RegExp(r'^\^(\d+)\.(\d+)\.(\d+)$').firstMatch(constraint);
-      expect(match, isNotNull,
-          reason: 'expected a caret constraint, got $constraint');
+      final RegExpMatch? match = RegExp(r'^\^(\d+)\.(\d+)\.(\d+)$')
+          .firstMatch(constraint);
+      expect(
+        match,
+        isNotNull,
+        reason: 'expected a caret constraint, got $constraint',
+      );
       final int major = int.parse(match!.group(1)!);
       final int minor = int.parse(match.group(2)!);
       final int patch = int.parse(match.group(3)!);
@@ -166,26 +172,28 @@ void main() {
       expect(declared, startsWith('^'));
     });
 
-    test('any local override is gitignored, so the archive cannot pick it up',
-        () {
-      // Developing the two packages side by side is still legitimate, and a
-      // `pubspec_overrides.yaml` is how you do it. It must never ship, and
-      // `dart pub publish` honours gitignore — asked of git itself, so this
-      // holds both in a monorepo whose root supplies the rule and in this
-      // package's own repository.
-      for (final String path in <String>[
-        'pubspec_overrides.yaml',
-        'example/pubspec_overrides.yaml',
-      ]) {
-        if (File(path).existsSync()) {
-          expect(
-            isGitIgnored(path),
-            isTrue,
-            reason: '$path exists and would reach the archive',
-          );
+    test(
+      'any local override is gitignored, so the archive cannot pick it up',
+      () {
+        // Developing the two packages side by side is still legitimate, and a
+        // `pubspec_overrides.yaml` is how you do it. It must never ship, and
+        // `dart pub publish` honours gitignore — asked of git itself, so this
+        // holds both in a monorepo whose root supplies the rule and in this
+        // package's own repository.
+        for (final String path in <String>[
+          'pubspec_overrides.yaml',
+          'example/pubspec_overrides.yaml',
+        ]) {
+          if (File(path).existsSync()) {
+            expect(
+              isGitIgnored(path),
+              isTrue,
+              reason: '$path exists and would reach the archive',
+            );
+          }
         }
-      }
-    });
+      },
+    );
   });
 
   group('licence', () {
@@ -198,12 +206,15 @@ void main() {
       expect(
         text,
         contains(
-            'Permission is hereby granted, free of charge, to any person obtaining a copy'),
+          'Permission is hereby granted, free of charge, to any person obtaining a copy',
+        ),
       );
       expect(
-          text,
-          contains(
-              'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND'));
+        text,
+        contains(
+          'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND',
+        ),
+      );
     });
   });
 
@@ -346,8 +357,9 @@ void main() {
       // dependency at all, for FakeMediaTransform.
       final YamlMap examplePubspec =
           loadYaml(File('example/pubspec.yaml').readAsStringSync()) as YamlMap;
-      final Object? declared = (examplePubspec['dev_dependencies']
-          as YamlMap)['kutu_media_transform'];
+      final Object? declared =
+          (examplePubspec['dev_dependencies']
+              as YamlMap)['kutu_media_transform'];
       expect(
         declared,
         isA<String>(),
@@ -360,9 +372,9 @@ void main() {
       // Spec §4.3: the example is the working reference for the block the
       // package README tells consumers to paste. A README that claims it while
       // the files are bare is worse than no claim at all.
-      final String manifest =
-          File('example/android/app/src/main/AndroidManifest.xml')
-              .readAsStringSync();
+      final String manifest = File(
+        'example/android/app/src/main/AndroidManifest.xml',
+      ).readAsStringSync();
       for (final String permission in <String>[
         'android.permission.READ_MEDIA_IMAGES',
         'android.permission.READ_MEDIA_VIDEO',
@@ -377,8 +389,8 @@ void main() {
         );
       }
 
-      final String plist =
-          File('example/ios/Runner/Info.plist').readAsStringSync();
+      final String plist = File('example/ios/Runner/Info.plist')
+          .readAsStringSync();
       for (final String key in <String>[
         'NSPhotoLibraryUsageDescription',
         'NSCameraUsageDescription',
@@ -388,7 +400,8 @@ void main() {
         expect(
           RegExp('<key>$key</key>').allMatches(plist).length,
           1,
-          reason: 'Info.plist must declare $key exactly once — duplicate keys '
+          reason:
+              'Info.plist must declare $key exactly once — duplicate keys '
               'in one dict are invalid and the later one silently wins',
         );
       }
@@ -431,11 +444,16 @@ void main() {
         final RandomAccessFile handle = file.openSync();
         final List<int> header = handle.readSync(8);
         handle.closeSync();
-        expect(
-          header,
-          <int>[0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A],
-          reason: '${shot['path']} is not a PNG',
-        );
+        expect(header, <int>[
+          0x89,
+          0x50,
+          0x4E,
+          0x47,
+          0x0D,
+          0x0A,
+          0x1A,
+          0x0A,
+        ], reason: '${shot['path']} is not a PNG');
       }
     });
   });

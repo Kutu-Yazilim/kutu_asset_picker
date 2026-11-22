@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
@@ -22,8 +22,11 @@ Future<ProviderContainer> _pumpGate(
   final FakeAssetSource source = fakeSourceWith(assets, permission: permission);
   addTearDown(source.dispose);
 
-  final ProviderContainer container =
-      await pumpPicker(tester, const PermissionGate(), source: source);
+  final ProviderContainer container = await pumpPicker(
+    tester,
+    const PermissionGate(),
+    source: source,
+  );
   await tester.pumpAndSettle();
   return container;
 }
@@ -42,8 +45,9 @@ void main() {
     expect(find.byType(PermissionDeniedView), findsNothing);
   });
 
-  testWidgets('LIMITED ACCESS RENDERS THE GRID, NOT A FALLBACK SCREEN',
-      (WidgetTester tester) async {
+  testWidgets('LIMITED ACCESS RENDERS THE GRID, NOT A FALLBACK SCREEN', (
+    WidgetTester tester,
+  ) async {
     // design §2.10, and the reason wechat_assets_picker#684 has open Play
     // Store rejections attached to it: limited is a designed state.
     await _pumpGate(
@@ -58,8 +62,9 @@ void main() {
     expect(find.byType(PermissionDeniedView), findsNothing);
   });
 
-  testWidgets('denied renders the rationale and nothing else',
-      (WidgetTester tester) async {
+  testWidgets('denied renders the rationale and nothing else', (
+    WidgetTester tester,
+  ) async {
     await _pumpGate(tester, permission: PickerPermission.denied);
 
     expect(find.byType(PermissionDeniedView), findsOneWidget);
@@ -67,8 +72,9 @@ void main() {
     expect(find.text(en.pickerOpenSettings), findsOneWidget);
   });
 
-  testWidgets('THE TWO EMPTY STATES ARE DIFFERENT SCREENS',
-      (WidgetTester tester) async {
+  testWidgets('THE TWO EMPTY STATES ARE DIFFERENT SCREENS', (
+    WidgetTester tester,
+  ) async {
     // Full access with an empty library is a fact and says so. Limited access
     // with zero results is NOT a fact — it may be a media-kind mismatch the OS
     // refuses to report (design §4.2) — so the two cannot share a screen.
@@ -85,8 +91,9 @@ void main() {
     expect(find.text(en.pickerEmptyLimited), findsOneWidget);
   });
 
-  testWidgets('a slow permission check shows a spinner, not an empty grid',
-      (WidgetTester tester) async {
+  testWidgets('a slow permission check shows a spinner, not an empty grid', (
+    WidgetTester tester,
+  ) async {
     final FakeAssetSource source = fakeSourceWith(testAssets(6))
       ..queryDelay = const Duration(milliseconds: 50);
     addTearDown(source.dispose);
@@ -99,16 +106,20 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('granting access from the denied state swaps in the grid',
-      (WidgetTester tester) async {
+  testWidgets('granting access from the denied state swaps in the grid', (
+    WidgetTester tester,
+  ) async {
     final FakeAssetSource source = fakeSourceWith(
       testAssets(4),
       permission: PickerPermission.denied,
     );
     addTearDown(source.dispose);
 
-    final ProviderContainer container =
-        await pumpPicker(tester, const PermissionGate(), source: source);
+    final ProviderContainer container = await pumpPicker(
+      tester,
+      const PermissionGate(),
+      source: source,
+    );
     await tester.pumpAndSettle();
     expect(find.byType(PermissionDeniedView), findsOneWidget);
 
@@ -120,8 +131,9 @@ void main() {
     expect(find.byType(AssetGrid), findsOneWidget);
   });
 
-  testWidgets('the scroll controller is threaded through to the grid',
-      (WidgetTester tester) async {
+  testWidgets('the scroll controller is threaded through to the grid', (
+    WidgetTester tester,
+  ) async {
     final ScrollController controller = ScrollController();
     addTearDown(controller.dispose);
     final FakeAssetSource source = fakeSourceWith(testAssets(6));
@@ -134,7 +146,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(tester.widget<GridView>(find.byType(GridView)).controller,
-        same(controller));
+    expect(
+      tester.widget<GridView>(find.byType(GridView)).controller,
+      same(controller),
+    );
   });
 }

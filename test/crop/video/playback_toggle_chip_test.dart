@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 import 'package:kutu_asset_picker/src/crop/video/playback_target.dart';
@@ -31,8 +31,9 @@ void main() {
         ],
       );
 
-  testWidgets('offers play, as delegate copy, once the player is ready',
-      (tester) async {
+  testWidgets('offers play, as delegate copy, once the player is ready', (
+    tester,
+  ) async {
     await pumpChip(tester, FakePlaybackTarget());
 
     expect(find.byTooltip(text.cropPlay), findsOneWidget);
@@ -67,8 +68,9 @@ void main() {
     expect(find.byIcon(Icons.play_arrow), findsOneWidget);
   });
 
-  testWidgets('is exactly one bar row tall, so the bar height holds',
-      (tester) async {
+  testWidgets('is exactly one bar row tall, so the bar height holds', (
+    tester,
+  ) async {
     await pumpChip(tester, FakePlaybackTarget());
 
     expect(

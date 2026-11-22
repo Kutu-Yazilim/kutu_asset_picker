@@ -72,10 +72,10 @@ void main() {
       addTearDown(container.dispose);
       await container.read(assetPageProvider.future);
 
-      expect(
-        container.read(selectedAssetsProvider).map((a) => a.id).toList(),
-        ['c', 'a'],
-      );
+      expect(container.read(selectedAssetsProvider).map((a) => a.id).toList(), [
+        'c',
+        'a',
+      ]);
     });
 
     test('an asset the current page no longer holds survives', () async {
@@ -103,37 +103,43 @@ void main() {
       );
       addTearDown(container.dispose);
       await container.read(assetPageProvider.future);
-      expect(
-          container.read(selectedAssetsProvider).map((a) => a.id), ['a', 'b']);
+      expect(container.read(selectedAssetsProvider).map((a) => a.id), [
+        'a',
+        'b',
+      ]);
 
       container.read(selectionProvider.notifier).reorder(1, 0);
 
       // Watching `selectionProvider.notifier` alone would not do this: the
       // notifier is a stable object, so only the id list changing is
       // observable.
-      expect(
-          container.read(selectedAssetsProvider).map((a) => a.id), ['b', 'a']);
+      expect(container.read(selectedAssetsProvider).map((a) => a.id), [
+        'b',
+        'a',
+      ]);
     });
   });
 
   group('CropStates', () {
-    test('an untouched asset reports the config initial aspect, unsized',
-        () async {
-      final container = harness(
-        page: [asset('a')],
-        selected: ['a'],
-        config: const AssetPickerConfig(
-          aspects: [CropAspect.story916, CropAspect.square],
-        ),
-      );
-      addTearDown(container.dispose);
-      await container.read(assetPageProvider.future);
+    test(
+      'an untouched asset reports the config initial aspect, unsized',
+      () async {
+        final container = harness(
+          page: [asset('a')],
+          selected: ['a'],
+          config: const AssetPickerConfig(
+            aspects: [CropAspect.story916, CropAspect.square],
+          ),
+        );
+        addTearDown(container.dispose);
+        await container.read(assetPageProvider.future);
 
-      final state = container.read(cropStatesProvider.notifier).stateOf('a');
+        final state = container.read(cropStatesProvider.notifier).stateOf('a');
 
-      expect(state.aspect, CropAspect.story916);
-      expect(state.isUnsized, isTrue);
-    });
+        expect(state.aspect, CropAspect.story916);
+        expect(state.isUnsized, isTrue);
+      },
+    );
 
     test('framing one asset does not disturb another', () async {
       final container = harness(
@@ -307,8 +313,10 @@ void main() {
     test('does not reset when the page reloads', () async {
       // Deriving the default inside build() would make the focus jump back to
       // the first asset every time the grid paged in more.
-      final container =
-          harness(page: [asset('a'), asset('b')], selected: ['a', 'b']);
+      final container = harness(
+        page: [asset('a'), asset('b')],
+        selected: ['a', 'b'],
+      );
       addTearDown(container.dispose);
       await container.read(assetPageProvider.future);
 

@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/src/picker/selection_badge.dart';
 
 import '../support/pump_picker.dart';
+
 import 'package:kutu_asset_picker/src/theme/asset_picker_theme.dart';
 
 void main() {
@@ -15,8 +16,9 @@ void main() {
     expect(find.byType(Text), findsNothing);
   });
 
-  testWidgets('a selected index renders its 1-based number',
-      (WidgetTester tester) async {
+  testWidgets('a selected index renders its 1-based number', (
+    WidgetTester tester,
+  ) async {
     final source = fakeSourceWith(testAssets(1));
     addTearDown(source.dispose);
 
@@ -25,8 +27,9 @@ void main() {
     expect(find.text('3'), findsOneWidget);
   });
 
-  testWidgets('the badge uses theme tokens, never a hardcoded colour',
-      (WidgetTester tester) async {
+  testWidgets('the badge uses theme tokens, never a hardcoded colour', (
+    WidgetTester tester,
+  ) async {
     const Color brand = Color(0xFF00A86B);
     final source = fakeSourceWith(testAssets(1));
     addTearDown(source.dispose);

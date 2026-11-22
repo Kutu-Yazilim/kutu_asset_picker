@@ -60,10 +60,14 @@ void main() {
 
   group('videoSizesAgree', () {
     test('tolerates a one-pixel disagreement and rejects more', () {
-      expect(videoSizesAgree(const Size(1080, 1920), const Size(1080, 1921)),
-          isTrue);
-      expect(videoSizesAgree(const Size(1080, 1920), const Size(1080, 1924)),
-          isFalse);
+      expect(
+        videoSizesAgree(const Size(1080, 1920), const Size(1080, 1921)),
+        isTrue,
+      );
+      expect(
+        videoSizesAgree(const Size(1080, 1920), const Size(1080, 1924)),
+        isFalse,
+      );
     });
   });
 

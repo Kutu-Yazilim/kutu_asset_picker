@@ -92,20 +92,16 @@ final class VideoPlaybackControllerProvider
   /// target keeps the platform player alive for the whole session, so a muted
   /// clip left playing when its controls leave the screen would decode in the
   /// background until the picker closed. Disposal pauses it.
-  VideoPlaybackControllerProvider._(
-      {required VideoPlaybackControllerFamily super.from,
-      required (
-        String,
-        Duration,
-      )
-          super.argument})
-      : super(
-          retry: null,
-          name: r'videoPlaybackControllerProvider',
-          isAutoDispose: true,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+  VideoPlaybackControllerProvider._({
+    required VideoPlaybackControllerFamily super.from,
+    required (String, Duration) super.argument,
+  }) : super(
+         retry: null,
+         name: r'videoPlaybackControllerProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$videoPlaybackControllerHash();
@@ -174,22 +170,20 @@ String _$videoPlaybackControllerHash() =>
 final class VideoPlaybackControllerFamily extends $Family
     with
         $ClassFamilyOverride<
-            VideoPlaybackController,
-            VideoPlayback,
-            VideoPlayback,
-            VideoPlayback,
-            (
-              String,
-              Duration,
-            )> {
+          VideoPlaybackController,
+          VideoPlayback,
+          VideoPlayback,
+          VideoPlayback,
+          (String, Duration)
+        > {
   VideoPlaybackControllerFamily._()
-      : super(
-          retry: null,
-          name: r'videoPlaybackControllerProvider',
-          dependencies: null,
-          $allTransitiveDependencies: null,
-          isAutoDispose: true,
-        );
+    : super(
+        retry: null,
+        name: r'videoPlaybackControllerProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
 
   /// Plays the kept range of one video, so the author finds a moment by watching
   /// for it instead of guessing from twelve filmstrip thumbnails.
@@ -218,14 +212,8 @@ final class VideoPlaybackControllerFamily extends $Family
   /// clip left playing when its controls leave the screen would decode in the
   /// background until the picker closed. Disposal pauses it.
 
-  VideoPlaybackControllerProvider call(
-    String assetId,
-    Duration total,
-  ) =>
-      VideoPlaybackControllerProvider._(argument: (
-        assetId,
-        total,
-      ), from: this);
+  VideoPlaybackControllerProvider call(String assetId, Duration total) =>
+      VideoPlaybackControllerProvider._(argument: (assetId, total), from: this);
 
   @override
   String toString() => r'videoPlaybackControllerProvider';
@@ -259,31 +247,23 @@ final class VideoPlaybackControllerFamily extends $Family
 /// background until the picker closed. Disposal pauses it.
 
 abstract class _$VideoPlaybackController extends $Notifier<VideoPlayback> {
-  late final _$args = ref.$arg as (
-    String,
-    Duration,
-  );
+  late final _$args = ref.$arg as (String, Duration);
   String get assetId => _$args.$1;
   Duration get total => _$args.$2;
 
-  VideoPlayback build(
-    String assetId,
-    Duration total,
-  );
+  VideoPlayback build(String assetId, Duration total);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<VideoPlayback, VideoPlayback>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<VideoPlayback, VideoPlayback>,
-        VideoPlayback,
-        Object?,
-        Object?>;
-    return element.handleCreate(
-        ref,
-        () => build(
-              _$args.$1,
-              _$args.$2,
-            ));
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<VideoPlayback, VideoPlayback>,
+              VideoPlayback,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(_$args.$1, _$args.$2));
   }
 }

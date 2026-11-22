@@ -24,10 +24,9 @@ class AssetPickerAlbums extends _$AssetPickerAlbums {
 
   Future<List<PickerAlbum>> _query() {
     final config = ref.read(assetPickerConfigProvider);
-    return ref.read(assetSourceProvider).albums(
-          config.mediaTypes,
-          maxVideoDuration: config.maxVideoDuration,
-        );
+    return ref
+        .read(assetSourceProvider)
+        .albums(config.mediaTypes, maxVideoDuration: config.maxVideoDuration);
   }
 
   void _adoptFirst(List<PickerAlbum> albums) {

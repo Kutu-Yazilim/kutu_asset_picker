@@ -26,8 +26,10 @@ void main() {
       expect(asset.width, 4032);
       expect(asset.height, 3024);
       expect(asset.duration, isNull);
-      expect(asset.createdAt,
-          DateTime.fromMillisecondsSinceEpoch(1785000000 * 1000));
+      expect(
+        asset.createdAt,
+        DateTime.fromMillisecondsSinceEpoch(1785000000 * 1000),
+      );
     });
 
     test('maps a video duration from seconds to a Duration', () {

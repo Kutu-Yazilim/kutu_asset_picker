@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:kutu_asset_picker/src/config/picker_enums.dart';
 import 'package:kutu_asset_picker/src/crop/widgets/asset_crop_step.dart';
@@ -36,17 +36,17 @@ class CropStepHost extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) =>
       switch (ref.watch(assetPickerConfigProvider).cropSurface) {
         PickerSurface.page => Scaffold(
-            backgroundColor: context.pickerTheme.background,
-            body: AssetCropStep(onBack: onBack),
-          ),
+          backgroundColor: context.pickerTheme.background,
+          body: AssetCropStep(onBack: onBack),
+        ),
         PickerSurface.sheet => ClipRRect(
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(context.pickerTheme.sheetRadius),
-            ),
-            child: ColoredBox(
-              color: context.pickerTheme.background,
-              child: AssetCropStep(onBack: onBack),
-            ),
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(context.pickerTheme.sheetRadius),
           ),
+          child: ColoredBox(
+            color: context.pickerTheme.background,
+            child: AssetCropStep(onBack: onBack),
+          ),
+        ),
       };
 }

@@ -39,18 +39,18 @@ final class SelectionAttemptProvider
   /// of surfacing minutes later at upload (spec §10).
   ///
   /// State is the last rejection, or null.
-// keepAlive (contract §9): a banner that vanished because its notifier was
-// collected between the tap and the next frame would be a flaky banner.
+  // keepAlive (contract §9): a banner that vanished because its notifier was
+  // collected between the tap and the next frame would be a flaky banner.
   SelectionAttemptProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'selectionAttemptProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'selectionAttemptProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$selectionAttemptHash();
@@ -86,11 +86,14 @@ abstract class _$SelectionAttempt extends $Notifier<VideoRejection?> {
   @override
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<VideoRejection?, VideoRejection?>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<VideoRejection?, VideoRejection?>,
-        VideoRejection?,
-        Object?,
-        Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<VideoRejection?, VideoRejection?>,
+              VideoRejection?,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }

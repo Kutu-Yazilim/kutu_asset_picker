@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/asset_picker_config.dart';
@@ -55,8 +55,8 @@ class PickerFooter extends ConsumerWidget {
               FilledButton(
                 onPressed: count >= config.minSelection && !preflighting
                     ? () => ref
-                        .read(pickerCommitProvider.notifier)
-                        .commit(onReady: onNext)
+                          .read(pickerCommitProvider.notifier)
+                          .commit(onReady: onNext)
                     : null,
                 child: Text(text.pickerNext),
               ),

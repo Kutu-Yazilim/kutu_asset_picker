@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'video_crop_constants.dart';
@@ -36,8 +36,10 @@ class PlaybackToggleChip extends ConsumerWidget {
         behavior: HitTestBehavior.opaque,
         onTap: playback.isReady
             ? ref
-                .read(videoPlaybackControllerProvider(assetId, total).notifier)
-                .toggle
+                  .read(
+                    videoPlaybackControllerProvider(assetId, total).notifier,
+                  )
+                  .toggle
             : null,
         child: SizedBox.square(
           dimension: VideoCropConstants.barRowHeight,
@@ -54,8 +56,8 @@ class PlaybackToggleChip extends ConsumerWidget {
               color: !playback.isReady
                   ? theme.onSurfaceMuted
                   : playback.isPlaying
-                      ? theme.chipSelectedText
-                      : theme.chipUnselectedText,
+                  ? theme.chipSelectedText
+                  : theme.chipUnselectedText,
             ),
           ),
         ),

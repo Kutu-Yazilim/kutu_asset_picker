@@ -18,15 +18,15 @@ final class PickerStepControllerProvider
     extends $NotifierProvider<PickerStepController, AssetPickerStep> {
   /// Picker step controller.
   PickerStepControllerProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'pickerStepControllerProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'pickerStepControllerProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$pickerStepControllerHash();
@@ -55,11 +55,14 @@ abstract class _$PickerStepController extends $Notifier<AssetPickerStep> {
   @override
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<AssetPickerStep, AssetPickerStep>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<AssetPickerStep, AssetPickerStep>,
-        AssetPickerStep,
-        Object?,
-        Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AssetPickerStep, AssetPickerStep>,
+              AssetPickerStep,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:kutu_asset_picker/src/crop/crop_providers.dart';
 import 'package:kutu_asset_picker/src/crop/focused_asset_resolver.dart';

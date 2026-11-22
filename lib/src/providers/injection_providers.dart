@@ -15,8 +15,8 @@ typedef PickerSettingsOpener = Future<void> Function();
 /// deliberately: a missing override is a wiring bug and must fail loudly
 /// rather than silently pick a default the host app never asked for
 /// (contract §9).
-final Provider<AssetPickerConfig> assetPickerConfigProvider =
-    Provider<AssetPickerConfig>(
+final Provider<AssetPickerConfig>
+assetPickerConfigProvider = Provider<AssetPickerConfig>(
   (Ref ref) => throw StateError(
     'assetPickerConfigProvider must be overridden. Wrap the picker in a '
     'ProviderScope that overrides it, or use KutuAssetPicker.show, which does '

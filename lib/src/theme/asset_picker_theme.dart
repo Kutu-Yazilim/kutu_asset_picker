@@ -1,6 +1,6 @@
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../config/picker_tuning.dart';
 import '../constants/asset_picker_radii.dart';
@@ -144,32 +144,31 @@ final class AssetPickerTheme extends ThemeExtension<AssetPickerTheme> {
     TextStyle? badgeStyle,
     double? cellRadius,
     double? sheetRadius,
-  }) =>
-      AssetPickerTheme(
-        background: background ?? this.background,
-        surface: surface ?? this.surface,
-        onSurface: onSurface ?? this.onSurface,
-        onSurfaceMuted: onSurfaceMuted ?? this.onSurfaceMuted,
-        selectionBadgeFill: selectionBadgeFill ?? this.selectionBadgeFill,
-        selectionBadgeText: selectionBadgeText ?? this.selectionBadgeText,
-        selectionBadgeBorder: selectionBadgeBorder ?? this.selectionBadgeBorder,
-        cropMask: cropMask ?? this.cropMask,
-        cropGridLine: cropGridLine ?? this.cropGridLine,
-        cropWindowBorder: cropWindowBorder ?? this.cropWindowBorder,
-        chipSelectedFill: chipSelectedFill ?? this.chipSelectedFill,
-        chipUnselectedFill: chipUnselectedFill ?? this.chipUnselectedFill,
-        chipSelectedText: chipSelectedText ?? this.chipSelectedText,
-        chipUnselectedText: chipUnselectedText ?? this.chipUnselectedText,
-        chipRadius: chipRadius ?? this.chipRadius,
-        disabledOverlay: disabledOverlay ?? this.disabledOverlay,
-        danger: danger ?? this.danger,
-        progressIndicator: progressIndicator ?? this.progressIndicator,
-        titleStyle: titleStyle ?? this.titleStyle,
-        labelStyle: labelStyle ?? this.labelStyle,
-        badgeStyle: badgeStyle ?? this.badgeStyle,
-        cellRadius: cellRadius ?? this.cellRadius,
-        sheetRadius: sheetRadius ?? this.sheetRadius,
-      );
+  }) => AssetPickerTheme(
+    background: background ?? this.background,
+    surface: surface ?? this.surface,
+    onSurface: onSurface ?? this.onSurface,
+    onSurfaceMuted: onSurfaceMuted ?? this.onSurfaceMuted,
+    selectionBadgeFill: selectionBadgeFill ?? this.selectionBadgeFill,
+    selectionBadgeText: selectionBadgeText ?? this.selectionBadgeText,
+    selectionBadgeBorder: selectionBadgeBorder ?? this.selectionBadgeBorder,
+    cropMask: cropMask ?? this.cropMask,
+    cropGridLine: cropGridLine ?? this.cropGridLine,
+    cropWindowBorder: cropWindowBorder ?? this.cropWindowBorder,
+    chipSelectedFill: chipSelectedFill ?? this.chipSelectedFill,
+    chipUnselectedFill: chipUnselectedFill ?? this.chipUnselectedFill,
+    chipSelectedText: chipSelectedText ?? this.chipSelectedText,
+    chipUnselectedText: chipUnselectedText ?? this.chipUnselectedText,
+    chipRadius: chipRadius ?? this.chipRadius,
+    disabledOverlay: disabledOverlay ?? this.disabledOverlay,
+    danger: danger ?? this.danger,
+    progressIndicator: progressIndicator ?? this.progressIndicator,
+    titleStyle: titleStyle ?? this.titleStyle,
+    labelStyle: labelStyle ?? this.labelStyle,
+    badgeStyle: badgeStyle ?? this.badgeStyle,
+    cellRadius: cellRadius ?? this.cellRadius,
+    sheetRadius: sheetRadius ?? this.sheetRadius,
+  );
 
   @override
   AssetPickerTheme lerp(ThemeExtension<AssetPickerTheme>? other, double t) {
@@ -181,26 +180,44 @@ final class AssetPickerTheme extends ThemeExtension<AssetPickerTheme> {
       surface: Color.lerp(surface, other.surface, t),
       onSurface: Color.lerp(onSurface, other.onSurface, t),
       onSurfaceMuted: Color.lerp(onSurfaceMuted, other.onSurfaceMuted, t),
-      selectionBadgeFill:
-          Color.lerp(selectionBadgeFill, other.selectionBadgeFill, t),
-      selectionBadgeText:
-          Color.lerp(selectionBadgeText, other.selectionBadgeText, t),
-      selectionBadgeBorder:
-          Color.lerp(selectionBadgeBorder, other.selectionBadgeBorder, t),
+      selectionBadgeFill: Color.lerp(
+        selectionBadgeFill,
+        other.selectionBadgeFill,
+        t,
+      ),
+      selectionBadgeText: Color.lerp(
+        selectionBadgeText,
+        other.selectionBadgeText,
+        t,
+      ),
+      selectionBadgeBorder: Color.lerp(
+        selectionBadgeBorder,
+        other.selectionBadgeBorder,
+        t,
+      ),
       cropMask: Color.lerp(cropMask, other.cropMask, t),
       cropGridLine: Color.lerp(cropGridLine, other.cropGridLine, t),
       cropWindowBorder: Color.lerp(cropWindowBorder, other.cropWindowBorder, t),
       chipSelectedFill: Color.lerp(chipSelectedFill, other.chipSelectedFill, t),
-      chipUnselectedFill:
-          Color.lerp(chipUnselectedFill, other.chipUnselectedFill, t),
+      chipUnselectedFill: Color.lerp(
+        chipUnselectedFill,
+        other.chipUnselectedFill,
+        t,
+      ),
       chipSelectedText: Color.lerp(chipSelectedText, other.chipSelectedText, t),
-      chipUnselectedText:
-          Color.lerp(chipUnselectedText, other.chipUnselectedText, t),
+      chipUnselectedText: Color.lerp(
+        chipUnselectedText,
+        other.chipUnselectedText,
+        t,
+      ),
       chipRadius: lerpDouble(chipRadius, other.chipRadius, t),
       disabledOverlay: Color.lerp(disabledOverlay, other.disabledOverlay, t),
       danger: Color.lerp(danger, other.danger, t),
-      progressIndicator:
-          Color.lerp(progressIndicator, other.progressIndicator, t),
+      progressIndicator: Color.lerp(
+        progressIndicator,
+        other.progressIndicator,
+        t,
+      ),
       titleStyle: TextStyle.lerp(titleStyle, other.titleStyle, t),
       labelStyle: TextStyle.lerp(labelStyle, other.labelStyle, t),
       badgeStyle: TextStyle.lerp(badgeStyle, other.badgeStyle, t),
@@ -235,16 +252,26 @@ final class AssetPickerTheme extends ThemeExtension<AssetPickerTheme> {
     return ResolvedAssetPickerTheme(
       background: pick((AssetPickerTheme t) => t.background, colors.surface),
       surface: pick(
-          (AssetPickerTheme t) => t.surface, colors.surfaceContainerHighest),
+        (AssetPickerTheme t) => t.surface,
+        colors.surfaceContainerHighest,
+      ),
       onSurface: pick((AssetPickerTheme t) => t.onSurface, colors.onSurface),
       onSurfaceMuted: pick(
-          (AssetPickerTheme t) => t.onSurfaceMuted, colors.onSurfaceVariant),
-      selectionBadgeFill:
-          pick((AssetPickerTheme t) => t.selectionBadgeFill, colors.primary),
-      selectionBadgeText:
-          pick((AssetPickerTheme t) => t.selectionBadgeText, colors.onPrimary),
+        (AssetPickerTheme t) => t.onSurfaceMuted,
+        colors.onSurfaceVariant,
+      ),
+      selectionBadgeFill: pick(
+        (AssetPickerTheme t) => t.selectionBadgeFill,
+        colors.primary,
+      ),
+      selectionBadgeText: pick(
+        (AssetPickerTheme t) => t.selectionBadgeText,
+        colors.onPrimary,
+      ),
       selectionBadgeBorder: pick(
-          (AssetPickerTheme t) => t.selectionBadgeBorder, colors.onPrimary),
+        (AssetPickerTheme t) => t.selectionBadgeBorder,
+        colors.onPrimary,
+      ),
       cropMask: pick(
         (AssetPickerTheme t) => t.cropMask,
         AssetPickerMediaColors.scrim.withValues(alpha: 0.72),
@@ -257,28 +284,37 @@ final class AssetPickerTheme extends ThemeExtension<AssetPickerTheme> {
         (AssetPickerTheme t) => t.cropWindowBorder,
         AssetPickerMediaColors.onMedia.withValues(alpha: 0.9),
       ),
-      chipSelectedFill:
-          pick((AssetPickerTheme t) => t.chipSelectedFill, colors.primary),
+      chipSelectedFill: pick(
+        (AssetPickerTheme t) => t.chipSelectedFill,
+        colors.primary,
+      ),
       chipUnselectedFill: pick(
         (AssetPickerTheme t) => t.chipUnselectedFill,
         colors.surfaceContainerHighest,
       ),
-      chipSelectedText:
-          pick((AssetPickerTheme t) => t.chipSelectedText, colors.onPrimary),
+      chipSelectedText: pick(
+        (AssetPickerTheme t) => t.chipSelectedText,
+        colors.onPrimary,
+      ),
       chipUnselectedText: pick(
         (AssetPickerTheme t) => t.chipUnselectedText,
         colors.onSurfaceVariant,
       ),
-      chipRadius:
-          pick((AssetPickerTheme t) => t.chipRadius, AssetPickerRadii.chip),
+      chipRadius: pick(
+        (AssetPickerTheme t) => t.chipRadius,
+        AssetPickerRadii.chip,
+      ),
       disabledOverlay: pick(
         (AssetPickerTheme t) => t.disabledOverlay,
-        colors.scrim
-            .withValues(alpha: PickerChromeSizes.disabledOverlayOpacity),
+        colors.scrim.withValues(
+          alpha: PickerChromeSizes.disabledOverlayOpacity,
+        ),
       ),
       danger: pick((AssetPickerTheme t) => t.danger, colors.error),
-      progressIndicator:
-          pick((AssetPickerTheme t) => t.progressIndicator, colors.primary),
+      progressIndicator: pick(
+        (AssetPickerTheme t) => t.progressIndicator,
+        colors.primary,
+      ),
       titleStyle: pick(
         (AssetPickerTheme t) => t.titleStyle,
         text.titleMedium ?? AssetPickerFallbackTextStyles.title,
@@ -292,9 +328,13 @@ final class AssetPickerTheme extends ThemeExtension<AssetPickerTheme> {
         text.labelSmall ?? AssetPickerFallbackTextStyles.badge,
       ),
       cellRadius: pick(
-          (AssetPickerTheme t) => t.cellRadius, PickerChromeSizes.cellRadius),
+        (AssetPickerTheme t) => t.cellRadius,
+        PickerChromeSizes.cellRadius,
+      ),
       sheetRadius: pick(
-          (AssetPickerTheme t) => t.sheetRadius, PickerChromeSizes.sheetRadius),
+        (AssetPickerTheme t) => t.sheetRadius,
+        PickerChromeSizes.sheetRadius,
+      ),
     );
   }
 }

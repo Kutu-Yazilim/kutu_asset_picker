@@ -31,44 +31,70 @@ void main() {
 
   group('trimWithStart', () {
     test('moves the in point and leaves the out point alone', () {
-      const current =
-          DurationRange(start: Duration.zero, end: Duration(seconds: 8));
+      const current = DurationRange(
+        start: Duration.zero,
+        end: Duration(seconds: 8),
+      );
 
-      final next =
-          trimWithStart(current, const Duration(seconds: 3), total, null);
+      final next = trimWithStart(
+        current,
+        const Duration(seconds: 3),
+        total,
+        null,
+      );
 
       expect(next.start, const Duration(seconds: 3));
       expect(next.end, const Duration(seconds: 8));
     });
 
     test('refuses to cross the out point, leaving the minimum window', () {
-      const current =
-          DurationRange(start: Duration.zero, end: Duration(seconds: 8));
+      const current = DurationRange(
+        start: Duration.zero,
+        end: Duration(seconds: 8),
+      );
 
-      final next =
-          trimWithStart(current, const Duration(seconds: 20), total, null);
+      final next = trimWithStart(
+        current,
+        const Duration(seconds: 20),
+        total,
+        null,
+      );
 
-      expect(next.start,
-          const Duration(seconds: 8) - VideoCropConstants.minTrimDuration);
+      expect(
+        next.start,
+        const Duration(seconds: 8) - VideoCropConstants.minTrimDuration,
+      );
       expect(next.duration, VideoCropConstants.minTrimDuration);
     });
 
     test('never goes negative', () {
-      const current =
-          DurationRange(start: Duration(seconds: 5), end: Duration(seconds: 8));
+      const current = DurationRange(
+        start: Duration(seconds: 5),
+        end: Duration(seconds: 8),
+      );
 
-      final next =
-          trimWithStart(current, const Duration(seconds: -4), total, null);
+      final next = trimWithStart(
+        current,
+        const Duration(seconds: -4),
+        total,
+        null,
+      );
 
       expect(next.start, Duration.zero);
     });
 
     test('drags the out point along when widening past the cap', () {
       const current = DurationRange(
-          start: Duration(seconds: 15), end: Duration(seconds: 25));
+        start: Duration(seconds: 15),
+        end: Duration(seconds: 25),
+      );
 
-      final next =
-          trimWithStart(current, const Duration(seconds: 5), total, cap);
+      final next = trimWithStart(
+        current,
+        const Duration(seconds: 5),
+        total,
+        cap,
+      );
 
       expect(next.start, const Duration(seconds: 5));
       expect(next.end, const Duration(seconds: 15));
@@ -78,44 +104,70 @@ void main() {
 
   group('trimWithEnd', () {
     test('moves the out point and leaves the in point alone', () {
-      const current =
-          DurationRange(start: Duration(seconds: 2), end: Duration(seconds: 8));
+      const current = DurationRange(
+        start: Duration(seconds: 2),
+        end: Duration(seconds: 8),
+      );
 
-      final next =
-          trimWithEnd(current, const Duration(seconds: 12), total, null);
+      final next = trimWithEnd(
+        current,
+        const Duration(seconds: 12),
+        total,
+        null,
+      );
 
       expect(next.start, const Duration(seconds: 2));
       expect(next.end, const Duration(seconds: 12));
     });
 
     test('clamps to the end of the clip', () {
-      const current =
-          DurationRange(start: Duration(seconds: 2), end: Duration(seconds: 8));
+      const current = DurationRange(
+        start: Duration(seconds: 2),
+        end: Duration(seconds: 8),
+      );
 
-      final next =
-          trimWithEnd(current, const Duration(seconds: 90), total, null);
+      final next = trimWithEnd(
+        current,
+        const Duration(seconds: 90),
+        total,
+        null,
+      );
 
       expect(next.end, total);
     });
 
     test('refuses to cross the in point, leaving the minimum window', () {
-      const current =
-          DurationRange(start: Duration(seconds: 6), end: Duration(seconds: 8));
+      const current = DurationRange(
+        start: Duration(seconds: 6),
+        end: Duration(seconds: 8),
+      );
 
-      final next =
-          trimWithEnd(current, const Duration(seconds: 1), total, null);
+      final next = trimWithEnd(
+        current,
+        const Duration(seconds: 1),
+        total,
+        null,
+      );
 
-      expect(next.end,
-          const Duration(seconds: 6) + VideoCropConstants.minTrimDuration);
+      expect(
+        next.end,
+        const Duration(seconds: 6) + VideoCropConstants.minTrimDuration,
+      );
       expect(next.duration, VideoCropConstants.minTrimDuration);
     });
 
     test('drags the in point along when widening past the cap', () {
       const current = DurationRange(
-          start: Duration(seconds: 2), end: Duration(seconds: 11));
+        start: Duration(seconds: 2),
+        end: Duration(seconds: 11),
+      );
 
-      final next =
-          trimWithEnd(current, const Duration(seconds: 20), total, cap);
+      final next = trimWithEnd(
+        current,
+        const Duration(seconds: 20),
+        total,
+        cap,
+      );
 
       expect(next.end, const Duration(seconds: 20));
       expect(next.start, const Duration(seconds: 10));
@@ -124,12 +176,16 @@ void main() {
   });
 
   group('clampCoverAt', () {
-    const trim =
-        DurationRange(start: Duration(seconds: 4), end: Duration(seconds: 9));
+    const trim = DurationRange(
+      start: Duration(seconds: 4),
+      end: Duration(seconds: 9),
+    );
 
     test('passes an in-range time through', () {
-      expect(clampCoverAt(const Duration(seconds: 6), trim),
-          const Duration(seconds: 6));
+      expect(
+        clampCoverAt(const Duration(seconds: 6), trim),
+        const Duration(seconds: 6),
+      );
     });
 
     test('pulls an earlier time up to the in point', () {
@@ -137,8 +193,10 @@ void main() {
     });
 
     test('pushes a later time down to the out point', () {
-      expect(clampCoverAt(const Duration(seconds: 25), trim),
-          const Duration(seconds: 9));
+      expect(
+        clampCoverAt(const Duration(seconds: 25), trim),
+        const Duration(seconds: 9),
+      );
     });
   });
 

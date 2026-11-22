@@ -15,24 +15,27 @@ final videoPreviewSourceProvider = VideoPreviewSourceFamily._();
 
 /// Video preview source.
 
-final class VideoPreviewSourceProvider extends $FunctionalProvider<
-        AsyncValue<VideoPreviewSource>,
-        VideoPreviewSource,
-        FutureOr<VideoPreviewSource>>
+final class VideoPreviewSourceProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<VideoPreviewSource>,
+          VideoPreviewSource,
+          FutureOr<VideoPreviewSource>
+        >
     with
         $FutureModifier<VideoPreviewSource>,
         $FutureProvider<VideoPreviewSource> {
   /// Video preview source.
-  VideoPreviewSourceProvider._(
-      {required VideoPreviewSourceFamily super.from,
-      required String super.argument})
-      : super(
-          retry: _noRetry,
-          name: r'videoPreviewSourceProvider',
-          isAutoDispose: true,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+  VideoPreviewSourceProvider._({
+    required VideoPreviewSourceFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: _noRetry,
+         name: r'videoPreviewSourceProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$videoPreviewSourceHash();
@@ -47,16 +50,13 @@ final class VideoPreviewSourceProvider extends $FunctionalProvider<
   @$internal
   @override
   $FutureProviderElement<VideoPreviewSource> $createElement(
-          $ProviderPointer pointer) =>
-      $FutureProviderElement(pointer);
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
 
   @override
   FutureOr<VideoPreviewSource> create(Ref ref) {
     final argument = this.argument as String;
-    return videoPreviewSource(
-      ref,
-      argument,
-    );
+    return videoPreviewSource(ref, argument);
   }
 
   @override
@@ -78,19 +78,17 @@ String _$videoPreviewSourceHash() =>
 final class VideoPreviewSourceFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<VideoPreviewSource>, String> {
   VideoPreviewSourceFamily._()
-      : super(
-          retry: _noRetry,
-          name: r'videoPreviewSourceProvider',
-          dependencies: null,
-          $allTransitiveDependencies: null,
-          isAutoDispose: true,
-        );
+    : super(
+        retry: _noRetry,
+        name: r'videoPreviewSourceProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
 
   /// Video preview source.
 
-  VideoPreviewSourceProvider call(
-    String assetId,
-  ) =>
+  VideoPreviewSourceProvider call(String assetId) =>
       VideoPreviewSourceProvider._(argument: assetId, from: this);
 
   @override

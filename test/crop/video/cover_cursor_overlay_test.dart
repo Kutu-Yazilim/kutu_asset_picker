@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 import 'package:kutu_asset_picker/src/crop/video/cover_cursor_overlay.dart';
@@ -22,23 +22,22 @@ void main() {
   late FakePlaybackTarget playbackTarget;
 
   Future<dynamic> pumpCursor(WidgetTester tester) => pumpPickerWidget(
-        tester,
-        const SizedBox(
-          width: trackWidth,
-          height: VideoCropConstants.filmstripHeight,
-          child: CoverCursorOverlay(
-            assetId: assetId,
-            total: total,
-            trackWidth: trackWidth,
-          ),
-        ),
-        config: const AssetPickerConfig(),
-        overrides: [
-          videoSeekTargetProvider(assetId).overrideWithValue(seekTarget),
-          videoPlaybackTargetProvider(assetId)
-              .overrideWithValue(playbackTarget),
-        ],
-      );
+    tester,
+    const SizedBox(
+      width: trackWidth,
+      height: VideoCropConstants.filmstripHeight,
+      child: CoverCursorOverlay(
+        assetId: assetId,
+        total: total,
+        trackWidth: trackWidth,
+      ),
+    ),
+    config: const AssetPickerConfig(),
+    overrides: [
+      videoSeekTargetProvider(assetId).overrideWithValue(seekTarget),
+      videoPlaybackTargetProvider(assetId).overrideWithValue(playbackTarget),
+    ],
+  );
 
   setUp(() {
     seekTarget = FakeSeekTarget();
@@ -89,23 +88,26 @@ void main() {
     );
   });
 
-  testWidgets('seeks the player so the author sees the frame they are picking',
-      (tester) async {
-    await pumpCursor(tester);
+  testWidgets(
+    'seeks the player so the author sees the frame they are picking',
+    (tester) async {
+      await pumpCursor(tester);
 
-    await tester.drag(
-      find.byKey(CoverCursorOverlay.cursorKey),
-      const Offset(trackWidth / 4, 0),
-    );
-    await tester.pump();
-    await tester.pumpAndSettle();
+      await tester.drag(
+        find.byKey(CoverCursorOverlay.cursorKey),
+        const Offset(trackWidth / 4, 0),
+      );
+      await tester.pump();
+      await tester.pumpAndSettle();
 
-    expect(seekTarget.seeks, isNotEmpty);
-    expect(seekTarget.seeks.last, const Duration(seconds: 10));
-  });
+      expect(seekTarget.seeks, isNotEmpty);
+      expect(seekTarget.seeks.last, const Duration(seconds: 10));
+    },
+  );
 
-  testWidgets('FOLLOWS THE PLAYHEAD WHILE PLAYING, AND A PAUSE COMMITS IT',
-      (tester) async {
+  testWidgets('FOLLOWS THE PLAYHEAD WHILE PLAYING, AND A PAUSE COMMITS IT', (
+    tester,
+  ) async {
     // In cover mode the cursor is the frame being chosen, so while the clip
     // plays the cursor rides the playhead and pausing keeps whatever frame
     // it stopped on — the author watches for the moment instead of guessing
@@ -121,8 +123,9 @@ void main() {
     await tester.pump(VideoCropConstants.playbackPollInterval);
 
     final Rect track = tester.getRect(find.byType(CoverCursorOverlay));
-    final Rect cursor =
-        tester.getRect(find.byKey(CoverCursorOverlay.cursorKey));
+    final Rect cursor = tester.getRect(
+      find.byKey(CoverCursorOverlay.cursorKey),
+    );
     expect(cursor.center.dx, closeTo(track.left + trackWidth / 2, 1e-6));
     expect(
       container.read(videoTrimControllerProvider(assetId, total)).coverAt,
@@ -139,8 +142,9 @@ void main() {
     );
   });
 
-  testWidgets('grabbing the cursor mid-playback pauses where it was',
-      (tester) async {
+  testWidgets('grabbing the cursor mid-playback pauses where it was', (
+    tester,
+  ) async {
     final container = await pumpCursor(tester);
     final playback = videoPlaybackControllerProvider(assetId, total);
     container

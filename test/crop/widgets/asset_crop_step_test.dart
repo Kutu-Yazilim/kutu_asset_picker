@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/src/config/asset_picker_config.dart';
@@ -24,6 +24,7 @@ import 'package:kutu_asset_picker/src/text/asset_picker_text_en.dart';
 import '../../support/recording_media_transform.dart';
 import '../../support/stub_asset_source.dart';
 import '../../support/tiny_png.dart';
+
 import 'package:kutu_asset_picker/src/crop/widgets/crop_step_host.dart';
 import 'package:kutu_asset_picker/src/config/picker_enums.dart';
 import 'package:kutu_asset_picker/src/config/picker_tuning.dart';
@@ -31,12 +32,12 @@ import 'package:kutu_asset_picker/src/config/picker_tuning.dart';
 late Directory workDir;
 
 PickerAsset asset(String id) => PickerAsset(
-      id: id,
-      type: PickerMediaType.image,
-      width: 1000,
-      height: 500,
-      createdAt: DateTime.utc(2026, 8, 4),
-    );
+  id: id,
+  type: PickerMediaType.image,
+  width: 1000,
+  height: 500,
+  createdAt: DateTime.utc(2026, 8, 4),
+);
 
 class _FixedAssetPage extends AssetPage {
   _FixedAssetPage(this.assets);
@@ -148,14 +149,14 @@ void main() {
   ) async {
     final container = await pumpStep(tester, ids: ['a']);
 
-    final square =
-        tester.widget<CropViewport>(find.byType(CropViewport)).window;
+    final square = tester
+        .widget<CropViewport>(find.byType(CropViewport))
+        .window;
     expect(square.width, closeTo(square.height, 1e-6));
 
-    container.read(cropStatesProvider.notifier).setAspect(
-          'a',
-          CropAspect.landscape169,
-        );
+    container
+        .read(cropStatesProvider.notifier)
+        .setAspect('a', CropAspect.landscape169);
     await tester.pump();
 
     final wide = tester.widget<CropViewport>(find.byType(CropViewport)).window;
@@ -187,9 +188,11 @@ void main() {
 
     // The queue alternates the transform's fake-clock yield ticks with real
     // file I/O (`out.length()`), so it needs both clocks turned, a few times.
-    for (var round = 0;
-        round < 8 && container.read(exportControllerProvider) is ExportRunning;
-        round += 1) {
+    for (
+      var round = 0;
+      round < 8 && container.read(exportControllerProvider) is ExportRunning;
+      round += 1
+    ) {
       await tester.pumpAndSettle();
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 20)),

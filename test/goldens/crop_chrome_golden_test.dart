@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/src/config/asset_picker_config.dart';
@@ -20,12 +20,12 @@ const Size kWindow = Size(240, 135);
 const Key viewportGoldenKey = Key('crop viewport golden');
 
 PickerAsset asset(String id) => PickerAsset(
-      id: id,
-      type: PickerMediaType.image,
-      width: 1000,
-      height: 1000,
-      createdAt: DateTime.utc(2026, 8, 4),
-    );
+  id: id,
+  type: PickerMediaType.image,
+  width: 1000,
+  height: 1000,
+  createdAt: DateTime.utc(2026, 8, 4),
+);
 
 class _FixedAssetPage extends AssetPage {
   _FixedAssetPage(this.assets);
@@ -50,32 +50,30 @@ class _FixedSelection extends Selection {
 }
 
 ThemeData themeFor(Brightness brightness) => ThemeData(
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xFF2E7D32),
-        brightness: brightness,
-      ),
-    );
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: const Color(0xFF2E7D32),
+    brightness: brightness,
+  ),
+);
 
 /// A neutral backdrop, so the mask's alpha is visible in the golden instead of
 /// dissolving into whatever the theme's background happens to be.
 Widget stage(Brightness brightness, Widget child) => MaterialApp(
-      theme: themeFor(brightness),
-      debugShowCheckedModeBanner: false,
-      home: Center(
-        child: SizedBox.fromSize(
-          size: kStage,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              const Positioned.fill(
-                child: ColoredBox(color: Color(0xFF7F7F7F)),
-              ),
-              child,
-            ],
-          ),
-        ),
+  theme: themeFor(brightness),
+  debugShowCheckedModeBanner: false,
+  home: Center(
+    child: SizedBox.fromSize(
+      size: kStage,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          const Positioned.fill(child: ColoredBox(color: Color(0xFF7F7F7F))),
+          child,
+        ],
       ),
-    );
+    ),
+  ),
+);
 
 void main() {
   for (final brightness in Brightness.values) {
@@ -127,10 +125,7 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: stage(
-            brightness,
-            const CropThirdsOverlay(window: kWindow),
-          ),
+          child: stage(brightness, const CropThirdsOverlay(window: kWindow)),
         ),
       );
       // The fade is an AnimatedOpacity, so settle before capturing or the

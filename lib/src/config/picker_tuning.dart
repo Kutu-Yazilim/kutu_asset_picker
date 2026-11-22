@@ -55,8 +55,10 @@ abstract final class PickerChromeSizes {
   static const double durationChipRadius = 4;
 
   /// The duration chip padding.
-  static const EdgeInsets durationChipPadding =
-      EdgeInsets.symmetric(horizontal: 4, vertical: 1);
+  static const EdgeInsets durationChipPadding = EdgeInsets.symmetric(
+    horizontal: 4,
+    vertical: 1,
+  );
 
   /// The duration chip inset.
   static const double durationChipInset = 4;
@@ -77,8 +79,10 @@ abstract final class PickerChromeSizes {
   static const double selectedStripSpacing = 8;
 
   /// The selected strip padding.
-  static const EdgeInsets selectedStripPadding =
-      EdgeInsets.symmetric(horizontal: 12, vertical: 6);
+  static const EdgeInsets selectedStripPadding = EdgeInsets.symmetric(
+    horizontal: 12,
+    vertical: 6,
+  );
 
   /// The footer padding.
   static const EdgeInsets footerPadding = EdgeInsets.all(12);
@@ -93,8 +97,10 @@ abstract final class PickerChromeSizes {
   static const double stateIconSize = 40;
 
   /// The limited bar padding.
-  static const EdgeInsets limitedBarPadding =
-      EdgeInsets.symmetric(horizontal: 12, vertical: 8);
+  static const EdgeInsets limitedBarPadding = EdgeInsets.symmetric(
+    horizontal: 12,
+    vertical: 8,
+  );
 
   /// The sheet initial extent.
   static const double sheetInitialExtent = 0.7;

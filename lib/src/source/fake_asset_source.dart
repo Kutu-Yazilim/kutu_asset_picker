@@ -66,12 +66,12 @@ final class FakeAssetSource implements AssetSource {
     List<PickerAlbum> albumList = const <PickerAlbum>[],
     Map<String, List<PickerAsset>> assetsByAlbum =
         const <String, List<PickerAsset>>{},
-  })  : albumList = List<PickerAlbum>.of(albumList),
-        assetsByAlbum = <String, List<PickerAsset>>{
-          for (final MapEntry<String, List<PickerAsset>> e
-              in assetsByAlbum.entries)
-            e.key: List<PickerAsset>.of(e.value),
-        };
+  }) : albumList = List<PickerAlbum>.of(albumList),
+       assetsByAlbum = <String, List<PickerAsset>>{
+         for (final MapEntry<String, List<PickerAsset>> e
+             in assetsByAlbum.entries)
+           e.key: List<PickerAsset>.of(e.value),
+       };
 
   /// What [requestPermission] returns.
   PickerPermission permission;
@@ -189,8 +189,7 @@ final class FakeAssetSource implements AssetSource {
     String id,
     ThumbSize size, {
     int quality = 85,
-  }) async =>
-      thumbnailBytes;
+  }) async => thumbnailBytes;
 
   @override
   Future<File?> file(
@@ -251,7 +250,8 @@ final class FakeAssetSource implements AssetSource {
     prefetchQueries.add(FakePrefetchQuery(List<String>.of(ids), size, quality));
     if (prefetchThrows) {
       throw StateError(
-          'PhotoCachingManager is experimental and just proved it.');
+        'PhotoCachingManager is experimental and just proved it.',
+      );
     }
   }
 

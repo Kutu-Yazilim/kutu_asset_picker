@@ -14,8 +14,11 @@ import 'crop_viewport.dart';
 /// the chrome all still belong to `CropViewport` and `CropStage`.
 class ImageCropSurface extends ConsumerWidget {
   /// Creates a [ImageCropSurface].
-  const ImageCropSurface(
-      {super.key, required this.asset, required this.window});
+  const ImageCropSurface({
+    super.key,
+    required this.asset,
+    required this.window,
+  });
 
   /// The asset.
   final PickerAsset asset;
@@ -27,9 +30,9 @@ class ImageCropSurface extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => CropViewport(
-        assetId: asset.id,
-        imageSize: pickerAssetSize(asset),
-        window: window,
-        child: CropAssetImage(asset: asset),
-      );
+    assetId: asset.id,
+    imageSize: pickerAssetSize(asset),
+    window: window,
+    child: CropAssetImage(asset: asset),
+  );
 }

@@ -18,15 +18,15 @@ final class AssetPickerAlbumsProvider
     extends $AsyncNotifierProvider<AssetPickerAlbums, List<PickerAlbum>> {
   /// The album list for the configured media types.
   AssetPickerAlbumsProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'assetPickerAlbumsProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'assetPickerAlbumsProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$assetPickerAlbumsHash();
@@ -47,11 +47,14 @@ abstract class _$AssetPickerAlbums extends $AsyncNotifier<List<PickerAlbum>> {
   WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<List<PickerAlbum>>, List<PickerAlbum>>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<AsyncValue<List<PickerAlbum>>, List<PickerAlbum>>,
-        AsyncValue<List<PickerAlbum>>,
-        Object?,
-        Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<List<PickerAlbum>>, List<PickerAlbum>>,
+              AsyncValue<List<PickerAlbum>>,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }
@@ -66,15 +69,15 @@ final class CurrentAlbumProvider
     extends $NotifierProvider<CurrentAlbum, PickerAlbum?> {
   /// Which album the grid is showing.
   CurrentAlbumProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'currentAlbumProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'currentAlbumProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$currentAlbumHash();
@@ -102,11 +105,14 @@ abstract class _$CurrentAlbum extends $Notifier<PickerAlbum?> {
   @override
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<PickerAlbum?, PickerAlbum?>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<PickerAlbum?, PickerAlbum?>,
-        PickerAlbum?,
-        Object?,
-        Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<PickerAlbum?, PickerAlbum?>,
+              PickerAlbum?,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }

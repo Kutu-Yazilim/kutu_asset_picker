@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The theme after resolution: every field non-null.
 ///
@@ -105,30 +105,30 @@ final class ResolvedAssetPickerTheme {
   final double sheetRadius;
 
   List<Object> get _props => <Object>[
-        background,
-        surface,
-        onSurface,
-        onSurfaceMuted,
-        selectionBadgeFill,
-        selectionBadgeText,
-        selectionBadgeBorder,
-        cropMask,
-        cropGridLine,
-        cropWindowBorder,
-        chipSelectedFill,
-        chipUnselectedFill,
-        chipSelectedText,
-        chipUnselectedText,
-        disabledOverlay,
-        danger,
-        progressIndicator,
-        titleStyle,
-        labelStyle,
-        badgeStyle,
-        cellRadius,
-        chipRadius,
-        sheetRadius,
-      ];
+    background,
+    surface,
+    onSurface,
+    onSurfaceMuted,
+    selectionBadgeFill,
+    selectionBadgeText,
+    selectionBadgeBorder,
+    cropMask,
+    cropGridLine,
+    cropWindowBorder,
+    chipSelectedFill,
+    chipUnselectedFill,
+    chipSelectedText,
+    chipUnselectedText,
+    disabledOverlay,
+    danger,
+    progressIndicator,
+    titleStyle,
+    labelStyle,
+    badgeStyle,
+    cellRadius,
+    chipRadius,
+    sheetRadius,
+  ];
 
   @override
   bool operator ==(Object other) =>

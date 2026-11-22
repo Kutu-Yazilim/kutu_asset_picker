@@ -50,7 +50,8 @@ final class PhotoManagerAssetSource implements AssetSource {
     _notifying = true;
     PhotoManager.addChangeCallback(_onPlatformChange);
     unawaited(
-        PhotoManager.startChangeNotify().then((_) {}, onError: (Object _) {}));
+      PhotoManager.startChangeNotify().then((_) {}, onError: (Object _) {}),
+    );
   }
 
   void _onPlatformChange(MethodCall call) {
@@ -67,8 +68,10 @@ final class PhotoManagerAssetSource implements AssetSource {
     _disposed = true;
     if (_notifying) {
       PhotoManager.removeChangeCallback(_onPlatformChange);
-      await PhotoManager.stopChangeNotify()
-          .then((_) {}, onError: (Object _) {});
+      await PhotoManager.stopChangeNotify().then(
+        (_) {},
+        onError: (Object _) {},
+      );
     }
     await _changes.close();
   }
@@ -105,9 +108,11 @@ final class PhotoManagerAssetSource implements AssetSource {
 
     _paths
       ..clear()
-      ..addEntries(paths.map(
-        (AssetPathEntity p) => MapEntry<String, AssetPathEntity>(p.id, p),
-      ));
+      ..addEntries(
+        paths.map(
+          (AssetPathEntity p) => MapEntry<String, AssetPathEntity>(p.id, p),
+        ),
+      );
 
     return <PickerAlbum>[
       for (int i = 0; i < paths.length; i += 1)
@@ -134,8 +139,10 @@ final class PhotoManagerAssetSource implements AssetSource {
       );
     }
 
-    final List<AssetEntity> entities =
-        await path.getAssetListRange(start: offset, end: offset + count);
+    final List<AssetEntity> entities = await path.getAssetListRange(
+      start: offset,
+      end: offset + count,
+    );
 
     return <PickerAsset>[
       for (final AssetEntity e in entities)
@@ -188,8 +195,9 @@ final class PhotoManagerAssetSource implements AssetSource {
     // PMCancelToken is honoured on iOS/macOS only; the caller's
     // TransformCancelToken is the cross-platform signal and the caller races
     // it (see PickerCommit).
-    final PMCancelToken? platformToken =
-        (Platform.isIOS || Platform.isMacOS) ? PMCancelToken() : null;
+    final PMCancelToken? platformToken = (Platform.isIOS || Platform.isMacOS)
+        ? PMCancelToken()
+        : null;
     if (cancelToken != null && platformToken != null) {
       unawaited(
         Future<void>.microtask(() async {
@@ -238,10 +246,12 @@ final class PhotoManagerAssetSource implements AssetSource {
     // CoreLocation and makes the location-carrying overloads throw
     // (design §13), and the picker never needs the coordinate.
     final AssetEntity entity = switch (capture.kind) {
-      PickerMediaType.image =>
-        await PhotoManager.editor.saveImageWithPath(capture.file.path),
-      PickerMediaType.video =>
-        await PhotoManager.editor.saveVideo(capture.file),
+      PickerMediaType.image => await PhotoManager.editor.saveImageWithPath(
+        capture.file.path,
+      ),
+      PickerMediaType.video => await PhotoManager.editor.saveVideo(
+        capture.file,
+      ),
     };
     return pickerAssetFrom(entity);
   }

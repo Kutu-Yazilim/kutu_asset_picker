@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/picker_tuning.dart';
@@ -43,18 +43,16 @@ class AssetPickerSheet extends ConsumerWidget {
       minChildSize: PickerChromeSizes.sheetMinExtent,
       maxChildSize: PickerChromeSizes.sheetMaxExtent,
       builder: (BuildContext context, ScrollController controller) => ClipRRect(
-        borderRadius:
-            BorderRadius.vertical(top: Radius.circular(theme.sheetRadius)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(theme.sheetRadius),
+        ),
         child: ColoredBox(
           color: theme.background,
           child: Column(
             children: <Widget>[
               PickerAppBar(onCancel: onCancel),
               Expanded(
-                child: PickerBody(
-                  onNext: onNext,
-                  scrollController: controller,
-                ),
+                child: PickerBody(onNext: onNext, scrollController: controller),
               ),
             ],
           ),

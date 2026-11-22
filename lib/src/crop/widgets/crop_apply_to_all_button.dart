@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:kutu_asset_picker/src/config/crop_aspect.dart';
 import 'package:kutu_asset_picker/src/constants/asset_picker_sizes.dart';
@@ -29,8 +29,9 @@ class CropApplyToAllButton extends ConsumerWidget {
             ref.read(cropStatesProvider.notifier).applyAspectToAll(aspect),
         child: Container(
           height: AssetPickerSizes.chipHeight,
-          padding:
-              const EdgeInsets.symmetric(horizontal: AssetPickerSpacing.md),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AssetPickerSpacing.md,
+          ),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             border: Border.all(color: theme.onSurfaceMuted),

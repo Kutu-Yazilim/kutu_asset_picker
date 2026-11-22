@@ -13,30 +13,30 @@ void main() {
   late FakeAssetSource source;
 
   PickerAsset video(String id, Duration? galleryDuration) => PickerAsset(
-        id: id,
-        type: PickerMediaType.video,
-        width: 1080,
-        height: 1920,
-        createdAt: DateTime(2026, 8, 4),
-        duration: galleryDuration,
-      );
+    id: id,
+    type: PickerMediaType.video,
+    width: 1080,
+    height: 1920,
+    createdAt: DateTime(2026, 8, 4),
+    duration: galleryDuration,
+  );
 
   PickerAsset image(String id) => PickerAsset(
-        id: id,
-        type: PickerMediaType.image,
-        width: 4032,
-        height: 3024,
-        createdAt: DateTime(2026, 8, 4),
-      );
+    id: id,
+    type: PickerMediaType.image,
+    width: 4032,
+    height: 3024,
+    createdAt: DateTime(2026, 8, 4),
+  );
 
   VideoInfo fileInfo(Duration duration) => VideoInfo(
-        duration: duration,
-        codedWidth: 1920,
-        codedHeight: 1080,
-        rotationDegrees: 0,
-        isHdr: false,
-        hasAudio: true,
-      );
+    duration: duration,
+    codedWidth: 1920,
+    codedHeight: 1080,
+    rotationDegrees: 0,
+    isHdr: false,
+    hasAudio: true,
+  );
 
   FakeMediaTransform fakeWith(Duration fileDuration) {
     final fake = FakeMediaTransform(videoInfo: fileInfo(fileDuration));
@@ -78,32 +78,38 @@ void main() {
         .toggleAsset(video('a', const Duration(seconds: 12)));
 
     expect(
-        await container.read(slowMotionFlattenProvider.notifier).run(), isTrue);
+      await container.read(slowMotionFlattenProvider.notifier).run(),
+      isTrue,
+    );
     expect(transform.videoExports, isEmpty);
     expect(container.read(slowMotionFlattenProvider).files, isEmpty);
     expect(container.read(slowMotionFlattenProvider).running, isFalse);
   });
 
-  test('a slow-motion clip is rewritten, and the flattened source serves it',
-      () async {
-    final transform = fakeWith(const Duration(seconds: 3));
-    final container = containerWith(transform);
-    source.filesById['slow'] = onDisk('slow.mov');
-    container
-        .read(selectionProvider.notifier)
-        .toggleAsset(video('slow', const Duration(seconds: 12)));
+  test(
+    'a slow-motion clip is rewritten, and the flattened source serves it',
+    () async {
+      final transform = fakeWith(const Duration(seconds: 3));
+      final container = containerWith(transform);
+      source.filesById['slow'] = onDisk('slow.mov');
+      container
+          .read(selectionProvider.notifier)
+          .toggleAsset(video('slow', const Duration(seconds: 12)));
 
-    expect(
-        await container.read(slowMotionFlattenProvider.notifier).run(), isTrue);
+      expect(
+        await container.read(slowMotionFlattenProvider.notifier).run(),
+        isTrue,
+      );
 
-    final rewritten = container.read(slowMotionFlattenProvider).files['slow'];
-    expect(transform.videoExports, hasLength(1));
-    expect(rewritten, isNotNull);
-    expect(
-      (await container.read(flattenedAssetSourceProvider).file('slow'))!.path,
-      rewritten!.path,
-    );
-  });
+      final rewritten = container.read(slowMotionFlattenProvider).files['slow'];
+      expect(transform.videoExports, hasLength(1));
+      expect(rewritten, isNotNull);
+      expect(
+        (await container.read(flattenedAssetSourceProvider).file('slow'))!.path,
+        rewritten!.path,
+      );
+    },
+  );
 
   test('images and unknown-duration videos are never probed', () async {
     final transform = fakeWith(const Duration(seconds: 3));
@@ -115,7 +121,9 @@ void main() {
       ..toggleAsset(video('odd', null));
 
     expect(
-        await container.read(slowMotionFlattenProvider.notifier).run(), isTrue);
+      await container.read(slowMotionFlattenProvider.notifier).run(),
+      isTrue,
+    );
     expect(transform.probedPaths, isEmpty);
     expect(transform.videoExports, isEmpty);
   });
@@ -150,8 +158,10 @@ void main() {
         .read(selectionProvider.notifier)
         .toggleAsset(video('a', const Duration(seconds: 12)));
 
-    expect(await container.read(slowMotionFlattenProvider.notifier).run(),
-        isFalse);
+    expect(
+      await container.read(slowMotionFlattenProvider.notifier).run(),
+      isFalse,
+    );
     expect(container.read(slowMotionFlattenProvider).running, isFalse);
     expect(container.read(slowMotionFlattenProvider).files, isEmpty);
   });
@@ -162,16 +172,18 @@ void main() {
     final transform = fakeWith(const Duration(seconds: 3));
     final container = containerWith(transform);
     transform.onExportVideo = (report) async => throw const TransformException(
-          TransformFailure.encoderFailed,
-          'the flatten export failed',
-        );
+      TransformFailure.encoderFailed,
+      'the flatten export failed',
+    );
     source.filesById['a'] = onDisk('a.mov');
     container
         .read(selectionProvider.notifier)
         .toggleAsset(video('a', const Duration(seconds: 12)));
 
-    expect(await container.read(slowMotionFlattenProvider.notifier).run(),
-        isFalse);
+    expect(
+      await container.read(slowMotionFlattenProvider.notifier).run(),
+      isFalse,
+    );
     expect(container.read(slowMotionFlattenProvider).running, isFalse);
   });
 
@@ -184,9 +196,13 @@ void main() {
         .toggleAsset(video('slow', const Duration(seconds: 12)));
 
     expect(
-        await container.read(slowMotionFlattenProvider.notifier).run(), isTrue);
+      await container.read(slowMotionFlattenProvider.notifier).run(),
+      isTrue,
+    );
     expect(
-        await container.read(slowMotionFlattenProvider.notifier).run(), isTrue);
+      await container.read(slowMotionFlattenProvider.notifier).run(),
+      isTrue,
+    );
 
     expect(transform.videoExports, hasLength(1));
   });
@@ -199,8 +215,10 @@ void main() {
         .read(selectionProvider.notifier)
         .toggleAsset(video('a', const Duration(seconds: 12)));
 
-    expect(await container.read(slowMotionFlattenProvider.notifier).run(),
-        isFalse);
+    expect(
+      await container.read(slowMotionFlattenProvider.notifier).run(),
+      isFalse,
+    );
     expect(transform.videoExports, isEmpty);
   });
 }

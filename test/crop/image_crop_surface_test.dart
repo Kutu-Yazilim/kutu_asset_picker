@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
@@ -31,14 +31,17 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          home: Center(child: ImageCropSurface(asset: photo, window: window)),
+          home: Center(
+            child: ImageCropSurface(asset: photo, window: window),
+          ),
         ),
       ),
     );
   }
 
-  testWidgets('hands the window it was given straight to the viewport',
-      (tester) async {
+  testWidgets('hands the window it was given straight to the viewport', (
+    tester,
+  ) async {
     await pumpSurface(tester, const Size(300, 300));
 
     expect(
@@ -47,8 +50,9 @@ void main() {
     );
   });
 
-  testWidgets('gives the viewport the asset id and the asset pixel size',
-      (tester) async {
+  testWidgets('gives the viewport the asset id and the asset pixel size', (
+    tester,
+  ) async {
     await pumpSurface(tester, const Size(320, 180));
 
     final viewport = tester.widget<CropViewport>(find.byType(CropViewport));
@@ -56,8 +60,9 @@ void main() {
     expect(viewport.imageSize, const Size(1000, 500));
   });
 
-  testWidgets('puts the photo child under the viewport, unchanged',
-      (tester) async {
+  testWidgets('puts the photo child under the viewport, unchanged', (
+    tester,
+  ) async {
     await pumpSurface(tester, const Size(300, 300));
 
     expect(

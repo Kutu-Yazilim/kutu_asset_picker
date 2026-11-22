@@ -10,9 +10,13 @@ void main() {
 
   test('formats minutes without padding the leading field', () {
     expect(
-        formatPickerDuration(const Duration(minutes: 1, seconds: 23)), '1:23');
+      formatPickerDuration(const Duration(minutes: 1, seconds: 23)),
+      '1:23',
+    );
     expect(
-        formatPickerDuration(const Duration(minutes: 12, seconds: 5)), '12:05');
+      formatPickerDuration(const Duration(minutes: 12, seconds: 5)),
+      '12:05',
+    );
   });
 
   test('adds an hours field only past an hour', () {
@@ -20,8 +24,10 @@ void main() {
       formatPickerDuration(const Duration(hours: 1, minutes: 2, seconds: 3)),
       '1:02:03',
     );
-    expect(formatPickerDuration(const Duration(minutes: 59, seconds: 59)),
-        '59:59');
+    expect(
+      formatPickerDuration(const Duration(minutes: 59, seconds: 59)),
+      '59:59',
+    );
   });
 
   test('rounds sub-second remainders down rather than showing 0:00.9', () {

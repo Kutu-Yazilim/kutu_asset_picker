@@ -28,11 +28,15 @@ void main() {
   FlattenedAssetSource sourceWith(Map<String, File> flattened) =>
       FlattenedAssetSource(delegate: delegate, flattened: flattened);
 
-  test('a rewritten id serves the flattened file, not the gallery original',
-      () async {
-    expect((await sourceWith({'slow': rewritten}).file('slow'))!.path,
-        rewritten.path);
-  });
+  test(
+    'a rewritten id serves the flattened file, not the gallery original',
+    () async {
+      expect(
+        (await sourceWith({'slow': rewritten}).file('slow'))!.path,
+        rewritten.path,
+      );
+    },
+  );
 
   test('an untouched id falls straight through to the delegate', () async {
     delegate.filesById['plain'] = File('${tempDir.path}/plain.mp4')
@@ -44,14 +48,16 @@ void main() {
     );
   });
 
-  test('a rewritten file reports complete rather than stalling at zero',
-      () async {
-    final seen = <double>[];
+  test(
+    'a rewritten file reports complete rather than stalling at zero',
+    () async {
+      final seen = <double>[];
 
-    await sourceWith({'slow': rewritten}).file('slow', onProgress: seen.add);
+      await sourceWith({'slow': rewritten}).file('slow', onProgress: seen.add);
 
-    expect(seen, [1]);
-  });
+      expect(seen, [1]);
+    },
+  );
 
   test('a rewritten id is locally available by definition', () async {
     // It is a file this process just wrote. Asking the gallery whether its
@@ -68,21 +74,25 @@ void main() {
     );
   });
 
-  test('everything that is not a file lookup is the delegate, untouched',
-      () async {
-    final source = sourceWith({'slow': rewritten});
+  test(
+    'everything that is not a file lookup is the delegate, untouched',
+    () async {
+      final source = sourceWith({'slow': rewritten});
 
-    expect(
-      await source.requestPermission(const {PickerMediaType.image}),
-      PickerPermission.full,
-    );
-    expect(
-        (await source.albums(const {PickerMediaType.video})).single.id, 'all');
-    expect(delegate.permissionRequests.single, const {PickerMediaType.image});
+      expect(
+        await source.requestPermission(const {PickerMediaType.image}),
+        PickerPermission.full,
+      );
+      expect(
+        (await source.albums(const {PickerMediaType.video})).single.id,
+        'all',
+      );
+      expect(delegate.permissionRequests.single, const {PickerMediaType.image});
 
-    await source.manageLimitedSelection(const {PickerMediaType.video});
-    expect(delegate.manageLimitedSelectionCalls, 1);
-  });
+      await source.manageLimitedSelection(const {PickerMediaType.video});
+      expect(delegate.manageLimitedSelectionCalls, 1);
+    },
+  );
 
   test('library-change events pass through', () async {
     final source = sourceWith({'slow': rewritten});

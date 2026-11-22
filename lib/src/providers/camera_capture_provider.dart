@@ -36,8 +36,9 @@ class CameraCapture extends _$CameraCapture {
     if (state == CameraCaptureStatus.capturing) {
       return;
     }
-    final PickerCameraDelegate? delegate =
-        ref.read(pickerCameraDelegateProvider);
+    final PickerCameraDelegate? delegate = ref.read(
+      pickerCameraDelegateProvider,
+    );
     if (delegate == null) {
       return;
     }
@@ -45,8 +46,9 @@ class CameraCapture extends _$CameraCapture {
     state = CameraCaptureStatus.capturing;
     PickerAsset? saved;
     try {
-      final CapturedMedia? shot = await delegate
-          .capture(ref.read(assetPickerConfigProvider).mediaTypes);
+      final CapturedMedia? shot = await delegate.capture(
+        ref.read(assetPickerConfigProvider).mediaTypes,
+      );
       if (shot == null) {
         // Backed out. Not a failure, so the tile shows nothing.
         state = CameraCaptureStatus.idle;

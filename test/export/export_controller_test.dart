@@ -21,12 +21,12 @@ import '../support/stub_asset_source.dart';
 late Directory workDir;
 
 PickerAsset image(String id) => PickerAsset(
-      id: id,
-      type: PickerMediaType.image,
-      width: 1000,
-      height: 1000,
-      createdAt: DateTime.utc(2026, 8, 4),
-    );
+  id: id,
+  type: PickerMediaType.image,
+  width: 1000,
+  height: 1000,
+  createdAt: DateTime.utc(2026, 8, 4),
+);
 
 class _FixedAssetPage extends AssetPage {
   _FixedAssetPage(this.assets);
@@ -98,8 +98,9 @@ void main() {
     final seen = <ExportProgress>[];
     container.listen(exportControllerProvider, (_, next) => seen.add(next));
 
-    final result =
-        await container.read(exportControllerProvider.notifier).run();
+    final result = await container
+        .read(exportControllerProvider.notifier)
+        .run();
 
     expect(result.assets, hasLength(2));
     expect(seen.whereType<ExportRunning>(), isNotEmpty);
@@ -110,7 +111,9 @@ void main() {
 
   test('honours each asset own crop state', () async {
     final container = await harness(ids: ['a', 'b']);
-    container.read(cropStatesProvider.notifier).update(
+    container
+        .read(cropStatesProvider.notifier)
+        .update(
           'a',
           const CropState(
             aspect: CropAspect.landscape169,
@@ -119,8 +122,9 @@ void main() {
           ),
         );
 
-    final result =
-        await container.read(exportControllerProvider.notifier).run();
+    final result = await container
+        .read(exportControllerProvider.notifier)
+        .run();
 
     expect(result.assets.first.aspectRatio, closeTo(16 / 9, 1e-12));
     // b was never touched, so it exports at the config's initial aspect.
@@ -135,8 +139,9 @@ void main() {
       failures: {sources['b']!.path: TransformFailure.encoderFailed},
     );
 
-    final result =
-        await container.read(exportControllerProvider.notifier).run();
+    final result = await container
+        .read(exportControllerProvider.notifier)
+        .run();
     final terminal = container.read(exportControllerProvider);
 
     expect(result.assets, hasLength(1));

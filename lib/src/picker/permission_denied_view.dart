@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/picker_tuning.dart';
@@ -81,8 +81,9 @@ class _PermissionDeniedViewState extends ConsumerState<PermissionDeniedView>
             ),
             const SizedBox(height: PickerChromeSizes.stateSpacing),
             FilledButton(
-              onPressed:
-                  ref.read(permissionActionsProvider.notifier).openSettings,
+              onPressed: ref
+                  .read(permissionActionsProvider.notifier)
+                  .openSettings,
               child: Text(text.pickerOpenSettings),
             ),
           ],

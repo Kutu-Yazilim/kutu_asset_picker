@@ -29,12 +29,15 @@ class VideoTrimController extends _$VideoTrimController {
   @override
   VideoTrimState build(String assetId, Duration total) {
     final stored = ref.read(cropStatesProvider.notifier).stateOf(assetId);
-    final trim = stored.trim ??
+    final trim =
+        stored.trim ??
         initialTrim(
-            total, ref.watch(assetPickerConfigProvider).maxVideoDuration);
+          total,
+          ref.watch(assetPickerConfigProvider).maxVideoDuration,
+        );
     return (
       trim: trim,
-      coverAt: clampCoverAt(stored.coverAt ?? trim.start, trim)
+      coverAt: clampCoverAt(stored.coverAt ?? trim.start, trim),
     );
   }
 

@@ -24,10 +24,9 @@ import 'video_crop_constants.dart';
 final class SeekCoalescer {
   /// Creates a [SeekCoalescer].
   SeekCoalescer({
-    required SeekTarget target,
-    Duration debounce = VideoCropConstants.seekDebounce,
-  })  : _target = target,
-        _debounce = debounce;
+    required this._target,
+    this._debounce = VideoCropConstants.seekDebounce,
+  });
 
   final SeekTarget _target;
   final Duration _debounce;

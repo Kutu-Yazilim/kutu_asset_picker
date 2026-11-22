@@ -30,15 +30,15 @@ final class ExportControllerProvider
   /// away — Flutter rule 9 forbids `await` in UI — so an escaping exception would surface as an
   /// unhandled zone error with no UI anywhere to show it.
   ExportControllerProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'exportControllerProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'exportControllerProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$exportControllerHash();
@@ -70,11 +70,14 @@ abstract class _$ExportController extends $Notifier<ExportProgress> {
   @override
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<ExportProgress, ExportProgress>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<ExportProgress, ExportProgress>,
-        ExportProgress,
-        Object?,
-        Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<ExportProgress, ExportProgress>,
+              ExportProgress,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }

@@ -61,16 +61,14 @@ final class FlattenedAssetSource implements AssetSource {
   Future<List<PickerAlbum>> albums(
     Set<PickerMediaType> kinds, {
     Duration? maxVideoDuration,
-  }) =>
-      delegate.albums(kinds, maxVideoDuration: maxVideoDuration);
+  }) => delegate.albums(kinds, maxVideoDuration: maxVideoDuration);
 
   @override
   Future<List<PickerAsset>> assets({
     required PickerAlbum album,
     required int offset,
     required int count,
-  }) =>
-      delegate.assets(album: album, offset: offset, count: count);
+  }) => delegate.assets(album: album, offset: offset, count: count);
 
   @override
   Future<Uint8List?> thumbnail(String id, ThumbSize size, {int quality = 85}) =>

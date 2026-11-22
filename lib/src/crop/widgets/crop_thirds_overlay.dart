@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:kutu_asset_picker/src/constants/asset_picker_durations.dart';
 import 'package:kutu_asset_picker/src/constants/asset_picker_sizes.dart';
@@ -19,15 +19,15 @@ class CropThirdsOverlay extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => IgnorePointer(
-        child: AnimatedOpacity(
-          opacity: ref.watch(cropInteractionProvider) ? 1 : 0,
-          duration: AssetPickerDurations.thirdsFade,
-          child: CustomPaint(
-            size: window,
-            painter: _ThirdsPainter(color: context.pickerTheme.cropGridLine),
-          ),
-        ),
-      );
+    child: AnimatedOpacity(
+      opacity: ref.watch(cropInteractionProvider) ? 1 : 0,
+      duration: AssetPickerDurations.thirdsFade,
+      child: CustomPaint(
+        size: window,
+        painter: _ThirdsPainter(color: context.pickerTheme.cropGridLine),
+      ),
+    ),
+  );
 }
 
 class _ThirdsPainter extends CustomPainter {

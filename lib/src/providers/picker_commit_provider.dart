@@ -21,8 +21,8 @@ final class PickerCommitState {
 
   /// Creates a [PickerCommitState] via `idle`.
   const PickerCommitState.idle()
-      : running = false,
-        byAsset = const <String, AssetAvailability>{};
+    : running = false,
+      byAsset = const <String, AssetAvailability>{};
 
   /// The running.
   final bool running;
@@ -32,9 +32,9 @@ final class PickerCommitState {
 
   /// Ids that could not be materialised.
   List<String> get failed => <String>[
-        for (final MapEntry<String, AssetAvailability> entry in byAsset.entries)
-          if (entry.value is AssetUnavailable) entry.key,
-      ];
+    for (final MapEntry<String, AssetAvailability> entry in byAsset.entries)
+      if (entry.value is AssetUnavailable) entry.key,
+  ];
 
   /// The has failures.
   bool get hasFailures =>
@@ -62,11 +62,10 @@ final class PickerCommitState {
   PickerCommitState copyWith({
     bool? running,
     Map<String, AssetAvailability>? byAsset,
-  }) =>
-      PickerCommitState(
-        running: running ?? this.running,
-        byAsset: byAsset ?? this.byAsset,
-      );
+  }) => PickerCommitState(
+    running: running ?? this.running,
+    byAsset: byAsset ?? this.byAsset,
+  );
 }
 
 /// The iCloud pre-flight that runs before the selection leaves the grid.
@@ -98,8 +97,9 @@ class PickerCommit extends _$PickerCommit {
     if (state.running) {
       return;
     }
-    final List<PickerAsset> selected =
-        ref.read(selectionProvider.notifier).selectedAssets;
+    final List<PickerAsset> selected = ref
+        .read(selectionProvider.notifier)
+        .selectedAssets;
     if (selected.isEmpty) {
       return;
     }
@@ -118,9 +118,7 @@ class PickerCommit extends _$PickerCommit {
     );
 
     final List<bool> outcomes = await Future.wait<bool>(
-      selected.map(
-        (PickerAsset asset) => _materialise(source, asset, token),
-      ),
+      selected.map((PickerAsset asset) => _materialise(source, asset, token)),
     );
 
     _token = null;

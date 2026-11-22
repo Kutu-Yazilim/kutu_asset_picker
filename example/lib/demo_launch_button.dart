@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 
 import 'demo_pick_controller.dart';
@@ -24,7 +24,7 @@ class DemoLaunchButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FilledButton(
-        onPressed: () => controller.pick(context, label, config),
-        child: Text(label),
-      );
+    onPressed: () => controller.pick(context, label, config),
+    child: Text(label),
+  );
 }

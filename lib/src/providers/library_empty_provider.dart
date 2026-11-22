@@ -21,8 +21,9 @@ part 'library_empty_provider.g.dart';
 /// one definition and cannot drift apart (Flutter rule 6).
 @Riverpod(keepAlive: true)
 bool pickerLibraryEmpty(Ref ref) {
-  final AsyncValue<List<PickerAlbum>> albums =
-      ref.watch(assetPickerAlbumsProvider);
+  final AsyncValue<List<PickerAlbum>> albums = ref.watch(
+    assetPickerAlbumsProvider,
+  );
   if (!albums.hasValue) {
     return false;
   }

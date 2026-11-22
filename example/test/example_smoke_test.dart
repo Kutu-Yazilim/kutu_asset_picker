@@ -2,7 +2,7 @@
 // broken example gets a broken app. These two tests prove the demo app builds
 // and that the README's "embed it yourself" shape mounts — with no device, no
 // gallery and no platform channel.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -32,41 +32,44 @@ void main() {
   });
 
   testWidgets(
-      'AssetPickerView mounts over the fakes, exactly as the README shows',
-      (WidgetTester tester) async {
-    final FakeAssetSource source = FakeAssetSource(
-      albumList: const <PickerAlbum>[
-        PickerAlbum(id: 'all', name: 'Recent', assetCount: 0, isAll: true),
-      ],
-      assetsByAlbum: <String, List<PickerAsset>>{'all': const <PickerAsset>[]},
-    );
-    addTearDown(source.dispose);
-    final FakeMediaTransform transform = FakeMediaTransform();
-    addTearDown(transform.dispose);
-
-    AssetPickerResult? delivered;
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: <Override>[
-          assetPickerConfigProvider.overrideWithValue(DemoConfigs.post),
-          assetSourceProvider.overrideWithValue(source),
-          mediaTransformProvider.overrideWithValue(transform),
+    'AssetPickerView mounts over the fakes, exactly as the README shows',
+    (WidgetTester tester) async {
+      final FakeAssetSource source = FakeAssetSource(
+        albumList: const <PickerAlbum>[
+          PickerAlbum(id: 'all', name: 'Recent', assetCount: 0, isAll: true),
         ],
-        child: MaterialApp(
-          home: AssetPickerView(
-            onCompleted: (AssetPickerResult result) => delivered = result,
+        assetsByAlbum: <String, List<PickerAsset>>{
+          'all': const <PickerAsset>[],
+        },
+      );
+      addTearDown(source.dispose);
+      final FakeMediaTransform transform = FakeMediaTransform();
+      addTearDown(transform.dispose);
+
+      AssetPickerResult? delivered;
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: <Override>[
+            assetPickerConfigProvider.overrideWithValue(DemoConfigs.post),
+            assetSourceProvider.overrideWithValue(source),
+            mediaTransformProvider.overrideWithValue(transform),
+          ],
+          child: MaterialApp(
+            home: AssetPickerView(
+              onCompleted: (AssetPickerResult result) => delivered = result,
+            ),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.byType(AssetPickerView), findsOneWidget);
-    expect(
-      delivered,
-      isNull,
-      reason: 'nothing was selected, so onCompleted must not have fired',
-    );
-    expect(tester.takeException(), isNull);
-  });
+      expect(find.byType(AssetPickerView), findsOneWidget);
+      expect(
+        delivered,
+        isNull,
+        reason: 'nothing was selected, so onCompleted must not have fired',
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

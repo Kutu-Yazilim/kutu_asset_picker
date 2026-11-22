@@ -15,5 +15,5 @@ import 'package:kutu_asset_picker/src/text/asset_picker_text_tr.dart';
 /// does.
 AssetPickerText assetPickerTextFromLocale(Locale? locale) =>
     locale?.languageCode.toLowerCase() == 'tr'
-        ? const AssetPickerTextTr()
-        : const AssetPickerTextEn();
+    ? const AssetPickerTextTr()
+    : const AssetPickerTextEn();

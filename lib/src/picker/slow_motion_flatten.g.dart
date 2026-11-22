@@ -33,15 +33,15 @@ final class SlowMotionFlattenProvider
   /// competing for the same hardware, not network waits, so overlapping them
   /// buys nothing and costs memory (spec §7.5's reasoning, same hardware).
   SlowMotionFlattenProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'slowMotionFlattenProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'slowMotionFlattenProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$slowMotionFlattenHash();
@@ -75,11 +75,14 @@ abstract class _$SlowMotionFlatten extends $Notifier<SlowMotionFlattenState> {
   WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<SlowMotionFlattenState, SlowMotionFlattenState>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<SlowMotionFlattenState, SlowMotionFlattenState>,
-        SlowMotionFlattenState,
-        Object?,
-        Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<SlowMotionFlattenState, SlowMotionFlattenState>,
+              SlowMotionFlattenState,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }
@@ -111,15 +114,15 @@ final class FlattenedAssetSourceProvider
   /// laid over it. Reading the wrong one is how a trim range chosen against a
   /// 12-second timeline ends up applied to a 3-second file.
   FlattenedAssetSourceProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'flattenedAssetSourceProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'flattenedAssetSourceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$flattenedAssetSourceHash();

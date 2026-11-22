@@ -35,8 +35,9 @@ void main() {
       const DurationRange(start: Duration.zero, end: Duration(seconds: 12)),
     );
 
-    final frames =
-        await container.read(filmstripFramesProvider(request).future);
+    final frames = await container.read(
+      filmstripFramesProvider(request).future,
+    );
 
     expect(frames, hasLength(VideoCropConstants.filmstripFrameCount));
     expect(transform.frameExtractions, hasLength(1));
@@ -81,27 +82,33 @@ void main() {
 
   test('a different clip is a different cache entry', () async {
     final container = makeContainer();
-    const range =
-        DurationRange(start: Duration.zero, end: Duration(seconds: 12));
+    const range = DurationRange(
+      start: Duration.zero,
+      end: Duration(seconds: 12),
+    );
 
     await container.read(
-        filmstripFramesProvider(filmstripRequestFor('/tmp/a.mp4', range))
-            .future);
+      filmstripFramesProvider(filmstripRequestFor('/tmp/a.mp4', range)).future,
+    );
     await container.read(
-        filmstripFramesProvider(filmstripRequestFor('/tmp/b.mp4', range))
-            .future);
+      filmstripFramesProvider(filmstripRequestFor('/tmp/b.mp4', range)).future,
+    );
 
     expect(transform.frameExtractions, hasLength(2));
   });
 
-  test('the request record is value-equal, which is what makes the cache work',
-      () {
-    const range =
-        DurationRange(start: Duration.zero, end: Duration(seconds: 12));
+  test(
+    'the request record is value-equal, which is what makes the cache work',
+    () {
+      const range = DurationRange(
+        start: Duration.zero,
+        end: Duration(seconds: 12),
+      );
 
-    expect(
-      filmstripRequestFor('/tmp/clip.mp4', range),
-      filmstripRequestFor('/tmp/clip.mp4', range),
-    );
-  });
+      expect(
+        filmstripRequestFor('/tmp/clip.mp4', range),
+        filmstripRequestFor('/tmp/clip.mp4', range),
+      );
+    },
+  );
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:kutu_asset_picker/src/constants/asset_picker_sizes.dart';
 import 'package:kutu_asset_picker/src/constants/asset_picker_spacing.dart';
@@ -19,7 +19,8 @@ class CropAspectChipRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final config = ref.watch(assetPickerConfigProvider);
-    final selected = ref.watch(
+    final selected =
+        ref.watch(
           cropStatesProvider.select((states) => states[assetId]?.aspect),
         ) ??
         config.effectiveInitialAspect;

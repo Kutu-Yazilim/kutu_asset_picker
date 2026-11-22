@@ -6,13 +6,13 @@ import 'package:kutu_asset_picker/src/source/fake_asset_source.dart';
 
 void main() {
   PickerAsset video(String id, Duration duration) => PickerAsset(
-        id: id,
-        type: PickerMediaType.video,
-        width: 1080,
-        height: 1920,
-        createdAt: DateTime(2026, 8, 4),
-        duration: duration,
-      );
+    id: id,
+    type: PickerMediaType.video,
+    width: 1080,
+    height: 1920,
+    createdAt: DateTime(2026, 8, 4),
+    duration: duration,
+  );
 
   const capped = AssetPickerConfig(maxVideoDuration: Duration(seconds: 60));
 

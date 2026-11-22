@@ -7,8 +7,10 @@ import 'package:kutu_asset_picker/testing.dart';
 void main() {
   test('records the capture and returns the configured asset', () async {
     final source = FakeAssetSource();
-    final capture =
-        CapturedMedia(file: File('/tmp/shot.jpg'), kind: PickerMediaType.image);
+    final capture = CapturedMedia(
+      file: File('/tmp/shot.jpg'),
+      kind: PickerMediaType.image,
+    );
 
     final saved = await source.saveToLibrary(capture);
 

@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+// Flutter 3.47 exports ScrollCacheExtent only from rendering; 3.50 also
+// exports it from widgets. Drop this import when the floor reaches 3.50.
+// ignore: unnecessary_import
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -37,9 +40,8 @@ class AssetGrid extends ConsumerWidget {
       loading: () => Center(
         child: CircularProgressIndicator(color: theme.progressIndicator),
       ),
-      error: (Object error, StackTrace stack) => Center(
-        child: Icon(Icons.error_outline, color: theme.danger),
-      ),
+      error: (Object error, StackTrace stack) =>
+          Center(child: Icon(Icons.error_outline, color: theme.danger)),
       data: (List<PickerAsset> assets) {
         final int leading = showCamera ? 1 : 0;
 
@@ -57,8 +59,9 @@ class AssetGrid extends ConsumerWidget {
           child: GridView.builder(
             controller: scrollController,
             padding: EdgeInsets.all(config.gridSpacing),
-            scrollCacheExtent:
-                ScrollCacheExtent.pixels(PickerGridTuning.cacheExtent),
+            scrollCacheExtent: ScrollCacheExtent.pixels(
+              PickerGridTuning.cacheExtent,
+            ),
             // Exactly one RepaintBoundary per cell, declared in AssetGridCell.
             addRepaintBoundaries: false,
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -77,8 +80,9 @@ class AssetGrid extends ConsumerWidget {
               if (key.value == PickerGridKeys.cameraTile) {
                 return showCamera ? 0 : null;
               }
-              final int index =
-                  assets.indexWhere((PickerAsset a) => a.id == key.value);
+              final int index = assets.indexWhere(
+                (PickerAsset a) => a.id == key.value,
+              );
               return index < 0 ? null : index + leading;
             },
             itemBuilder: (BuildContext context, int index) {

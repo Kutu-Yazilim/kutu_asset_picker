@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/library_empty_provider.dart';
@@ -19,13 +19,13 @@ class LimitedAccessBody extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Column(
-        children: <Widget>[
-          const LimitedAccessBar(),
-          Expanded(
-            child: ref.watch(pickerLibraryEmptyProvider)
-                ? const LimitedEmptyView()
-                : AssetGrid(scrollController: scrollController),
-          ),
-        ],
-      );
+    children: <Widget>[
+      const LimitedAccessBar(),
+      Expanded(
+        child: ref.watch(pickerLibraryEmptyProvider)
+            ? const LimitedEmptyView()
+            : AssetGrid(scrollController: scrollController),
+      ),
+    ],
+  );
 }

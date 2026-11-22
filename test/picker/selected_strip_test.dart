@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
@@ -11,8 +11,9 @@ ReorderableListView _list(WidgetTester tester) =>
     tester.widget<ReorderableListView>(find.byType(ReorderableListView));
 
 void main() {
-  testWidgets('an empty selection renders nothing',
-      (WidgetTester tester) async {
+  testWidgets('an empty selection renders nothing', (
+    WidgetTester tester,
+  ) async {
     final source = fakeSourceWith(testAssets(3));
     addTearDown(source.dispose);
 
@@ -22,13 +23,17 @@ void main() {
     expect(find.byType(ReorderableListView), findsNothing);
   });
 
-  testWidgets('one tile per selected asset, in selection order',
-      (WidgetTester tester) async {
+  testWidgets('one tile per selected asset, in selection order', (
+    WidgetTester tester,
+  ) async {
     final source = fakeSourceWith(testAssets(3));
     addTearDown(source.dispose);
 
-    final ProviderContainer container =
-        await pumpPicker(tester, const SelectedStrip(), source: source);
+    final ProviderContainer container = await pumpPicker(
+      tester,
+      const SelectedStrip(),
+      source: source,
+    );
     container.read(selectionProvider.notifier)
       ..toggleAsset(testAsset('a2'))
       ..toggleAsset(testAsset('a0'));
@@ -42,8 +47,9 @@ void main() {
     );
   });
 
-  testWidgets('REORDER USES THE PRE-REMOVAL INDEX CONVENTION',
-      (WidgetTester tester) async {
+  testWidgets('REORDER USES THE PRE-REMOVAL INDEX CONVENTION', (
+    WidgetTester tester,
+  ) async {
     // ReorderableListView reports the destination as an insertion point in the
     // list BEFORE the dragged item is removed, so a forward move is always one
     // index too high. Selection.reorder owns that correction; re-applying it
@@ -52,8 +58,11 @@ void main() {
     final source = fakeSourceWith(testAssets(3));
     addTearDown(source.dispose);
 
-    final ProviderContainer container =
-        await pumpPicker(tester, const SelectedStrip(), source: source);
+    final ProviderContainer container = await pumpPicker(
+      tester,
+      const SelectedStrip(),
+      source: source,
+    );
     container.read(selectionProvider.notifier)
       ..toggleAsset(testAsset('a0'))
       ..toggleAsset(testAsset('a1'))
@@ -71,13 +80,17 @@ void main() {
     expect(container.read(selectionProvider), <String>['a2', 'a1', 'a0']);
   });
 
-  testWidgets('a reorder is visible in the strip immediately',
-      (WidgetTester tester) async {
+  testWidgets('a reorder is visible in the strip immediately', (
+    WidgetTester tester,
+  ) async {
     final source = fakeSourceWith(testAssets(2));
     addTearDown(source.dispose);
 
-    final ProviderContainer container =
-        await pumpPicker(tester, const SelectedStrip(), source: source);
+    final ProviderContainer container = await pumpPicker(
+      tester,
+      const SelectedStrip(),
+      source: source,
+    );
     container.read(selectionProvider.notifier)
       ..toggleAsset(testAsset('a0'))
       ..toggleAsset(testAsset('a1'));
@@ -92,36 +105,46 @@ void main() {
     );
   });
 
-  testWidgets('the remove affordance deselects that asset only',
-      (WidgetTester tester) async {
+  testWidgets('the remove affordance deselects that asset only', (
+    WidgetTester tester,
+  ) async {
     final source = fakeSourceWith(testAssets(3));
     addTearDown(source.dispose);
 
-    final ProviderContainer container =
-        await pumpPicker(tester, const SelectedStrip(), source: source);
+    final ProviderContainer container = await pumpPicker(
+      tester,
+      const SelectedStrip(),
+      source: source,
+    );
     container.read(selectionProvider.notifier)
       ..toggleAsset(testAsset('a0'))
       ..toggleAsset(testAsset('a1'))
       ..toggleAsset(testAsset('a2'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.descendant(
-      of: find.byKey(const ValueKey<String>('a1')),
-      matching: find.byTooltip(en.pickerRemove),
-    ));
+    await tester.tap(
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('a1')),
+        matching: find.byTooltip(en.pickerRemove),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(container.read(selectionProvider), <String>['a0', 'a2']);
     expect(find.byType(SelectedStripTile), findsNWidgets(2));
   });
 
-  testWidgets('removing the last selected asset empties the strip',
-      (WidgetTester tester) async {
+  testWidgets('removing the last selected asset empties the strip', (
+    WidgetTester tester,
+  ) async {
     final source = fakeSourceWith(testAssets(1));
     addTearDown(source.dispose);
 
-    final ProviderContainer container =
-        await pumpPicker(tester, const SelectedStrip(), source: source);
+    final ProviderContainer container = await pumpPicker(
+      tester,
+      const SelectedStrip(),
+      source: source,
+    );
     container.read(selectionProvider.notifier).toggleAsset(testAsset('a0'));
     await tester.pumpAndSettle();
 
@@ -133,17 +156,23 @@ void main() {
   });
 
   testWidgets(
-      'the strip has a fixed height, so the grid never resizes under it',
-      (WidgetTester tester) async {
-    final source = fakeSourceWith(testAssets(2));
-    addTearDown(source.dispose);
+    'the strip has a fixed height, so the grid never resizes under it',
+    (WidgetTester tester) async {
+      final source = fakeSourceWith(testAssets(2));
+      addTearDown(source.dispose);
 
-    final ProviderContainer container =
-        await pumpPicker(tester, const SelectedStrip(), source: source);
-    container.read(selectionProvider.notifier).toggleAsset(testAsset('a0'));
-    await tester.pumpAndSettle();
+      final ProviderContainer container = await pumpPicker(
+        tester,
+        const SelectedStrip(),
+        source: source,
+      );
+      container.read(selectionProvider.notifier).toggleAsset(testAsset('a0'));
+      await tester.pumpAndSettle();
 
-    expect(tester.getSize(find.byType(SelectedStrip)).height,
-        PickerChromeSizes.selectedStripHeight);
-  });
+      expect(
+        tester.getSize(find.byType(SelectedStrip)).height,
+        PickerChromeSizes.selectedStripHeight,
+      );
+    },
+  );
 }

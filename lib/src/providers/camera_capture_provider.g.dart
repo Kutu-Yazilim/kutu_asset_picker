@@ -30,15 +30,15 @@ final class CameraCaptureProvider
   /// rule 9). The tile goes inert while a capture is in flight rather than
   /// launching two cameras on a double tap.
   CameraCaptureProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'cameraCaptureProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'cameraCaptureProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$cameraCaptureHash();
@@ -70,11 +70,14 @@ abstract class _$CameraCapture extends $Notifier<CameraCaptureStatus> {
   @override
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<CameraCaptureStatus, CameraCaptureStatus>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<CameraCaptureStatus, CameraCaptureStatus>,
-        CameraCaptureStatus,
-        Object?,
-        Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<CameraCaptureStatus, CameraCaptureStatus>,
+              CameraCaptureStatus,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }

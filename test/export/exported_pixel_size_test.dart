@@ -67,9 +67,7 @@ void main() {
       );
     });
 
-    test(
-        'delegates rounding to the canonical rule: even extents, never below 2',
-        () {
+    test('delegates rounding to the canonical rule: even extents, never below 2', () {
       // The exact values are pinned by kutu_media_transform's nine-row golden
       // table, asserted identically in Dart, Kotlin and Swift. This function
       // only has to compose the two stages in the right order, so what is

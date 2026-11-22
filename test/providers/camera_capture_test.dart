@@ -37,8 +37,9 @@ ProviderContainer _container({
     overrides: [
       assetSourceProvider.overrideWithValue(source),
       pickerCameraDelegateProvider.overrideWithValue(camera),
-      assetPickerConfigProvider
-          .overrideWithValue(AssetPickerConfig(mediaTypes: kinds)),
+      assetPickerConfigProvider.overrideWithValue(
+        AssetPickerConfig(mediaTypes: kinds),
+      ),
     ],
   );
   addTearDown(container.dispose);
@@ -55,9 +56,15 @@ void main() {
     final camera = _FakeCamera(_shot());
     final container = _container(camera: camera, source: source);
 
-    container.read(currentAlbumProvider.notifier).select(
+    container
+        .read(currentAlbumProvider.notifier)
+        .select(
           const PickerAlbum(
-              id: 'all', name: 'Recent', assetCount: 2, isAll: true),
+            id: 'all',
+            name: 'Recent',
+            assetCount: 2,
+            isAll: true,
+          ),
         );
     await container.read(assetPageProvider.future);
 

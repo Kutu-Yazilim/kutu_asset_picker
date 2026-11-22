@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../text/asset_picker_text.dart';
@@ -38,7 +38,8 @@ class PickerAppBar extends ConsumerWidget implements PreferredSizeWidget {
       leading: IconButton(
         tooltip: text.pickerCancel,
         icon: const Icon(Icons.close),
-        onPressed: onCancel ??
+        onPressed:
+            onCancel ??
             () {
               Navigator.of(context).maybePop();
             },

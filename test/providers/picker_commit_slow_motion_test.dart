@@ -13,13 +13,13 @@ void main() {
   late FakeAssetSource source;
 
   PickerAsset slowMo(String id) => PickerAsset(
-        id: id,
-        type: PickerMediaType.video,
-        width: 1080,
-        height: 1920,
-        createdAt: DateTime(2026, 8, 4),
-        duration: const Duration(seconds: 12),
-      );
+    id: id,
+    type: PickerMediaType.video,
+    width: 1080,
+    height: 1920,
+    createdAt: DateTime(2026, 8, 4),
+    duration: const Duration(seconds: 12),
+  );
 
   /// A file that plays for a quarter of what the gallery reports — the
   /// un-flattened slow-motion signature.
@@ -83,9 +83,9 @@ void main() {
   test('a failed flatten withholds the hand-over', () async {
     final transform = fakeSlowMotion();
     transform.onExportVideo = (report) async => throw const TransformException(
-          TransformFailure.encoderFailed,
-          'the flatten export failed',
-        );
+      TransformFailure.encoderFailed,
+      'the flatten export failed',
+    );
     final container = containerWith(transform);
     container.read(selectionProvider.notifier).toggleAsset(slowMo('slow'));
 

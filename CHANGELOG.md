@@ -1,3 +1,21 @@
+## 0.3.0
+
+**Breaking.** The picker now imports `package:material_ui/material_ui.dart`
+instead of `package:flutter/material.dart`, which Flutter deprecated after
+3.47. That deprecation cost this package its pub.dev static-analysis points.
+
+- Requires Dart 3.13 and Flutter 3.47 or later (`material_ui` sets the floor).
+- **The host app must use `material_ui` too.** Its `MaterialApp`, `Theme`,
+  `ThemeExtension` and `MaterialLocalizations` are distinct classes from the
+  framework's. Under a `flutter/material.dart` `MaterialApp` the picker
+  cannot read your `AssetPickerTheme` extension or `ColorScheme`, and its
+  Material widgets find no `MaterialLocalizations`. On Flutter 3.50+,
+  migrate with `dart fix --apply --code=migrate_design_widgets` (3.47 has no
+  such fix: add `material_ui` and swap the import by hand), and take
+  `GlobalMaterialLocalizations` from `material_ui` rather than
+  `flutter_localizations`.
+- No API changes.
+
 ## 0.2.0
 
 **Breaking.** The camera cell works. It never could before: `KutuAssetPicker.show`

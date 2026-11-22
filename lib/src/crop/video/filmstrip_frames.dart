@@ -24,12 +24,12 @@ typedef FilmstripRequest = ({
 
 /// Filmstrip request for.
 FilmstripRequest filmstripRequestFor(String srcPath, DurationRange range) => (
-      srcPath: srcPath,
-      startMicros: range.start.inMicroseconds,
-      endMicros: range.end.inMicroseconds,
-      frameCount: VideoCropConstants.filmstripFrameCount,
-      frameEdge: VideoCropConstants.filmstripFrameEdge,
-    );
+  srcPath: srcPath,
+  startMicros: range.start.inMicroseconds,
+  endMicros: range.end.inMicroseconds,
+  frameCount: VideoCropConstants.filmstripFrameCount,
+  frameEdge: VideoCropConstants.filmstripFrameEdge,
+);
 
 /// The frames behind the scrubber.
 ///
@@ -41,7 +41,9 @@ FilmstripRequest filmstripRequestFor(String srcPath, DurationRange range) => (
 /// `ProviderScope`, which is a short-lived scope by construction.
 @Riverpod(keepAlive: true)
 Future<List<Uint8List>> filmstripFrames(Ref ref, FilmstripRequest request) =>
-    ref.watch(mediaTransformProvider).extractFrames(
+    ref
+        .watch(mediaTransformProvider)
+        .extractFrames(
           request.srcPath,
           filmstripTimes(
             DurationRange(

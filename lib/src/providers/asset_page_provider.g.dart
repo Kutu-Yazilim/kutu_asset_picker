@@ -27,15 +27,15 @@ final class AssetPageProvider
   /// Rebuilding — a new album, or an explicit invalidate after the limited
   /// selection changed — restarts paging from offset zero.
   AssetPageProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'assetPageProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'assetPageProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$assetPageHash();
@@ -59,11 +59,14 @@ abstract class _$AssetPage extends $AsyncNotifier<List<PickerAsset>> {
   WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<List<PickerAsset>>, List<PickerAsset>>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<AsyncValue<List<PickerAsset>>, List<PickerAsset>>,
-        AsyncValue<List<PickerAsset>>,
-        Object?,
-        Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<List<PickerAsset>>, List<PickerAsset>>,
+              AsyncValue<List<PickerAsset>>,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }

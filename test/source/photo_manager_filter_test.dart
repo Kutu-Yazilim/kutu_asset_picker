@@ -12,8 +12,9 @@ void main() {
     //
     // If you are reading this because the test went red: someone dropped
     // `allowNullable: true`. Those videos are now invisible.
-    final FilterOptionGroup group =
-        buildPickerFilter(maxVideoDuration: const Duration(seconds: 60));
+    final FilterOptionGroup group = buildPickerFilter(
+      maxVideoDuration: const Duration(seconds: 60),
+    );
 
     expect(
       group.getOption(AssetType.video).durationConstraint.allowNullable,
@@ -22,8 +23,9 @@ void main() {
   });
 
   test('the configured max duration reaches the video constraint', () {
-    final FilterOptionGroup group =
-        buildPickerFilter(maxVideoDuration: const Duration(seconds: 60));
+    final FilterOptionGroup group = buildPickerFilter(
+      maxVideoDuration: const Duration(seconds: 60),
+    );
 
     expect(
       group.getOption(AssetType.video).durationConstraint.max,
@@ -51,8 +53,9 @@ void main() {
   test('images are not duration-filtered', () {
     // Images report a zero/absent duration. A max constraint on the image
     // option would be at best meaningless and at worst exclusionary.
-    final FilterOptionGroup group =
-        buildPickerFilter(maxVideoDuration: const Duration(seconds: 1));
+    final FilterOptionGroup group = buildPickerFilter(
+      maxVideoDuration: const Duration(seconds: 1),
+    );
 
     expect(
       group.getOption(AssetType.image).durationConstraint.allowNullable,

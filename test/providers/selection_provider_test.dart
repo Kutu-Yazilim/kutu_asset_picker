@@ -5,12 +5,12 @@ import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 import 'package:kutu_asset_picker/testing.dart';
 
 PickerAsset _image(String id) => PickerAsset(
-      id: id,
-      type: PickerMediaType.image,
-      width: 100,
-      height: 100,
-      createdAt: DateTime.utc(2026, 8, 4),
-    );
+  id: id,
+  type: PickerMediaType.image,
+  width: 100,
+  height: 100,
+  createdAt: DateTime.utc(2026, 8, 4),
+);
 
 ProviderContainer _container({
   AssetPickerConfig config = const AssetPickerConfig(),
@@ -72,8 +72,9 @@ void main() {
   });
 
   test('the cap is enforced and reported', () {
-    final ProviderContainer container =
-        _container(config: const AssetPickerConfig(maxSelection: 2));
+    final ProviderContainer container = _container(
+      config: const AssetPickerConfig(maxSelection: 2),
+    );
     final Selection selection = container.read(selectionProvider.notifier);
 
     selection.toggle('a');
@@ -85,9 +86,13 @@ void main() {
     expect(selection.canSelectMore(), isFalse);
 
     selection.toggle('c');
-    expect(container.read(selectionProvider), <String>['a', 'b'],
-        reason: 'a tap past the cap must be inert, not silently drop an '
-            'earlier pick');
+    expect(
+      container.read(selectionProvider),
+      <String>['a', 'b'],
+      reason:
+          'a tap past the cap must be inert, not silently drop an '
+          'earlier pick',
+    );
 
     // Deselecting frees a slot again.
     selection.toggle('a');
@@ -131,10 +136,10 @@ void main() {
       ..toggleAsset(_image('cam-1'))
       ..toggleAsset(_image('shot-1'));
 
-    expect(
-      selection.selectedAssets.map((PickerAsset a) => a.id),
-      <String>['cam-1', 'shot-1'],
-    );
+    expect(selection.selectedAssets.map((PickerAsset a) => a.id), <String>[
+      'cam-1',
+      'shot-1',
+    ]);
   });
 
   test('selectedAssets follows the reordered selection order', () {
@@ -145,10 +150,10 @@ void main() {
       ..toggleAsset(_image('b'))
       ..reorder(1, 0);
 
-    expect(
-      selection.selectedAssets.map((PickerAsset a) => a.id),
-      <String>['b', 'a'],
-    );
+    expect(selection.selectedAssets.map((PickerAsset a) => a.id), <String>[
+      'b',
+      'a',
+    ]);
   });
 
   test('TOGGLING ONE ASSET NOTIFIES ONLY THAT ASSET\'S CELL', () async {
@@ -167,15 +172,15 @@ void main() {
     int cRebuilds = 0;
     container.listen<int>(
       selectionIndexProvider('a'),
-      (int? _, int __) => aRebuilds += 1,
+      (int? _, int _) => aRebuilds += 1,
     );
     container.listen<int>(
       selectionIndexProvider('b'),
-      (int? _, int __) => bRebuilds += 1,
+      (int? _, int _) => bRebuilds += 1,
     );
     container.listen<int>(
       selectionIndexProvider('c'),
-      (int? _, int __) => cRebuilds += 1,
+      (int? _, int _) => cRebuilds += 1,
     );
 
     container.read(selectionProvider.notifier).toggle('a');
@@ -186,35 +191,45 @@ void main() {
     expect(cRebuilds, 0);
   });
 
-  test('deselecting notifies only the cells whose number actually moved',
-      () async {
-    final ProviderContainer container = _container();
-    final Selection selection = container.read(selectionProvider.notifier);
-    selection
-      ..toggle('a')
-      ..toggle('b');
+  test(
+    'deselecting notifies only the cells whose number actually moved',
+    () async {
+      final ProviderContainer container = _container();
+      final Selection selection = container.read(selectionProvider.notifier);
+      selection
+        ..toggle('a')
+        ..toggle('b');
 
-    int aRebuilds = 0;
-    int bRebuilds = 0;
-    int idleRebuilds = 0;
-    container.listen<int>(
-      selectionIndexProvider('a'),
-      (int? _, int __) => aRebuilds += 1,
-    );
-    container.listen<int>(
-      selectionIndexProvider('b'),
-      (int? _, int __) => bRebuilds += 1,
-    );
-    container.listen<int>(
-      selectionIndexProvider('idle'),
-      (int? _, int __) => idleRebuilds += 1,
-    );
+      int aRebuilds = 0;
+      int bRebuilds = 0;
+      int idleRebuilds = 0;
+      container.listen<int>(
+        selectionIndexProvider('a'),
+        (int? _, int _) => aRebuilds += 1,
+      );
+      container.listen<int>(
+        selectionIndexProvider('b'),
+        (int? _, int _) => bRebuilds += 1,
+      );
+      container.listen<int>(
+        selectionIndexProvider('idle'),
+        (int? _, int _) => idleRebuilds += 1,
+      );
 
-    selection.toggle('a');
-    await container.pump();
+      selection.toggle('a');
+      await container.pump();
 
-    expect(aRebuilds, 1, reason: '1 -> 0');
-    expect(bRebuilds, 1, reason: '2 -> 1, the badge number really did change');
-    expect(idleRebuilds, 0, reason: 'unselected cells stay at 0 and stay put');
-  });
+      expect(aRebuilds, 1, reason: '1 -> 0');
+      expect(
+        bRebuilds,
+        1,
+        reason: '2 -> 1, the badge number really did change',
+      );
+      expect(
+        idleRebuilds,
+        0,
+        reason: 'unselected cells stay at 0 and stay put',
+      );
+    },
+  );
 }

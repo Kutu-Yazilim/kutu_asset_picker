@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../crop/widgets/crop_step_host.dart';
@@ -73,16 +73,17 @@ class AssetPickerView extends ConsumerWidget {
     return AssetPickerThemeScope(
       resolved: AssetPickerTheme.resolve(context, theme),
       child: AssetPickerTextScope(
-        text: text ??
+        text:
+            text ??
             assetPickerTextFromLocale(Localizations.maybeLocaleOf(context)),
         child: switch (ref.watch(pickerStepControllerProvider)) {
           AssetPickerStep.grid => PickerGridStep(
-              onNext: ref.read(pickerStepControllerProvider.notifier).next,
-              onCancel: onCancelled ?? _ignore,
-            ),
+            onNext: ref.read(pickerStepControllerProvider.notifier).next,
+            onCancel: onCancelled ?? _ignore,
+          ),
           AssetPickerStep.crop => CropStepHost(
-              onBack: ref.read(pickerStepControllerProvider.notifier).back,
-            ),
+            onBack: ref.read(pickerStepControllerProvider.notifier).back,
+          ),
         },
       ),
     );

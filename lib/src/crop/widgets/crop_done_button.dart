@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:kutu_asset_picker/src/export/export_controller.dart';
 import 'package:kutu_asset_picker/src/export/export_progress.dart';
@@ -20,8 +20,9 @@ class CropDoneButton extends ConsumerWidget {
     final progress = ref.watch(exportControllerProvider);
     final running = progress is ExportRunning;
     return TextButton(
-      onPressed:
-          running ? null : ref.read(exportControllerProvider.notifier).run,
+      onPressed: running
+          ? null
+          : ref.read(exportControllerProvider.notifier).run,
       child: Text(
         running
             ? context.pickerText.exportProgress(progress.done, progress.total)

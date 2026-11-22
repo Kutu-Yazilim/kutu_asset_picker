@@ -97,13 +97,13 @@ base class AssetPickerTextEn extends AssetPickerText {
 
   @override
   String aspectLabel(CropAspectLabel label) => switch (label) {
-        CropAspectLabel.square => '1:1',
-        CropAspectLabel.portrait => '4:5',
-        CropAspectLabel.landscape => '16:9',
-        CropAspectLabel.story => '9:16',
-        CropAspectLabel.banner => '3:1',
-        CropAspectLabel.custom => 'Custom',
-      };
+    CropAspectLabel.square => '1:1',
+    CropAspectLabel.portrait => '4:5',
+    CropAspectLabel.landscape => '16:9',
+    CropAspectLabel.story => '9:16',
+    CropAspectLabel.banner => '3:1',
+    CropAspectLabel.custom => 'Custom',
+  };
 
   @override
   String durationRange(Duration start, Duration end) =>

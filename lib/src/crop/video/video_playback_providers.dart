@@ -10,11 +10,12 @@ import 'video_preview_player.dart';
 /// A player that has not finished initialising yields [NoopPlaybackTarget],
 /// whose `isReady` is what keeps the play chip inert until there is a picture
 /// to play.
-final videoPlaybackTargetProvider = Provider.family<PlaybackTarget, String>(
-  (ref, assetId) {
-    final player = ref.watch(videoPreviewPlayerProvider(assetId)).value;
-    return player == null
-        ? const NoopPlaybackTarget()
-        : VideoPlayerPlaybackTarget(player.controller);
-  },
-);
+final videoPlaybackTargetProvider = Provider.family<PlaybackTarget, String>((
+  ref,
+  assetId,
+) {
+  final player = ref.watch(videoPreviewPlayerProvider(assetId)).value;
+  return player == null
+      ? const NoopPlaybackTarget()
+      : VideoPlayerPlaybackTarget(player.controller);
+});

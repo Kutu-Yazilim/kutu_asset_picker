@@ -30,15 +30,15 @@ final class VideoExportFractionProvider
   /// milliseconds and a done/total counter describes it fine, while a video
   /// export is seconds to minutes and needs a bar that actually moves.
   VideoExportFractionProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'videoExportFractionProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'videoExportFractionProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$videoExportFractionHash();
@@ -71,8 +71,14 @@ abstract class _$VideoExportFraction extends $Notifier<double> {
   @override
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<double, double>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<double, double>, double, Object?, Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<double, double>,
+              double,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }

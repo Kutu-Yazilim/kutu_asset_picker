@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
@@ -27,34 +27,30 @@ void main() {
   Future<ProviderContainer> pumpBar(
     WidgetTester tester, {
     AssetPickerConfig config = const AssetPickerConfig(),
-  }) =>
-      pumpPickerWidget(
-        tester,
-        const Center(
-          child: SizedBox(
-            width: 320,
-            child: VideoControlBar(
-              assetId: assetId,
-              total: total,
-              srcPath: '/tmp/clip.mp4',
-            ),
-          ),
+  }) => pumpPickerWidget(
+    tester,
+    const Center(
+      child: SizedBox(
+        width: 320,
+        child: VideoControlBar(
+          assetId: assetId,
+          total: total,
+          srcPath: '/tmp/clip.mp4',
         ),
-        config: config,
-        overrides: [
-          videoSeekTargetProvider(assetId).overrideWithValue(FakeSeekTarget()),
-          videoPlaybackTargetProvider(assetId)
-              .overrideWithValue(FakePlaybackTarget()),
-        ],
-      );
+      ),
+    ),
+    config: config,
+    overrides: [
+      videoSeekTargetProvider(assetId).overrideWithValue(FakeSeekTarget()),
+      videoPlaybackTargetProvider(assetId)
+          .overrideWithValue(FakePlaybackTarget()),
+    ],
+  );
 
   testWidgets('shows the trim range as delegate copy', (tester) async {
     await pumpBar(tester);
 
-    expect(
-      find.text(text.durationRange(Duration.zero, total)),
-      findsOneWidget,
-    );
+    expect(find.text(text.durationRange(Duration.zero, total)), findsOneWidget);
   });
 
   testWidgets('starts in trim mode with the handles up', (tester) async {
@@ -64,8 +60,9 @@ void main() {
     expect(find.byType(CoverCursorOverlay), findsNothing);
   });
 
-  testWidgets('switching mode swaps the overlay on the same filmstrip',
-      (tester) async {
+  testWidgets('switching mode swaps the overlay on the same filmstrip', (
+    tester,
+  ) async {
     final container = await pumpBar(tester);
 
     container
@@ -98,8 +95,9 @@ void main() {
     expect(find.byType(PlayheadOverlay), findsNothing);
   });
 
-  testWidgets('LAYS OUT AT EXACTLY THE HEIGHT THE STAGE RESERVES FOR IT',
-      (tester) async {
+  testWidgets('LAYS OUT AT EXACTLY THE HEIGHT THE STAGE RESERVES FOR IT', (
+    tester,
+  ) async {
     // `CropStage` reserves `barSlotHeight` under the crop window before the
     // bar exists — it has to, or the window could not be computed — so the
     // bar's height is a constant derived from its parts, not something the
@@ -114,8 +112,9 @@ void main() {
     );
   });
 
-  testWidgets('hides the mode toggle when only one mode exists',
-      (tester) async {
+  testWidgets('hides the mode toggle when only one mode exists', (
+    tester,
+  ) async {
     await pumpBar(
       tester,
       config: const AssetPickerConfig(enableCoverFrame: false),
@@ -125,8 +124,9 @@ void main() {
     expect(find.text(text.cropCoverFrame), findsNothing);
   });
 
-  testWidgets('renders nothing at all when both video sub-steps are off',
-      (tester) async {
+  testWidgets('renders nothing at all when both video sub-steps are off', (
+    tester,
+  ) async {
     await pumpBar(
       tester,
       config: const AssetPickerConfig(

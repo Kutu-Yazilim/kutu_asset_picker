@@ -19,7 +19,6 @@ enum AssetPickerStep {
 }
 
 @Riverpod(keepAlive: true)
-
 /// Picker step controller.
 class PickerStepController extends _$PickerStepController {
   @override

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
@@ -24,11 +24,14 @@ Future<void> _unmount(WidgetTester tester) async {
 }
 
 Future<void> _expectGolden(WidgetTester tester, String name) => expectLater(
-    find.byType(MaterialApp), matchesGoldenFile('goldens/$name.png'));
+  find.byType(MaterialApp),
+  matchesGoldenFile('goldens/$name.png'),
+);
 
 void main() {
-  testWidgets('selection badge, empty and numbered',
-      (WidgetTester tester) async {
+  testWidgets('selection badge, empty and numbered', (
+    WidgetTester tester,
+  ) async {
     for (final MapEntry<String, bool> mode in _modes.entries) {
       final FakeAssetSource source = fakeSourceWith(testAssets(1));
       addTearDown(source.dispose);
@@ -54,8 +57,9 @@ void main() {
     await _unmount(tester);
   });
 
-  testWidgets('grid cell: unselected, selected, and cap-reached',
-      (WidgetTester tester) async {
+  testWidgets('grid cell: unselected, selected, and cap-reached', (
+    WidgetTester tester,
+  ) async {
     for (final MapEntry<String, bool> mode in _modes.entries) {
       final FakeAssetSource source = fakeSourceWith(testAssets(2));
       addTearDown(source.dispose);
@@ -83,8 +87,9 @@ void main() {
     await _unmount(tester);
   });
 
-  testWidgets('grid cell at the cap is dimmed and inert',
-      (WidgetTester tester) async {
+  testWidgets('grid cell at the cap is dimmed and inert', (
+    WidgetTester tester,
+  ) async {
     for (final MapEntry<String, bool> mode in _modes.entries) {
       final FakeAssetSource source = fakeSourceWith(testAssets(2));
       addTearDown(source.dispose);
@@ -132,8 +137,9 @@ void main() {
     await _unmount(tester);
   });
 
-  testWidgets('the limited state, bar and empty view together',
-      (WidgetTester tester) async {
+  testWidgets('the limited state, bar and empty view together', (
+    WidgetTester tester,
+  ) async {
     for (final MapEntry<String, bool> mode in _modes.entries) {
       final FakeAssetSource source = fakeSourceWith(
         const <PickerAsset>[],

@@ -3,12 +3,12 @@ import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 import 'package:kutu_asset_picker/src/crop/video/video_bar_visibility.dart';
 
 PickerAsset _asset(String id, PickerMediaType type) => PickerAsset(
-      id: id,
-      type: type,
-      width: 100,
-      height: 100,
-      createdAt: DateTime.utc(2026, 8, 4),
-    );
+  id: id,
+  type: type,
+  width: 100,
+  height: 100,
+  createdAt: DateTime.utc(2026, 8, 4),
+);
 
 void main() {
   test('the bar shows when either video sub-step is enabled', () {
@@ -17,10 +17,7 @@ void main() {
       showsVideoBar(const AssetPickerConfig(enableCoverFrame: false)),
       isTrue,
     );
-    expect(
-      showsVideoBar(const AssetPickerConfig(enableTrim: false)),
-      isTrue,
-    );
+    expect(showsVideoBar(const AssetPickerConfig(enableTrim: false)), isTrue);
   });
 
   test('the bar disappears when both are off', () {
@@ -50,7 +47,9 @@ void main() {
         isFalse,
       );
       expect(
-          reservesVideoBarBand(const AssetPickerConfig(), const []), isFalse);
+        reservesVideoBarBand(const AssetPickerConfig(), const []),
+        isFalse,
+      );
     });
 
     test('never when the bar itself has nothing to show', () {

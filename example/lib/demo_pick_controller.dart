@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kutu_asset_picker/kutu_asset_picker.dart';
 
 import 'demo_configs.dart';
@@ -35,8 +35,10 @@ final class DemoPickController extends ChangeNotifier {
     String label,
     AssetPickerConfig config,
   ) async {
-    final AssetPickerResult? picked =
-        await KutuAssetPicker.show(context, config: config);
+    final AssetPickerResult? picked = await KutuAssetPicker.show(
+      context,
+      config: config,
+    );
     if (picked == null) {
       return;
     }

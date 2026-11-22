@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/picker_tuning.dart';
@@ -56,7 +56,8 @@ class SelectedStripTile extends ConsumerWidget {
                     height: PickerChromeSizes.badgeDiameter,
                     child: Icon(
                       Icons.close,
-                      size: PickerChromeSizes.badgeDiameter -
+                      size:
+                          PickerChromeSizes.badgeDiameter -
                           PickerChromeSizes.badgeInset,
                       color: theme.selectionBadgeText,
                     ),

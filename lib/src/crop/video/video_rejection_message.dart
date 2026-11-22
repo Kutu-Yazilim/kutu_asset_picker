@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'video_rejection.dart';
@@ -20,9 +20,7 @@ class VideoRejectionMessage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = context.pickerTheme;
     return Text(
-      rejection.message(
-        context.pickerText,
-      ),
+      rejection.message(context.pickerText),
       textAlign: TextAlign.center,
       style: theme.labelStyle.copyWith(color: theme.danger),
     );

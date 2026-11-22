@@ -36,22 +36,18 @@ final class VideoTrimControllerProvider
   /// written through, so tabbing to another asset and back finds the trim exactly
   /// where it was left. This notifier is the working copy plus the clamp rules
   /// plus the seek that shows the author what the handle is pointing at.
-// keepAlive (contract §9): the trim the author set must survive a rebuild
-// of the only widget watching it — the bar fades out mid-drag on purpose.
-  VideoTrimControllerProvider._(
-      {required VideoTrimControllerFamily super.from,
-      required (
-        String,
-        Duration,
-      )
-          super.argument})
-      : super(
-          retry: null,
-          name: r'videoTrimControllerProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+  // keepAlive (contract §9): the trim the author set must survive a rebuild
+  // of the only widget watching it — the bar fades out mid-drag on purpose.
+  VideoTrimControllerProvider._({
+    required VideoTrimControllerFamily super.from,
+    required (String, Duration) super.argument,
+  }) : super(
+         retry: null,
+         name: r'videoTrimControllerProvider',
+         isAutoDispose: false,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$videoTrimControllerHash();
@@ -101,22 +97,20 @@ String _$videoTrimControllerHash() =>
 final class VideoTrimControllerFamily extends $Family
     with
         $ClassFamilyOverride<
-            VideoTrimController,
-            VideoTrimState,
-            VideoTrimState,
-            VideoTrimState,
-            (
-              String,
-              Duration,
-            )> {
+          VideoTrimController,
+          VideoTrimState,
+          VideoTrimState,
+          VideoTrimState,
+          (String, Duration)
+        > {
   VideoTrimControllerFamily._()
-      : super(
-          retry: null,
-          name: r'videoTrimControllerProvider',
-          dependencies: null,
-          $allTransitiveDependencies: null,
-          isAutoDispose: false,
-        );
+    : super(
+        retry: null,
+        name: r'videoTrimControllerProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: false,
+      );
 
   /// Owns the trim handles and the cover cursor for one asset.
   ///
@@ -124,17 +118,11 @@ final class VideoTrimControllerFamily extends $Family
   /// written through, so tabbing to another asset and back finds the trim exactly
   /// where it was left. This notifier is the working copy plus the clamp rules
   /// plus the seek that shows the author what the handle is pointing at.
-// keepAlive (contract §9): the trim the author set must survive a rebuild
-// of the only widget watching it — the bar fades out mid-drag on purpose.
+  // keepAlive (contract §9): the trim the author set must survive a rebuild
+  // of the only widget watching it — the bar fades out mid-drag on purpose.
 
-  VideoTrimControllerProvider call(
-    String assetId,
-    Duration total,
-  ) =>
-      VideoTrimControllerProvider._(argument: (
-        assetId,
-        total,
-      ), from: this);
+  VideoTrimControllerProvider call(String assetId, Duration total) =>
+      VideoTrimControllerProvider._(argument: (assetId, total), from: this);
 
   @override
   String toString() => r'videoTrimControllerProvider';
@@ -150,31 +138,23 @@ final class VideoTrimControllerFamily extends $Family
 // of the only widget watching it — the bar fades out mid-drag on purpose.
 
 abstract class _$VideoTrimController extends $Notifier<VideoTrimState> {
-  late final _$args = ref.$arg as (
-    String,
-    Duration,
-  );
+  late final _$args = ref.$arg as (String, Duration);
   String get assetId => _$args.$1;
   Duration get total => _$args.$2;
 
-  VideoTrimState build(
-    String assetId,
-    Duration total,
-  );
+  VideoTrimState build(String assetId, Duration total);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<VideoTrimState, VideoTrimState>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<VideoTrimState, VideoTrimState>,
-        VideoTrimState,
-        Object?,
-        Object?>;
-    return element.handleCreate(
-        ref,
-        () => build(
-              _$args.$1,
-              _$args.$2,
-            ));
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<VideoTrimState, VideoTrimState>,
+              VideoTrimState,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(_$args.$1, _$args.$2));
   }
 }

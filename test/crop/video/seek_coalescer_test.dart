@@ -8,8 +8,9 @@ void main() {
   group('SeekCoalescer', () {
     test('60 rapid drag updates produce far fewer than 60 seeks', () {
       fakeAsync((async) {
-        final target =
-            FakeSeekTarget(latency: const Duration(milliseconds: 120));
+        final target = FakeSeekTarget(
+          latency: const Duration(milliseconds: 120),
+        );
         final coalescer = SeekCoalescer(
           target: target,
           debounce: const Duration(milliseconds: 40),
@@ -30,8 +31,9 @@ void main() {
 
     test('the final position is always honoured', () {
       fakeAsync((async) {
-        final target =
-            FakeSeekTarget(latency: const Duration(milliseconds: 120));
+        final target = FakeSeekTarget(
+          latency: const Duration(milliseconds: 120),
+        );
         final coalescer = SeekCoalescer(
           target: target,
           debounce: const Duration(milliseconds: 40),
@@ -51,8 +53,9 @@ void main() {
 
     test('seeks on the leading edge, so a frame appears immediately', () {
       fakeAsync((async) {
-        final target =
-            FakeSeekTarget(latency: const Duration(milliseconds: 120));
+        final target = FakeSeekTarget(
+          latency: const Duration(milliseconds: 120),
+        );
         final coalescer = SeekCoalescer(target: target);
 
         coalescer.request(const Duration(seconds: 1));
@@ -65,8 +68,9 @@ void main() {
 
     test('a request that lands mid-flight is queued, not dropped', () {
       fakeAsync((async) {
-        final target =
-            FakeSeekTarget(latency: const Duration(milliseconds: 200));
+        final target = FakeSeekTarget(
+          latency: const Duration(milliseconds: 200),
+        );
         final coalescer = SeekCoalescer(
           target: target,
           debounce: const Duration(milliseconds: 40),
@@ -79,18 +83,19 @@ void main() {
         coalescer.request(const Duration(seconds: 9));
         async.elapse(const Duration(seconds: 1));
 
-        expect(
-          target.seeks,
-          const [Duration(seconds: 1), Duration(seconds: 9)],
-        );
+        expect(target.seeks, const [
+          Duration(seconds: 1),
+          Duration(seconds: 9),
+        ]);
         coalescer.dispose();
       });
     });
 
     test('only the newest of several mid-flight requests survives', () {
       fakeAsync((async) {
-        final target =
-            FakeSeekTarget(latency: const Duration(milliseconds: 200));
+        final target = FakeSeekTarget(
+          latency: const Duration(milliseconds: 200),
+        );
         final coalescer = SeekCoalescer(
           target: target,
           debounce: const Duration(milliseconds: 40),
@@ -103,10 +108,10 @@ void main() {
         coalescer.request(const Duration(seconds: 4));
         async.elapse(const Duration(seconds: 1));
 
-        expect(
-          target.seeks,
-          const [Duration(seconds: 1), Duration(seconds: 4)],
-        );
+        expect(target.seeks, const [
+          Duration(seconds: 1),
+          Duration(seconds: 4),
+        ]);
         coalescer.dispose();
       });
     });
@@ -125,18 +130,19 @@ void main() {
         coalescer.flush();
         async.flushMicrotasks();
 
-        expect(
-          target.seeks,
-          const [Duration(seconds: 1), Duration(seconds: 2)],
-        );
+        expect(target.seeks, const [
+          Duration(seconds: 1),
+          Duration(seconds: 2),
+        ]);
         coalescer.dispose();
       });
     });
 
     test('a disposed coalescer stops seeking', () {
       fakeAsync((async) {
-        final target =
-            FakeSeekTarget(latency: const Duration(milliseconds: 120));
+        final target = FakeSeekTarget(
+          latency: const Duration(milliseconds: 120),
+        );
         final coalescer = SeekCoalescer(target: target);
 
         coalescer.request(const Duration(seconds: 1));

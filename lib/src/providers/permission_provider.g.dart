@@ -21,25 +21,28 @@ final assetPickerPermissionProvider = AssetPickerPermissionProvider._();
 /// Requested once per scope and cached; [PermissionActions] is what
 /// invalidates it.
 
-final class AssetPickerPermissionProvider extends $FunctionalProvider<
-        AsyncValue<PickerPermission>,
-        PickerPermission,
-        FutureOr<PickerPermission>>
+final class AssetPickerPermissionProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<PickerPermission>,
+          PickerPermission,
+          FutureOr<PickerPermission>
+        >
     with $FutureModifier<PickerPermission>, $FutureProvider<PickerPermission> {
   /// The library-access state the whole picker branches on.
   ///
   /// Requested once per scope and cached; [PermissionActions] is what
   /// invalidates it.
   AssetPickerPermissionProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'assetPickerPermissionProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'assetPickerPermissionProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$assetPickerPermissionHash();
@@ -47,8 +50,8 @@ final class AssetPickerPermissionProvider extends $FunctionalProvider<
   @$internal
   @override
   $FutureProviderElement<PickerPermission> $createElement(
-          $ProviderPointer pointer) =>
-      $FutureProviderElement(pointer);
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
 
   @override
   FutureOr<PickerPermission> create(Ref ref) {
@@ -81,15 +84,15 @@ final class PermissionActionsProvider
   /// a function, and because keeping `await` out of widgets (Flutter rule 9)
   /// needs somewhere for these to live.
   PermissionActionsProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'permissionActionsProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'permissionActionsProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$permissionActionsHash();
@@ -121,8 +124,14 @@ abstract class _$PermissionActions extends $Notifier<void> {
   @override
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<void, void>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<void, void>, void, Object?, Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<void, void>,
+              void,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }

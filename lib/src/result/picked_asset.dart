@@ -51,7 +51,6 @@ sealed class PickedAsset {
 }
 
 @immutable
-
 /// Picked image.
 final class PickedImage extends PickedAsset {
   /// Creates a [PickedImage].
@@ -68,7 +67,6 @@ final class PickedImage extends PickedAsset {
 }
 
 @immutable
-
 /// Picked video.
 final class PickedVideo extends PickedAsset {
   /// Creates a [PickedVideo].

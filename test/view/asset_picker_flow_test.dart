@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kutu_asset_picker/src/config/asset_picker_config.dart';
@@ -29,17 +29,18 @@ import '../support/pump_picker.dart';
 import '../support/recording_media_transform.dart';
 import '../support/stub_asset_source.dart';
 import '../support/tiny_png.dart';
+
 import 'package:kutu_asset_picker/src/theme/asset_picker_theme.dart';
 
 late Directory workDir;
 
 PickerAsset asset(String id) => PickerAsset(
-      id: id,
-      type: PickerMediaType.image,
-      width: 1000,
-      height: 500,
-      createdAt: DateTime.utc(2026, 8, 4),
-    );
+  id: id,
+  type: PickerMediaType.image,
+  width: 1000,
+  height: 500,
+  createdAt: DateTime.utc(2026, 8, 4),
+);
 
 class _FixedAssetPage extends AssetPage {
   _FixedAssetPage(this.assets);
@@ -77,25 +78,24 @@ ProviderContainer container({
   AssetPickerConfig config = const AssetPickerConfig(
     aspects: [CropAspect.square],
   ),
-}) =>
-    ProviderContainer(
-      overrides: [
-        assetPickerConfigProvider.overrideWithValue(config),
-        assetSourceProvider.overrideWithValue(
-          StubAssetSource(
-            thumbnailBytes: tinyPngBytes(),
-            files: {for (final id in ids) id: sourceFile(id)},
-          ),
-        ),
-        mediaTransformProvider.overrideWithValue(
-          RecordingMediaTransform(outputFor: outputFile),
-        ),
-        assetPageProvider.overrideWith(
-          () => _FixedAssetPage([for (final id in ids) asset(id)]),
-        ),
-        selectionProvider.overrideWith(() => _FixedSelection(ids)),
-      ],
-    );
+}) => ProviderContainer(
+  overrides: [
+    assetPickerConfigProvider.overrideWithValue(config),
+    assetSourceProvider.overrideWithValue(
+      StubAssetSource(
+        thumbnailBytes: tinyPngBytes(),
+        files: {for (final id in ids) id: sourceFile(id)},
+      ),
+    ),
+    mediaTransformProvider.overrideWithValue(
+      RecordingMediaTransform(outputFor: outputFile),
+    ),
+    assetPageProvider.overrideWith(
+      () => _FixedAssetPage([for (final id in ids) asset(id)]),
+    ),
+    selectionProvider.overrideWith(() => _FixedSelection(ids)),
+  ],
+);
 
 void main() {
   setUp(() {
@@ -260,9 +260,7 @@ void main() {
       );
     });
 
-    testWidgets('AN EXPLICIT theme ALSO REACHES THE GRID STEP', (
-      tester,
-    ) async {
+    testWidgets('AN EXPLICIT theme ALSO REACHES THE GRID STEP', (tester) async {
       const Color scarlet = Color(0xFFB00020);
       final scope = container(ids: ['a']);
       addTearDown(scope.dispose);
@@ -304,9 +302,7 @@ void main() {
             builder: (context) => TextButton(
               onPressed: () => pending = KutuAssetPicker.show(
                 context,
-                config: const AssetPickerConfig(
-                  aspects: [CropAspect.square],
-                ),
+                config: const AssetPickerConfig(aspects: [CropAspect.square]),
                 source: StubAssetSource(thumbnailBytes: tinyPngBytes()),
                 transform: RecordingMediaTransform(outputFor: outputFile),
               ),

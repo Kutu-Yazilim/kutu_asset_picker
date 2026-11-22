@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/picker_tuning.dart';
@@ -30,8 +30,9 @@ class SelectedStrip extends ConsumerWidget {
     if (ids.isEmpty) {
       return const SizedBox.shrink();
     }
-    final List<PickerAsset> assets =
-        ref.read(selectionProvider.notifier).selectedAssets;
+    final List<PickerAsset> assets = ref
+        .read(selectionProvider.notifier)
+        .selectedAssets;
 
     return SizedBox(
       height: PickerChromeSizes.selectedStripHeight,

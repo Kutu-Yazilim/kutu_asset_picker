@@ -15,10 +15,13 @@ void main() {
 
     expect(
       () => container.read(assetPickerConfigProvider),
-      throwsA(isA<ProviderException>().having(
+      throwsA(
+        isA<ProviderException>().having(
           (ProviderException e) => e.exception,
           'exception',
-          isA<StateError>())),
+          isA<StateError>(),
+        ),
+      ),
     );
   });
 
@@ -28,10 +31,13 @@ void main() {
 
     expect(
       () => container.read(assetSourceProvider),
-      throwsA(isA<ProviderException>().having(
+      throwsA(
+        isA<ProviderException>().having(
           (ProviderException e) => e.exception,
           'exception',
-          isA<StateError>())),
+          isA<StateError>(),
+        ),
+      ),
     );
   });
 
@@ -68,13 +74,15 @@ void main() {
     expect(container.read(assetSourceProvider), same(source));
   });
 
-  test('the media transform has a real default, because production wants one',
-      () {
-    final ProviderContainer container = ProviderContainer();
-    addTearDown(container.dispose);
+  test(
+    'the media transform has a real default, because production wants one',
+    () {
+      final ProviderContainer container = ProviderContainer();
+      addTearDown(container.dispose);
 
-    expect(container.read(mediaTransformProvider), isA<KutuMediaTransform>());
-  });
+      expect(container.read(mediaTransformProvider), isA<KutuMediaTransform>());
+    },
+  );
 
   test('the camera delegate defaults to null, so the tile is opt-in', () {
     final ProviderContainer container = ProviderContainer();

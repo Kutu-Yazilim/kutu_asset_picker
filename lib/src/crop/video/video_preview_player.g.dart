@@ -17,25 +17,28 @@ final videoPreviewPlayerProvider = VideoPreviewPlayerFamily._();
 /// The muted, initialised preview player for [assetId], seeked to the trim's
 /// in point. Disposed with the provider; framing a crop is a silent activity.
 
-final class VideoPreviewPlayerProvider extends $FunctionalProvider<
-        AsyncValue<VideoPreviewPlayer>,
-        VideoPreviewPlayer,
-        FutureOr<VideoPreviewPlayer>>
+final class VideoPreviewPlayerProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<VideoPreviewPlayer>,
+          VideoPreviewPlayer,
+          FutureOr<VideoPreviewPlayer>
+        >
     with
         $FutureModifier<VideoPreviewPlayer>,
         $FutureProvider<VideoPreviewPlayer> {
   /// The muted, initialised preview player for [assetId], seeked to the trim's
   /// in point. Disposed with the provider; framing a crop is a silent activity.
-  VideoPreviewPlayerProvider._(
-      {required VideoPreviewPlayerFamily super.from,
-      required String super.argument})
-      : super(
-          retry: null,
-          name: r'videoPreviewPlayerProvider',
-          isAutoDispose: true,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+  VideoPreviewPlayerProvider._({
+    required VideoPreviewPlayerFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'videoPreviewPlayerProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$videoPreviewPlayerHash();
@@ -50,16 +53,13 @@ final class VideoPreviewPlayerProvider extends $FunctionalProvider<
   @$internal
   @override
   $FutureProviderElement<VideoPreviewPlayer> $createElement(
-          $ProviderPointer pointer) =>
-      $FutureProviderElement(pointer);
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
 
   @override
   FutureOr<VideoPreviewPlayer> create(Ref ref) {
     final argument = this.argument as String;
-    return videoPreviewPlayer(
-      ref,
-      argument,
-    );
+    return videoPreviewPlayer(ref, argument);
   }
 
   @override
@@ -82,20 +82,18 @@ String _$videoPreviewPlayerHash() =>
 final class VideoPreviewPlayerFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<VideoPreviewPlayer>, String> {
   VideoPreviewPlayerFamily._()
-      : super(
-          retry: null,
-          name: r'videoPreviewPlayerProvider',
-          dependencies: null,
-          $allTransitiveDependencies: null,
-          isAutoDispose: true,
-        );
+    : super(
+        retry: null,
+        name: r'videoPreviewPlayerProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
 
   /// The muted, initialised preview player for [assetId], seeked to the trim's
   /// in point. Disposed with the provider; framing a crop is a silent activity.
 
-  VideoPreviewPlayerProvider call(
-    String assetId,
-  ) =>
+  VideoPreviewPlayerProvider call(String assetId) =>
       VideoPreviewPlayerProvider._(argument: assetId, from: this);
 
   @override

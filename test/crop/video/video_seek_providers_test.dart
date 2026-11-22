@@ -12,7 +12,7 @@ void main() {
       final target = FakeSeekTarget();
       final container = ProviderContainer(
         overrides: [
-          videoSeekTargetProvider('clip-1').overrideWithValue(target)
+          videoSeekTargetProvider('clip-1').overrideWithValue(target),
         ],
       );
 
@@ -48,7 +48,7 @@ void main() {
       final target = FakeSeekTarget(latency: const Duration(milliseconds: 100));
       final container = ProviderContainer(
         overrides: [
-          videoSeekTargetProvider('clip-1').overrideWithValue(target)
+          videoSeekTargetProvider('clip-1').overrideWithValue(target),
         ],
       );
       final coalescer = container.read(videoSeekCoalescerProvider('clip-1'));
@@ -61,12 +61,16 @@ void main() {
     });
   });
 
-  test('an uninitialised player yields a no-op target rather than throwing',
-      () {
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
+  test(
+    'an uninitialised player yields a no-op target rather than throwing',
+    () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
 
-    expect(container.read(videoSeekTargetProvider('never-loaded')),
-        isA<NoopSeekTarget>());
-  });
+      expect(
+        container.read(videoSeekTargetProvider('never-loaded')),
+        isA<NoopSeekTarget>(),
+      );
+    },
+  );
 }

@@ -9,9 +9,13 @@ void main() {
     // Design §2.2: pana reads platform support from the package's OWN pubspec,
     // non-transitively. A pure-Dart package that merely DEPENDS on a plugin
     // still scores 20/20 — but only while it stays pure-Dart.
-    expect(Directory('android').existsSync(), isFalse,
-        reason: 'kutu_asset_picker must stay pure Dart; native code belongs in '
-            'kutu_media_transform.');
+    expect(
+      Directory('android').existsSync(),
+      isFalse,
+      reason:
+          'kutu_asset_picker must stay pure Dart; native code belongs in '
+          'kutu_media_transform.',
+    );
     expect(Directory('ios').existsSync(), isFalse);
     expect(Directory('macos').existsSync(), isFalse);
 
@@ -23,14 +27,18 @@ void main() {
   test('the pubspec pins the SDK and the photo_manager floor', () {
     final String pubspec = File('pubspec.yaml').readAsStringSync();
 
-    expect(pubspec, contains('sdk: ^3.5.0'));
+    expect(pubspec, contains('sdk: ^3.13.0'));
 
     // Below 3.8.1 SQL pagination fails with "Failed to obtain the cursor"
     // (design §4.1). ^3.11.0 keeps the floor comfortably above it.
-    final RegExpMatch? photoManager =
-        RegExp(r'photo_manager:\s*\^(\d+)\.(\d+)\.(\d+)').firstMatch(pubspec);
-    expect(photoManager, isNotNull,
-        reason: 'photo_manager must be a caret-pinned direct dependency.');
+    final RegExpMatch? photoManager = RegExp(
+      r'photo_manager:\s*\^(\d+)\.(\d+)\.(\d+)',
+    ).firstMatch(pubspec);
+    expect(
+      photoManager,
+      isNotNull,
+      reason: 'photo_manager must be a caret-pinned direct dependency.',
+    );
     final int major = int.parse(photoManager!.group(1)!);
     final int minor = int.parse(photoManager.group(2)!);
     final int patch = int.parse(photoManager.group(3)!);
@@ -54,9 +62,10 @@ void main() {
 
   test('the changelog carries the pubspec version verbatim', () {
     final String pubspec = File('pubspec.yaml').readAsStringSync();
-    final String version = RegExp(r'^version:\s*(\S+)$', multiLine: true)
-        .firstMatch(pubspec)!
-        .group(1)!;
+    final String version = RegExp(
+      r'^version:\s*(\S+)$',
+      multiLine: true,
+    ).firstMatch(pubspec)!.group(1)!;
     expect(File('CHANGELOG.md').readAsStringSync(), contains('## $version'));
   });
 

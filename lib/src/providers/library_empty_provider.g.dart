@@ -38,7 +38,8 @@ final pickerLibraryEmptyProvider = PickerLibraryEmptyProvider._();
 /// one definition and cannot drift apart (Flutter rule 6).
 
 final class PickerLibraryEmptyProvider
-    extends $FunctionalProvider<bool, bool, bool> with $Provider<bool> {
+    extends $FunctionalProvider<bool, bool, bool>
+    with $Provider<bool> {
   /// Whether the grid genuinely has nothing to show.
   ///
   /// Deliberately not "the page is empty". Albums arrive asynchronously and the
@@ -52,15 +53,15 @@ final class PickerLibraryEmptyProvider
   /// It lives here rather than in the two body widgets so both empty states read
   /// one definition and cannot drift apart (Flutter rule 6).
   PickerLibraryEmptyProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'pickerLibraryEmptyProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'pickerLibraryEmptyProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$pickerLibraryEmptyHash();

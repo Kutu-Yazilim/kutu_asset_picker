@@ -12,8 +12,11 @@ import '../../source/picker_media_type.dart';
 /// area cannot change size between a photo and a video (spec §2.7).
 class CropMediaSurface extends ConsumerWidget {
   /// Creates a [CropMediaSurface].
-  const CropMediaSurface(
-      {super.key, required this.asset, required this.window});
+  const CropMediaSurface({
+    super.key,
+    required this.asset,
+    required this.window,
+  });
 
   /// The asset.
   final PickerAsset asset;
@@ -23,8 +26,10 @@ class CropMediaSurface extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => switch (asset.type) {
-        PickerMediaType.image => ImageCropSurface(asset: asset, window: window),
-        PickerMediaType.video =>
-          VideoCropSurface(assetId: asset.id, window: window),
-      };
+    PickerMediaType.image => ImageCropSurface(asset: asset, window: window),
+    PickerMediaType.video => VideoCropSurface(
+      assetId: asset.id,
+      window: window,
+    ),
+  };
 }

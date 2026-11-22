@@ -4,13 +4,13 @@ import 'package:kutu_asset_picker/src/picker/video_selection_guard.dart';
 
 void main() {
   PickerAsset video(Duration? duration) => PickerAsset(
-        id: 'v',
-        type: PickerMediaType.video,
-        width: 1080,
-        height: 1920,
-        createdAt: DateTime(2026, 8, 4),
-        duration: duration,
-      );
+    id: 'v',
+    type: PickerMediaType.video,
+    width: 1080,
+    height: 1920,
+    createdAt: DateTime(2026, 8, 4),
+    duration: duration,
+  );
 
   final image = PickerAsset(
     id: 'i',
@@ -41,13 +41,18 @@ void main() {
   });
 
   test('a video over the cap is rejected with the cap in the message', () {
-    final rejection =
-        videoSelectionRejection(video(const Duration(seconds: 61)), capped);
+    final rejection = videoSelectionRejection(
+      video(const Duration(seconds: 61)),
+      capped,
+    );
 
     expect(
       rejection,
-      isA<VideoTooLong>()
-          .having((r) => r.max, 'max', const Duration(seconds: 60)),
+      isA<VideoTooLong>().having(
+        (r) => r.max,
+        'max',
+        const Duration(seconds: 60),
+      ),
     );
   });
 
